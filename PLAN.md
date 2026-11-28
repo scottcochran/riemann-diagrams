@@ -256,6 +256,13 @@ for byte, `pins.json` and `SHA256SUMS`. Every job passed, the Pages deploy inclu
 the assets against the tree and found `pins.json` naming the tag. The site serves the latest release, so neither
 is served now; neither was touched after its run.
 
+`v0.8.2` was cut 2026.11.28 from `66eec25` (the merge of pull request 52) by run 46199203600, a PATCH: no pin
+moved, `CHECKS_SHA256` moved for all three pages of `src/checks.toml`, and R1's band 5 was re-read against them
+(Phase 4, "The statuses"). 42 assets, the 40 SVGs of both sets, each matching the tree at the tag byte for byte,
+`pins.json` and `SHA256SUMS`; 2 of the 40 differ from `v0.8.1`'s, R1 in each set. Every job passed, the Pages
+deploy included; `verify-release.py` checked the assets against the tree, and the site's `pins.json` names
+`v0.8.2`. Nothing was touched after the run.
+
 ### Phase 6: other frames
 
 Every poster so far sits in one frame: the blueprint's `uses` graph, laid out as an argument from the main
