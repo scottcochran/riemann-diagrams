@@ -148,7 +148,9 @@ of the formal proof, and shows the proof's status once one is recorded. The plan
   for byte, `pins.json` and `SHA256SUMS`. Every job passed, the Pages deploy included; `verify-release.py` checked
   the assets against the tree and found `pins.json` naming the tag.
 - **The statuses.** When the mirror's Comparator run finishes and its notes record a result, R1's band 5 is the
-  first thing to update, and a status pill on every card the second.
+  first thing to update, and a status pill on every card the second. Band 5 was updated 2026.11.28 from
+  Sutherland's report (updated 27 November 17:27 UTC), which says all checks have finished and records Comparator
+  passing end to end twice; the mirror's notes at `MIRROR_COMMIT` `c900e67c2f` still record no result.
 
 **Done when** every chapter and trace poster shows the verdicts on its arrows, and R1's "Judged" card reports a
 recorded result rather than its absence.

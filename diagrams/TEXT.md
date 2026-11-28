@@ -121,9 +121,11 @@ standing:
   the Xena post. They paraphrase the mirror's `verification/NOTES.md` (independent complete builds, compared
   with the author's checksums; Comparator's output still to be added; the second judgement, against the
   statements of `google-deepmind/formal-conjectures`) and three pages recorded in
-  `src/checks.toml`: Sutherland's verification files, for the builds, the axiom audit, the kernels and the
-  comparisons, and for what is still running; the Lean and Mathlib communities' joint statement, for its
-  certificate and for the vetting of the statement; and the Xena post, for the four questions. The
+  `src/checks.toml`: Sutherland's verification files, for the builds, the axiom audit, the kernels, the
+  comparisons and Comparator's two runs, for its saying that all checks have finished, and for the shorter proof
+  of 25 November, whose checks are on a page band 5 does not read; the joint statement of the Lean FRO and the
+  Mathlib Initiative, for its certificate and for the vetting of the statement; and the Xena post, for the four
+  questions. The
   certificate card quotes one sentence of the joint statement, in quotation marks, with the three pages linked
   beneath it. The generator reads the notes and fails if they no longer hash to `NOTES_SHA256`, and reads
   `checks.toml` and fails if a page's recorded hash is not the one in `CHECKS_SHA256` (both in `src/bp.py`).
