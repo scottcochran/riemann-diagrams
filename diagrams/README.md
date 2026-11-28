@@ -105,8 +105,8 @@ build (`src/lean-edges.json`, [EDGES.md](EDGES.md)). The chapter and trace
 posters draw each arrow by its verdict, and F7 to F10 are drawn from that
 export. What others have checked of the formal proof is on
 R1's band 5, from the mirror's verification notes and the three pages
-recorded in `src/checks.toml`: Sutherland's verification files, the Lean and
-Mathlib communities' joint statement and the Xena post whose four questions
+recorded in `src/checks.toml`: Sutherland's verification files, the Lean FRO and the
+Mathlib Initiative's joint statement and the Xena post whose four questions
 the band follows. `python3 tools/check-sources.py` says whether a page has
 changed since it was read; `.github/workflows/sources.yml` runs it daily and
 fails when one has, so that band 5 is re-read.
@@ -348,7 +348,7 @@ its name table.
   described in three pages, recorded with the day each was read and a hash of
   the passage read in [`diagrams/src/checks.toml`](src/checks.toml): Andrew Sutherland's
   [verification files](https://math.mit.edu/~drew/grh/) (MIT, checks run with
-  Claude Code), the Lean and Mathlib communities'
+  Claude Code), the Lean FRO and the Mathlib Initiative's
   [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/),
   and the Xena Project's post
   [“…and the proof is checked in Lean”](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/),

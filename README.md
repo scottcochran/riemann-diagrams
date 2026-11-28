@@ -208,7 +208,7 @@ the kernel checks, which R1's band 5 reports from the mirror's
 `verification/NOTES.md` and the pages of `diagrams/src/checks.toml`: the
 archive as published compiled in full, so Lean's kernel checked each of its
 declarations, and the proof of the five theorems of `Main.lean` has been accepted by independent
-kernels and certified by the Lean and Mathlib communities. No check covers the
+kernels and certified by the Lean FRO and the Mathlib Initiative. No check covers the
 edges, or whether the blueprint's words say what a declaration says.
 
 ## Attribution
@@ -235,7 +235,7 @@ edges, or whether the blueprint's words say what a declaration says.
   described in three pages, recorded with the day each was read and a hash of
   the passage read in [`diagrams/src/checks.toml`](diagrams/src/checks.toml): Andrew Sutherland's
   [verification files](https://math.mit.edu/~drew/grh/) (MIT, checks run with
-  Claude Code), the Lean and Mathlib communities'
+  Claude Code), the Lean FRO and the Mathlib Initiative's
   [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/),
   and the Xena Project's post
   [“…and the proof is checked in Lean”](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/),

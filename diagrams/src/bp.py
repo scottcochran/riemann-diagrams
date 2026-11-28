@@ -53,9 +53,9 @@ NOTES_SHA256 = "26bbad4a892d241b19aa9ec05f56c45334a7e73d8650b4b4e18f61e627bf685e
 # the cards were written. The build fails if checks.toml records another, which tools/check-sources.py --update
 # writes when a page has changed, so that the cards are re-read against the new text and these bumped.
 CHECKS_SHA256 = {
-    "sutherland": "93cf254dd7a825b4fa74d24d502479fc5d0a449282d5d29b84579c8782891f21",
-    "community": "eca667dfe1751846fb4d459f3546c9a202a871757066eb78a97b5437cd483b6b",
-    "xena": "797a85a3b3bf28b4f819d4a7c369476a97d8ce6c452c15df6c0a3475eaef88e1",
+    "sutherland": "983621afd35d9701daf7cb43ca6e4b62e17c0478403889d5511bf6258176438c",
+    "community": "f72c0f5e14fe484143c787cb57694a3df2f6ac9cec74f8e440b2bf3077167c40",
+    "xena": "a842fcbd6eab421e35b2647be0f98e69ad8f790bcfded9cf1353eaac1b31cb5d",
 }
 # src/lean-edges.json, the verdict on every blueprint arrow from the formal proof's references (tools/lean-edges/,
 # diagrams/EDGES.md). The build fails if the file no longer hashes to this, so that a rebuilt file is read, and

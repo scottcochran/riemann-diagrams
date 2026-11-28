@@ -280,13 +280,13 @@ def build():
     c.text(rx, y + 15, "What has been checked of the formal proof, by the four questions of the Xena post", 15,
            "muted", bold=True)
     ry = y + 30
-    ry += c.card(rx, ry, rw, "Certified: the Lean and Mathlib communities", [
-        "A joint statement of 21 November 2026, endorsed by the Lean FRO and the Mathlib Initiative: “We hereby "
+    ry += c.card(rx, ry, rw, "Certified: the Lean FRO and the Mathlib Initiative", [
+        "A joint statement of 21 November 2026 by the Lean FRO and the Mathlib Initiative: “We hereby "
         "certify that both the statement and the proof of the Riemann Hypothesis are correct.” It finds the four "
         "questions below answered, and points to Sutherland's report for the checks. It certifies the Riemann "
         "Hypothesis; for the four Dirichlet theorems, the report is the source.",
         f"{src['community']('The joint statement')} · {src['xena']('the Xena post, 12 November')} · "
-        f"{src['sutherland']('Sutherland’s report, updated 22 November 16:20 UTC')}",
+        f"{src['sutherland']('Sutherland’s report, updated 27 November 17:27 UTC')}",
     ], "teal", size=S) + 20
     ry += c.card(rx, ry, rw, "1 · The Lean statement says what is claimed", [
         "`riemannHypothesis` is stated with Mathlib's own `RiemannHypothesis`, which the joint statement says "
@@ -308,19 +308,25 @@ def build():
     ry += c.card(rx, ry, rw, "3 · The code proves that statement", [
         "A challenge file states the five theorems importing only Mathlib. con-leche `--compare` and its Rust port "
         "con-ron `--compare` each find all five justified by the proof, and `#print axioms` gives only "
-        + ", ".join(f"`{a}`" for a in mirror["axioms"]) + ", the axioms `comparator.json` permits (the report).",
+        + ", ".join(f"`{a}`" for a in mirror["axioms"]) + ", the axioms `comparator.json` permits. Comparator "
+        "has passed end to end twice: the standalone Comparator v4.33.0 on the files of the original build, its "
+        "build step satisfied by a stub, and `lake comparator` on Lean v4.36.0 from the exports, with the "
+        "canonical challenge export (the report).",
     ], "teal", size=S) + 20
     ry += c.card(rx, ry, rw, "4 · No bug in Lean's kernel is used", [
         "Lean's kernel replays all 175,187 compiled modules, and so does lean4lean. Two independently written "
-        "kernels, nanoda and con-leche, accept the whole exported proof, 1,468,418 declarations (the report). "
+        "kernels, nanoda and con-leche, accept the whole exported proof, 1,468,418 declarations; Lean's own "
+        "kernel, default and paranoid, accepts it too (the report). "
         "con-leche and con-ron come with a formal proof, relative to set theory, that they accept no false proof, "
         "and the checks ran on an inert export, out of reach of the source (the joint statement).",
     ], "teal", size=S) + 20
-    ry += c.card(rx, ry, rw, "Still running at the state drawn", [
-        "`lake comparator` end to end: its statement comparison and axiom check have passed, its kernel stage has "
-        "not finished. Lean's own kernel, default and paranoid, on the whole export: no verdict yet, though it has "
-        "accepted every module as compiled (the report, 22 November 16:20 UTC). The mirror's notes say "
-        "Comparator's output will be added when the run finishes.",
+    ry += c.card(rx, ry, rw, "All checks finished; none here is of the shorter proof", [
+        "The report, updated 27 November 17:27 UTC, says all checks have finished: `lake comparator` end to end "
+        "and Lean's own kernel on the whole export, in progress at its 22 November update, have passed and are "
+        "in cards 3 and 4. The mirror's notes, at the commit drawn, still say Comparator's output will be "
+        "added when the run finishes. The report also says a shorter Lean proof was published on 25 November "
+        "2026, with its checks on a separate page: that page is not read here, and every check in this band is "
+        "of the archive as published.",
     ], "amber", size=S) + 20
     c.card(rx, ry, rw, "Read: this blueprint and diagram", [
         "The checks are of the formal proof, not of the blueprint or this diagram. No Lean was built for the "

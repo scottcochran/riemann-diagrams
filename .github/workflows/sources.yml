@@ -1,6 +1,7 @@
 # Re-read, every day, the pages R1's band 5 rests on, and fail if one has changed since diagrams/src/checks.toml
-# recorded it. Sutherland's verification files say they will be updated as the remaining checks finish, so a
-# change is expected: it means band 5 may be out of date, not that anything is broken.
+# recorded it. A change means band 5 may be out of date, not that anything is broken. Sutherland's verification
+# files, as read 2026-11-28, say all checks have finished; each of the three pages has changed since its first
+# reading.
 #
 # The job only reports. A failed scheduled run is what notifies the repository (GitHub mails whoever last changed
 # this schedule); the run's summary names the pages that changed, and the artifact `pages` holds each page as
