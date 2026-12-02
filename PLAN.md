@@ -608,7 +608,15 @@ MAJOR that takes a MINOR before 1.0, and each new poster is a MINOR.
 - **The blueprint moves.** It is young and reorganised twice in its first days. Every move costs a pin bump and
   a pass over the failing checks. That cost is the design, and the six chapter posters multiply it: six
   `EXPECTED` lists and `HYPOTHESES` lists to keep true, and R3's `PLACE` dict. The computed layouts of R4 to R8
-  take a move without hand work; R3 does not.
+  take a move without hand work; R3 does not. Since 2026.12.01 the daily `sources` run reports a move: it fails
+  when the blueprint's default branch is no longer at `BP_COMMIT` (`tools/check-upstream.py`). As read that day,
+  the blueprint had not moved since 2026.11.21.
+- **The mirror's `main` is another proof.** Its README says the repository moved on 25 November 2026 to a highly
+  condensed version, with prior progress preserved on its `alpoge` branch. `MIRROR_PIN` `8c90877c` and
+  `MIRROR_COMMIT` `c900e67c2f` are on `alpoge` and not on `main`, so `MIRROR_COMMIT` has no later commit of `main`
+  to move to without drawing another proof than the blueprint describes. R1's band 5 says which proof is drawn,
+  from a recorded reading of that README; the daily `sources` run fails if the reading changes or a mirror pin
+  leaves `alpoge`. Whether to draw the condensed version is not decided.
 - **A chapter does not fit a poster.** Decided for now: short cards for everything but the heads (1b above). The
   posters still run to 16k pixels for theta. If that is too tall, the choice is between a second poster per big
   chapter and a denser row of short cards, and it is a choice about the card, so it should be made once for all

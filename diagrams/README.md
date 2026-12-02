@@ -107,9 +107,16 @@ export. What others have checked of the formal proof is on
 R1's band 5, from the mirror's verification notes and the three pages
 recorded in `src/checks.toml`: Sutherland's verification files, the Lean FRO and the
 Mathlib Initiative's joint statement and the Xena post whose four questions
-the band follows. `python3 tools/check-sources.py` says whether a page has
-changed since it was read; `.github/workflows/sources.yml` runs it daily and
-fails when one has, so that band 5 is re-read.
+the band follows. A fourth page is the mirror's README on its `main` branch,
+which says the repository moved on 25 November 2026 to a highly condensed
+version; the posters draw the original proof, from mirror commits that are
+on its `alpoge` branch. `python3 tools/check-sources.py` says whether a page has
+changed since it was read, and `python3 tools/check-upstream.py` whether the
+blueprint's default branch has moved past `BP_COMMIT` and whether the mirror's
+`alpoge` branch still holds `MIRROR_PIN` and `MIRROR_COMMIT`;
+`.github/workflows/sources.yml` runs both daily and fails when a page has
+changed, the blueprint has moved or a mirror pin has left the branch, so that
+band 5 is re-read or the pin looked at.
 
 ## What is checked
 
@@ -161,6 +168,9 @@ The build also fails if:
 - the mirror's `verification/NOTES.md` no longer hashes to `NOTES_SHA256`, or
   a page of `src/checks.toml` records another reading than `CHECKS_SHA256`
   (both in `src/bp.py`), so that R1's band 5 is re-read against the new text;
+- the mirror commit read is not dated before R1's `MIRROR_MOVED`, the day the
+  mirror's README gives for its move to the condensed version, so that band
+  5's sentence that the posters draw the original proof is re-read;
 - a reference of the blueprint has no paper in `src/papers.toml`, or an entry
   there names an id that is not a reference;
 - the theorem drawn for a chapter is not the first result at that chapter's
@@ -278,7 +288,7 @@ four files the generator reads.
 | `src/d_f3_modules.py` | F3: chapters against Lean modules from `lean-facts.json`; `N_DECLS`, `KINDS`, `NO_LEAN`, `EXPECTED` |
 | `src/d_f4_literature.py` | F4: the references by decade, citations and upward cones; `N_REFS`, `YEARS`, `N_CITING`, `TOP` |
 | `src/papers.toml` | the paper behind each of the blueprint's references, the url F4 links its title to: looked up on Crossref and zbMATH, settled by hand where they disagreed; the diagram's own data |
-| `src/checks.toml` | the pages R1's band 5 rests on, each with the day it was read and the hash of the passage read; `tools/check-sources.py` fetches them again and says what changed; the diagram's own data |
+| `src/checks.toml` | the pages R1's band 5 rests on, the mirror's README among them, each with the day it was read and the hash of the passage read; `tools/check-sources.py` fetches them again and says what changed; the diagram's own data |
 | `src/d_f5_sections.py` | F5: the sections chapter by chapter, laid out by their edges; `EXPECTED`, `UPWARD` |
 | `src/d_f6_depth.py` | F6: the wheel, rings by depth and sectors by chapter; `EXPECTED_DEPTHS`, `UNREACHED` |
 | `map/` | the map set, as `map-*.svg`, and its own `manifest.json` |
@@ -343,7 +353,11 @@ its name table.
   and its maintainers provided `Main.lean`, `Statements.lean` and
   `comparator.json`, which R1 states the theorems from, and the verification
   notes (`verification/NOTES.md`), which R1's band on what has been checked
-  paraphrases.
+  paraphrases. The mirror's README says the repository moved on 25 November
+  2026 to a highly condensed version, with prior progress preserved on its
+  `alpoge` branch. These diagrams read the mirror at `MIRROR_PIN` and
+  `MIRROR_COMMIT` (`src/bp.py`), which are on that branch and not on
+  `main`; `tools/check-upstream.py` checks that they still are.
 * **The checks of the formal proof** that R1's band 5 reports are those
   described in three pages, recorded with the day each was read and a hash of
   the passage read in [`diagrams/src/checks.toml`](src/checks.toml): Andrew Sutherland's
@@ -353,7 +367,9 @@ its name table.
   and the Xena Project's post
   [“…and the proof is checked in Lean”](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/),
   whose four questions band 5 is arranged by. R1 paraphrases them and quotes
-  one sentence of the joint statement.
+  one sentence of the joint statement. A fourth entry records the mirror's
+  [README](https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/main/README.md)
+  on its `main` branch, for what that branch now holds.
 * **The blueprint tool** [chrisflav/blueprint](https://github.com/chrisflav/blueprint)
   defines the format the blueprint is written in and builds its website, which
   the full Graphviz graph links each statement to.

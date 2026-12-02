@@ -30,9 +30,9 @@ ci = ".github/workflows/posters.yml"  # regenerates at the pins and fails on any
 # Module-level names in the poster modules that record what the sources say. A pin move may change their values
 # to what the sources now say; it never removes a check or widens one. cutting-releases compares them between
 # a tag and HEAD.
-expected_names = ["EXPECTED", "HYPOTHESES", "VERDICTS", "VERDICT", "HYPOTHESES_LEAN", "PLACE", "TARGET",
-                  "BORNE", "BY_KIND", "CHAPTER_THEOREM", "CLASSES", "CONCENTRATED", "COUNTS", "EXPECTED_DEPTHS",
-                  "HEAVIEST", "INTERFACES", "KINDS", "LIBRARY", "MOVES", "NAME_STATUS", "NOLEAN", "NO_LEAN",
+expected_names = ["EXPECTED", "HYPOTHESES", "VERDICTS", "VERDICT", "HYPOTHESES_LEAN", "PLACE", "TARGET", "BORNE",
+                  "BY_KIND", "CHAPTER_THEOREM", "CLASSES", "CONCENTRATED", "COUNTS", "EXPECTED_DEPTHS", "HEAVIEST",
+                  "INTERFACES", "KINDS", "LIBRARY", "MIRROR_MOVED", "MOVES", "NAME_STATUS", "NOLEAN", "NO_LEAN",
                   "N_CITING", "N_DECLS", "N_DEFS", "N_MODULES2", "N_REFS", "N_SECTIONS", "N_UNITS", "OPENED",
                   "OTHERS_MAX", "TOP", "TOPS", "TOTALS", "UNREACHED", "UPWARD", "USER_LEFT", "YEARS"]
 # The expected_names whose change makes a release MINOR: PLAN.md, Phase 5, keeps PATCH for "every EXPECTED and
@@ -76,7 +76,7 @@ name = "CHECKS_SHA256"
 source = "the pages of diagrams/src/checks.toml"
 refresh = "python3 tools/check-sources.py --save /tmp/pages --update"
 watch = ".github/workflows/sources.yml, daily; its artifact `pages` holds each page as fetched"
-reread = "the cards of R1's band 5, arranged by the Xena post's four questions: a paraphrase, and one quoted sentence of the joint statement"
+reread = "the cards of R1's band 5, arranged by the Xena post's four questions: a paraphrase, and one quoted sentence of the joint statement; for the mirror's README, the amber card's sentence on the mirror's move, and MIRROR_MOVED in diagrams/src/d_r1_main_theorems.py"
 
 # Files derived outside the build, each pinned by its hash and by the commits it was read from.
 [[pins.derived]]
@@ -116,13 +116,15 @@ require_targets = true
 frame_classes = ["rd-target"]
 unrendered = ["[[@"]          # this library's link marker (bp.linked): never left as text in an output
 # Every link out that is not at a pin comes from src/papers.toml (the papers F4 links) or src/checks.toml (the pages
-# R1's band 5 rests on). A new paper on another host fails check-links until it is added here.
+# R1's band 5 rests on). A new paper on another host fails check-links until it is added here. The mirror's README
+# is linked on its main branch, not at a pin: it is the page that says what that branch now holds.
 allow = [
     "https://doi.org/", "https://zbmath.org/", "https://www.numdam.org/", "https://eudml.org/",
     "https://arxiv.org/", "https://archive.org/", "https://alpo.ge/remark.pdf",
     "https://www.claymath.org/collections/riemanns-1859-manuscript/",
     "https://math.mit.edu/~drew/grh/", "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
     "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+    "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/main/README.md",
 ]
 
 [release]

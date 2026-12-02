@@ -63,6 +63,18 @@ EXPECTED = [
     ("thm-half-plane", "thm-riemann-hypothesis"), ("thm-half-plane", "thm-critical-line"),
     ("thm-half-plane", "thm-critical-line-primitive"), ("lem-zeta-nonvanishing", "thm-riemann-hypothesis"),
 ]
+# The day the mirror's README gives for its move to a condensed version of the proof (src/checks.toml, mirror: a
+# reading of that page, guarded by its hash). The build fails if the mirror commit read is not dated before it, so
+# that band 5's sentence saying the posters draw the original proof is re-read when MIRROR_COMMIT moves.
+MIRROR_MOVED = "2026-11-25"
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+
+
+def day(iso):
+    """2026-11-25 as 25 November 2026."""
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
 
 
 def band(c, x, y, title, sub=None):
@@ -87,6 +99,12 @@ def build():
     carried = {x for k in sorted(drawn) for x in g.nodes[k].get("lean", [])}
     if not main_names <= carried:
         raise ValueError(f"R1: Main.lean theorems carried by no drawn node: {sorted(main_names - carried)}")
+    if not mirror["date"] < MIRROR_MOVED:
+        raise ValueError(f"R1: the mirror commit read is dated {mirror['date']}, not before {MIRROR_MOVED}, the day "
+                         "the mirror's README gives for its move to the condensed version: re-read band 5's amber "
+                         "card, which says the commit drawn is from before that move")
+    reads = sorted({e["read"].replace("-", ".") for e in checks.values()})
+    read = f"on {reads[0]}" if len(reads) == 1 else f"from {reads[0]} to {reads[-1]}"
     rev = g.used_by()
     depth, _ = g.depths(g.roots())
 
@@ -106,8 +124,8 @@ def build():
                W, f"`riemann-blueprint` at {g.bp_commit} (the front matter, statement and proof of every drawn node; "
                "`lean-facts.json` for every signature, file and line; the `architecture` chapter's introduction); "
                f"`leanprover-community/riemann-hypothesis` at {mirror['commit']} (`src/Main.lean`, "
-               "`src/Statements.lean`, `comparator.json`, `verification/NOTES.md`); for band 5, the three pages of "
-               "`diagrams/src/checks.toml`, as read on " + min(e["read"] for e in checks.values()).replace("-", ".") + ". The depth "
+               "`src/Statements.lean`, `comparator.json`, `verification/NOTES.md`); for band 5, the pages of "
+               "`diagrams/src/checks.toml`, as read " + read + ". The depth "
                "table and the abridgements are the diagram's own, computed or cut as marked.",
                state=f"State drawn: riemann-blueprint at {g.bp_commit}, which pins the mirror at {g.mirror_pin}; "
                      f"Main.lean, Statements.lean and the verification notes from the mirror at {mirror['commit']}")
@@ -327,6 +345,11 @@ def build():
         "added when the run finishes. The report also says a shorter Lean proof was published on 25 November "
         "2026, with its checks on a separate page: that page is not read here, and every check in this band is "
         "of the archive as published.",
+        "The mirror's README says the repository moved on " + day(MIRROR_MOVED) + " to a highly condensed version, "
+        "and that prior progress is preserved on its `alpoge` branch. The mirror commit read here, "
+        f"{mirror['commit']}, is dated {day(mirror['date'])}, before that move: these posters draw the original "
+        "proof, as the blueprint read it, not the condensed version.",
+        src["mirror"]("The mirror’s README on its main branch"),
     ], "amber", size=S) + 20
     c.card(rx, ry, rw, "Read: this blueprint and diagram", [
         "The checks are of the formal proof, not of the blueprint or this diagram. No Lean was built for the "

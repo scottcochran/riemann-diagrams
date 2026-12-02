@@ -1,13 +1,18 @@
-# Re-read, every day, the pages R1's band 5 rests on, and fail if one has changed since diagrams/src/checks.toml
-# recorded it. A change means band 5 may be out of date, not that anything is broken. Sutherland's verification
-# files, as read 2026-11-28, say all checks have finished; each of the three pages has changed since its first
-# reading.
+# Every day, look at what the build cannot: it reads its sources at their pins and needs no network.
+#
+# 1. Re-read the pages R1's band 5 rests on, and fail if one has changed since diagrams/src/checks.toml recorded it.
+#    A change means band 5 may be out of date, not that anything is broken. Sutherland's verification files, as read
+#    2026-11-28, say all checks have finished. The mirror's README is one of the pages: it says what the mirror's
+#    main branch now holds.
+# 2. Look at the two repositories (tools/check-upstream.py), and fail if the blueprint's default branch has moved
+#    past BP_COMMIT, or if MIRROR_PIN or MIRROR_COMMIT is no longer on the mirror's MIRROR_BRANCH. The first means
+#    there is a newer blueprint to read; the second, that a pinned commit may stop being reachable.
 #
 # The job only reports. A failed scheduled run is what notifies the repository (GitHub mails whoever last changed
-# this schedule); the run's summary names the pages that changed, and the artifact `pages` holds each page as
-# fetched, to read or to diff. To take a change in: run `python3 tools/check-sources.py --update` locally, re-read
-# the cards of R1's band 5 against the page, set CHECKS_SHA256 in diagrams/src/bp.py, regenerate and commit. The
-# posters workflow needs no network and is not affected until then.
+# this schedule); the run's summary names what changed, and the artifact `pages` holds each page as fetched, to read
+# or to diff. To take a changed page in: run `python3 tools/check-sources.py --update` locally, re-read the cards of
+# R1's band 5 against the page, set CHECKS_SHA256 in diagrams/src/bp.py, regenerate and commit. To take a moved
+# blueprint in: proof-posters:moving-pins. The posters workflow needs no network and is not affected until then.
 #
 # GitHub turns a schedule off after 60 days without activity in the repository; run it by hand (Actions,
 # sources, Run workflow) to check at any time, or to turn it back on.
@@ -44,6 +49,22 @@ jobs:
             echo
             echo '```'
             cat report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - name: Look at the blueprint and the mirror
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          status=0
+          python3 tools/check-upstream.py | tee upstream.txt || status=$?
+          {
+            echo "### The repositories the posters are pinned to"
+            echo
+            echo '```'
+            cat upstream.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $status
