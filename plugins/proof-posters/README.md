@@ -50,7 +50,40 @@ scripts are under the Apache License 2.0 (`LICENSE`) and its Markdown under CC B
 repository's `NOTICE` divides them.
 
 Outside Claude Code, a skill's folder can be zipped and uploaded as a skill to claude.ai or the API. The
-frontmatter uses only `name` and `description`.
+frontmatter uses only `name` and `description`. Each release carries such a zip per skill.
+
+## Releases
+
+The plugin has its own releases, apart from the posters'. A release is a tag `proof-posters-vMAJOR.MINOR.PATCH`
+on `main`, equal to the `version` in `.claude-plugin/plugin.json`, annotated, signed and pushed by the
+repository's custodian, and never moved or reused. The posters' releases are tagged `vMAJOR.MINOR.PATCH`: the
+same number on the two tracks names different things.
+
+A marketplace added as above follows `main`, which may be ahead of the last release. To stay on a release, add
+the marketplace at its tag:
+
+```
+/plugin marketplace add scottcochran/riemann-diagrams#proof-posters-v0.5.0
+/plugin install proof-posters@riemann-diagrams
+```
+
+In a project's `.claude/settings.json`, the same pin is a `ref` on the marketplace's source. To move to a later
+release, add the marketplace again at the new tag and update the plugin.
+
+| Part | When it changes | What a project using the plugin has to do |
+|---|---|---|
+| MAJOR | A project's `proof-posters.toml` or its files must change to keep working: a key renamed or newly required, a script's arguments or exit codes changed, a skill removed or renamed, a definition a project's checks rest on redefined (a verdict, a counting rule) | Read the tag message, change the project, and run again what the redefined thing produced |
+| MINOR | A skill, a script, an optional key or an option is added; a skill's method gains a step | Nothing to keep working; read the tag message for what is new |
+| PATCH | Wording, references, examples, and fixes that change no interface | Nothing |
+
+Before 1.0 a MAJOR change may take a MINOR, and the tag message then says what breaks.
+
+Each release has `proof-posters-<version>.zip` (the plugin folder as an install copies it), one zip per skill,
+`plugin-release.json` (the tag, the commit, the run) and `SHA256SUMS`. The zips hold the files git tracks, dated
+by the tagged commit, so the same tag gives the same bytes. `.github/workflows/plugin-release.yml` makes the
+release from the tag; `.github/workflows/plugin.yml` checks the plugin on every pull request, and fails one
+that changes `skills/` or `.claude-plugin/` without a greater version, since an install finds an update by the
+version alone. `tools/plugin-release.py` holds both.
 
 ## Using it in another project
 

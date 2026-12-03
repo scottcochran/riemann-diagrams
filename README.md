@@ -186,6 +186,7 @@ Depth | Statements | Published | Modified | New
 | `derived/` | dated, frozen write-ups; [its README](derived/README.md) lists them |
 | `plugins/proof-posters/`, `.claude-plugin/` | the `proof-posters` Claude Code plugin, and the marketplace that lists it: the skills that keep the posters true to their sources. Its icon is drawn from `tools/plugin-icon/icon.svg` by `render.cjs` there |
 | `proof-posters.toml` | where those skills find this repository's pins, checks, papers and release settings |
+| `tools/plugin-release.py`, `.github/workflows/plugin.yml`, `plugin-release.yml` | the plugin's own release track: the check run on every pull request, and the release made from a `proof-posters-vX.Y.Z` tag, apart from the posters' `vX.Y.Z` (the plugin's README, "Releases") |
 | `CLAUDE.md`, `.claude/` | the rules every change keeps, and the poster recipe, for Claude Code sessions in this repository |
 
 ## Skills

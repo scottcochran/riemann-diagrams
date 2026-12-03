@@ -1,0 +1,36 @@
+# Check the proof-posters plugin on every push and pull request: its manifest, the marketplace entry, each
+# skill's front matter, that its scripts parse and their shared functions are identical copies, and, on a pull
+# request, that a change to what an install loads (the plugin's skills/ and .claude-plugin/) comes with a
+# greater version in plugin.json. An install finds an update by the version alone, so a change without one
+# never reaches a user. tools/plugin-release.py holds the checks; PLAN.md, Phase 5b, the release track.
+name: plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:          # the plugin's release workflow runs this check on the tag before it publishes
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the plugin
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python3 tools/plugin-release.py check --base "origin/$GITHUB_BASE_REF"
+          else
+            python3 tools/plugin-release.py check
+          fi

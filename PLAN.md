@@ -263,6 +263,47 @@ moved, `CHECKS_SHA256` moved for all three pages of `src/checks.toml`, and R1's 
 deploy included; `verify-release.py` checked the assets against the tree, and the site's `pins.json` names
 `v0.8.2`. Nothing was touched after the run.
 
+#### 5b: the plugin's releases
+
+Planned and built 2026.12.03. The `proof-posters` plugin has had a version of its own since 0.4.0, raised by hand
+in commits named for it, with no tag and no check. A project that uses the plugin could not say which plugin, or
+stay on one. This gives the plugin a release track beside the posters', by the same rules.
+
+- **A plugin release is an annotated, signed tag `proof-posters-vMAJOR.MINOR.PATCH` on `main`, pushed by the
+  custodian, never moved or reused**, and equal to the `version` in `plugins/proof-posters/.claude-plugin/plugin.json`.
+  The prefix keeps the tracks apart: the posters have a `v0.5.0` and the plugin is at 0.5.0, and they are
+  different things. `release.yml` answers to `v*` and `[release].tag_match` is `v*`, and neither matches the
+  plugin's tags.
+- **What a release is for.** An install from the marketplace follows `main`, since the marketplace entry is a
+  relative path and takes no ref. A user who wants a fixed plugin adds the marketplace at a tag
+  (`/plugin marketplace add scottcochran/riemann-diagrams#proof-posters-v0.5.0`), which the Claude Code
+  documentation gives as `owner/repo#ref`. So a release is what a user pins to and a record of what the plugin
+  was; it does not gate what an unpinned install gets. Pointing the entry at a tag (a `git-subdir` source with a
+  `ref`) would gate every install, at the cost of a commit on `main` per release after its tag; not taken.
+- **The number says what a project using the plugin has to do.** The table is in the plugin's README,
+  "Releases": MAJOR when a project's `proof-posters.toml` or files must change, or a definition its checks rest
+  on is redefined; MINOR for a skill, script, option or step added; PATCH for wording and fixes that change no
+  interface. Before 1.0 a MAJOR may take a MINOR, said in the tag message.
+- **The workflow**, `.github/workflows/plugin-release.yml`, refuses a tag that is not the custodian's,
+  unannotated, without a message, off `main`, not the plugin's version, or not greater than every earlier
+  plugin tag. It then runs the plugin check and creates the release: a zip of the plugin folder, a zip per
+  skill, `plugin-release.json` and `SHA256SUMS`, with notes that open with the tag's message. The zips hold the
+  files git tracks, dated by the tagged commit: the same tag gives the same bytes. The release is not marked
+  the repository's latest, which stays the posters'.
+- **The check**, `.github/workflows/plugin.yml`, on every push to `main` and every pull request: the manifest,
+  the marketplace entry, each skill's front matter, that the scripts parse and that their copies of
+  `load_config` and `pin_value` are identical. On a pull request it fails a change under the plugin's
+  `skills/` or `.claude-plugin/` that does not raise the version, because an install finds an update by the
+  version alone. The plugin's README and licences may change without one. `tools/plugin-release.py` holds the
+  checks and the staging.
+- **Hand steps, the custodian's.** A `proof-posters-v*` tag ruleset on GitHub (block deletion, update and
+  non-fast-forward), as for `v*`. The first tag, `proof-posters-v0.5.0`.
+
+Not checked by the workflow: `claude plugin validate --strict`, which needs the Claude Code CLI and is run by
+hand before a tag; and the plugin directory's safety scan and policy review. Not tested: the workflows
+themselves, which first run on a pull request and on the first tag. The earlier versions, 0.4.0 to 0.4.2, have
+no tags and get none: a tag made now would not be the release it names.
+
 ### Phase 6: other frames
 
 Every poster so far sits in one frame: the blueprint's `uses` graph, laid out as an argument from the main
