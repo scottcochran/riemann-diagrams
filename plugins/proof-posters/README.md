@@ -25,7 +25,7 @@ Four skills have a page to learn them from, each built on an example that was ru
 the reference tools, with each lesson's effect on it, and `docstrings.md` beside it, reading a formalisation's
 annotated docstrings, from riemann-masullo-diagrams), `linking-posters/references/target-highlighting.md`
 (the markup and style of a framed target, from riemann-masullo-diagrams, and how to test one without being misled),
-and `reading-tactics/references/example.md` (a 45-line Lean file, its counts, and the one word misread).
+and `reading-tactics/references/example.md` (a 51-line Lean file, its counts, the one word misread, and one run on the mirror at `c900e67c2f`).
 
 What stays out of the plugin because it is this repository's own: the poster recipe
 (`.claude/skills/drawing-posters/`), which applies recording-expectations with this repository's library, and the
@@ -91,7 +91,7 @@ part skips the skill that needs it.
 | A papers file, and a build check that fails on a reference with no entry or an entry with no reference | linking-papers | `diagrams/src/papers.toml`, checked by `diagrams/src/d_f4_literature.py` |
 | A release workflow that, on a pushed tag, publishes the outputs with a checksum file, and optionally a metadata file that names the tag and a Pages site that serves it (set up as `cutting-releases/references/pages-site.md` says; the site is public even for a private repository); on GitHub, since `verify-release.py` uses `gh` | cutting-releases | `.github/workflows/release.yml`, `pages.yml`, `tools/release-notes.py` |
 | A runbook and tools that read the formal proof's export and build cache and write the derived files, each with a `meta` file of the commits it was read at. The skill has no scripts | extracting-lean-deps | `tools/lean-edges/` and its `README.md` |
-| A checkout of the formal proof's Lean source at a pin, with every `.lean` file of the proof. `count-tactics.py` takes it as `--root` and reads no config. Optionally the project's own copy of `references/families.toml` | reading-tactics | not set up: CI's mirror checkout is sparse (five files), and no poster reads tactic counts yet |
+| A checkout of the formal proof's Lean source at a pin, with every `.lean` file of the proof. `count-tactics.py` takes it as `--root` and reads no config. Optionally the project's own copy of `references/families.toml` | reading-tactics | run once, on a full checkout of the mirror at `MIRROR_COMMIT` (`references/example.md`); CI's mirror checkout is sparse (five files), and no poster reads tactic counts |
 | A poster library that writes ids on what a link may open, links through a registry of every poster's anchors (the committed manifest), and asks for a second run when anchors move; optionally, a style that frames a link's target | linking-posters | `diagrams/src/lib.py` (`REGISTRY`, `Canvas.link`, `halo`, `TOP`) and the generator's `NOTE`; the framing follows riemann-masullo-diagrams' (`references/target-highlighting.md`) |
 | Optionally, a skill for adding or reworking a poster with the project's own library, named in `[project].poster_skill` | recording-expectations defers to it for layout and look | `.claude/skills/drawing-posters/` |
 

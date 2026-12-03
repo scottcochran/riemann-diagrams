@@ -10,8 +10,8 @@ holds; the tactics are only in the source. So which tactics a proof uses is a fa
 commit, and this skill reads it there. It maps each declaration to the words that open its tactic steps and
 each word to a family of moves. It does not say what a tactic did.
 
-To learn it, start with `references/example.md`: a 45-line Lean file, the counts the script gave for it, and the
-one word it misread and why.
+To learn it, start with `references/example.md`: a 51-line Lean file, the counts the script gave for it, the one
+word it misread and why, and one run on a project of 149,231 files.
 
 ## Setup
 
@@ -50,7 +50,7 @@ The second reading cannot count tactics, and it still checks two things the firs
 ## The rule, and where it is wrong
 
 The script's docstring states the rule in three parts (blanking comments and strings, where a declaration starts
-and ends, which words are the heads of steps) and, after it, each case it misreads with the direction of the
+and ends, which lines start a step, by their indentation, and which words are heads) and, after it, each case it misreads with the direction of the
 error. Read it before relying on a number. The rule has a number (`RULE` in the script, `about.rule` in the
 output); a change to the rule raises it, and every count read under the old rule is read again.
 
@@ -59,7 +59,7 @@ Three consequences to carry into any output:
 - **A step is a word, not an act.** `simp` once may close one goal or forty; `nlinarith [h1, h2]` is one step.
   Counts compare how a proof is written, not how hard it is.
 - **`unclassified` is read by a person every time.** It holds the tactics the families file lacks (the
-  project's own, or ones newer than the file) and the rule's misreadings (the first word of a continued term).
+  project's own, or ones newer than the file) and the rule's misreadings (a structure field written with arguments after a tactic block).
   Move a real tactic into a family in the project's copy of the file. Leave a misreading where it is, and
   report the size of what remains.
 - **Term-mode proofs are not counted.** A declaration with no `by` has no steps. `declarations` against
@@ -92,6 +92,10 @@ State an origin only for a word found in one of those places at those commits.
    ```sh
    python3 ${CLAUDE_SKILL_DIR}/scripts/count-tactics.py --root CHECKOUT --out FILE [GLOB ...]
    ```
+
+   It needs Python 3.11 or later; where `python3` is older, run it as the project runs Python (`uv run`).
+   On a large project the per-declaration output is too large to commit (182 MB for 149,231 files):
+   `--no-declarations` gives the totals alone, and a GLOB limits the files read.
 
    Check `about.commit` is the pin and `about.lean_files_differ_from_commit` is false.
 3. Read `unclassified` from the top. Sort each word: a tactic (add it to the project's families file and run

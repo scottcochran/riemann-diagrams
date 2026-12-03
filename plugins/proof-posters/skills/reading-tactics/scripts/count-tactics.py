@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count the tactic steps written in a Lean 4 project's source, by a lexical rule, without building any Lean.
 
-    python3 count-tactics.py --root CHECKOUT [--families FILE] [--out FILE] [GLOB ...]
+    python3 count-tactics.py --root CHECKOUT [--families FILE] [--out FILE] [--no-declarations] [GLOB ...]
 
 Reads every file under CHECKOUT that a GLOB matches (default `**/*.lean`; anything under `.lake/` is left out)
 and writes one JSON object, to --out or to standard output: per declaration, the words that open its tactic
@@ -19,20 +19,36 @@ This reads text. It does not elaborate, so it sees what was written, not what ra
    that starts in column 0 with anything but `| where termination_by decreasing_by deriving with ) ] } ⟩`.
    Its name is the next word, prefixed by the open `namespace`s (a leading `_root_.` removes the prefix); a
    declaration with no name is `<kind>@<line>`. `mutual` blocks and names made by macros are not followed.
-3. Inside a declaration nothing is a step before the first `by`. From there a word is the head of a step when
-   it comes first after `by`, after a line break, after `;`, `<;>`, a `·` bullet (or a `.` opening a line) or
-   `=>`, after a head of the combinators family, after a `|` of a `first` (on its line, or opening the lines
-   below it), or after a `(` that is itself in such a place. A head is `[A-Za-z_][A-Za-z0-9_]*['?!]*`, so a
-   dotted name is not one. A word is not a head when it is a lone `_`, when [ignore].words of the families
-   file holds it, or when it opens a line, no family holds it, and `:=` or `:` follows it (a field or a
-   binder). Each `<;>` is counted as a step of its own.
+3. Inside a declaration nothing is a step before the first `by`. From there a line either starts a step or
+   continues the one above, by its indentation. The scan keeps the columns of the open tactic blocks. A line
+   starts a step when the line above ended where a step is due (below), or when it starts at the column of the
+   innermost block that is not to its right; a line to the right of that block continues the step above, and
+   no word on it is a head unless a `by`, `;` or `<;>` on it says so. A block opens at the word after a `by`
+   or a `·` bullet (or a `.` followed by a space, opening a line), and at the first line after a line that
+   ended where a step is due.
+   A step is due: after `by`, `;`, `<;>`, a bullet, or a head of the combinators family (and a number after
+   it, as in `iterate 3`); after a `(` that is itself in such a place; after `=>` on a line that opens with `|`
+   or holds one of `with case case' next conv conv_lhs conv_rhs match on_goal`, unless the `=>` (or `↦`) closes
+   a `fun` or `λ` on that line; after a `|` of a `first` (on its line, or opening the lines below it); and
+   after a `then` or `else` that ends a line.
+   A head is `[A-Za-z_][A-Za-z0-9_]*['?!]*`, so a dotted name is not one. A word where a step is due is not a
+   head when it is a lone `_`, when [ignore].words of the families file holds it, or when it opens a line, no
+   family holds it, and `:=` or `:` follows it (a field or a binder). Each `<;>` is counted as a step of its own.
 
-Where the rule is wrong, and in which direction: the first line of a term that continues below a step counts
-its opening word as a head (it lands in `unclassified`, or, when the word is also a tactic's name, in that
-tactic's count); a term-mode `calc`, `show`, `have`, `match` or `fun x => simp_lemma` after the first `by` is
-counted as a step; a tactic written by a macro or a project's own syntax is seen only by its own word; a tactic
-run inside another (the `simp` that `field_simp` or `positivity` calls) is not seen at all. Read `unclassified`
-before trusting a total: it holds both the tactics the families file lacks and the rule's misreadings.
+Where the rule is wrong, and in which direction. Counted and not a step: a structure field with arguments
+after a tactic block (`map_add' a b := by`), whose name lands in `unclassified`; a term that follows an arm's
+`=>` in a term-mode `match` after the first `by`; a term continued at the column of its step, or a file that
+indents with tabs. A step and not counted: one written to the right of the block it belongs to; a tactic after
+`=>` on a line the list above does not cover. Not seen at all: a tactic run inside another (the `simp` that
+`field_simp` or `positivity` calls); what a macro or a project's own syntax expands to, beyond its own word.
+A word that is both a tactic's name and a hypothesis's or a function's (`hint`, `conv`, `subst`, `lift`) is
+counted only where a step is due, which is what rule 2 changed: rule 1 took the first word of every line, and
+on one project of 149,231 files counted 890 `hint` steps where there were none. Read `unclassified` before trusting a total: it
+holds the tactics the families file lacks and the rule's misreadings.
+
+With --no-declarations the `files` object is left out and `about.files_sha256` stands for it: the SHA-256 of
+one `<sha256>  <path>` line per file read, in path order. Per declaration, a large project's output is large
+(182 MB for 149,231 files, against 62 kB without).
 
 Exit 1 with an ERROR line when the families file gives a word to two families, when no file matches, or when a
 file is not UTF-8. Standard library only, Python 3.11+.
@@ -46,7 +62,7 @@ import subprocess
 import sys
 import tomllib
 
-RULE = 1  # raise when the rule above changes: every count rests on it
+RULE = 2  # raise when the rule above changes: every count rests on it
 KINDS = ("theorem", "lemma", "def", "instance", "example", "abbrev", "structure", "class", "inductive", "opaque",
          "axiom")
 MODIFIERS = ("private", "protected", "public", "noncomputable", "unsafe", "partial", "nonrec", "scoped", "local")
@@ -129,50 +145,80 @@ def declarations(text):
                 name = name[len("_root_."):]
             else:
                 name = ".".join([s for k, s in spaces if k == "namespace"] + [name])
-            cur = [kind, name, no, [line[m.end(3):]]]
+            cur = [kind, name, no, [" " * m.end(3) + line[m.end(3):]]]
             found.append(cur)
     return [(k, name, no, "\n".join(body)) for k, name, no, body in found]
 
 
+ARMS = ("with", "case", "case'", "next", "conv", "conv_lhs", "conv_rhs", "match", "on_goal")
+OPENERS = ("then", "else")
+
+
 def steps(body, known, combinators, ignore):
     """The heads of the tactic steps of a declaration's blanked body, in order, by rule 3; and whether it has a `by`."""
-    tokens = TOKEN.findall(body)
-    heads, seen_by, here, line_start, in_first, depth = [], False, False, False, False, []
-    for i, t in enumerate(tokens):
-        nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
-        if t == "\n":
-            here, line_start = seen_by, True
+    heads, seen_by, in_first, open_next, blocks = [], False, False, False, []
+    for line in body.split("\n"):
+        tokens = [(m.group(), m.start()) for m in TOKEN.finditer(line)]
+        if not tokens:
             continue
-        if t == "by":
-            seen_by, here, line_start = True, True, False
-            continue
-        if not seen_by:
-            continue
-        if line_start and t != "|":
-            in_first = False
-        if t == "<;>":
-            heads.append(t)
-            here = True
-        elif t in (";", "·", "=>") or (t == "." and line_start):
-            here = True
-        elif t == "|" and in_first:
-            here = True
-        elif t == "(":
-            depth.append(here)
-        elif t == ")":
-            if depth:
-                depth.pop()
-            here = False
-        elif here and HEAD.match(t):
-            if t in ignore or t == "_" or (line_start and t not in known and nxt in (":=", ":")):
-                here = False
+        here, arm, funs, last_head = False, False, 0, None
+        first, col = tokens[0]
+        if seen_by:
+            while blocks and blocks[-1] > col:
+                blocks.pop()
+            if first == "|":
+                arm = True
+            elif first in ("·", "<;>") or (first == "." and len(tokens) > 1 and tokens[1][1] > col + 1):
+                in_first = False
+            elif open_next or not blocks:
+                blocks.append(col)
+                here = True
             else:
+                here = blocks[-1] == col
+            if here:
+                in_first = False
+        open_next = False
+        for i, (t, at) in enumerate(tokens):
+            nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+            if t == "by":
+                seen_by, here, last_head = True, True, None
+                if nxt:
+                    blocks.append(nxt[1])
+                continue
+            if not seen_by:
+                continue
+            was, here, combinator, last_head = here, False, last_head, None
+            if t == "<;>":
                 heads.append(t)
-                here = t in combinators
-                in_first = in_first or t == "first"
-        else:
-            here = False
-        line_start = False
+                here = True
+            elif t == ";":
+                here = True
+            elif i == 0 and (t == "·" or (t == "." and nxt and nxt[1] > at + 1)):
+                here = True
+                if nxt:
+                    blocks.append(nxt[1])
+            elif t in ("fun", "λ"):
+                funs += 1
+            elif t in ("=>", "↦"):
+                if funs:
+                    funs -= 1
+                else:
+                    here = arm and t == "=>"
+            elif t == "|":
+                here = in_first
+            elif t == "(":
+                here = was
+            elif was and t.isdigit() and combinator:
+                here, last_head = True, combinator
+            elif was and HEAD.match(t):
+                if not (t in ignore or t == "_" or (i == 0 and t not in known and nxt and nxt[0] in (":=", ":"))):
+                    heads.append(t)
+                    if t in combinators:
+                        here, last_head = True, t
+                    in_first = in_first or t == "first"
+            if t in ARMS:
+                arm = True
+        open_next = seen_by and (here or tokens[-1][0] in OPENERS)
     return heads, seen_by
 
 
@@ -205,6 +251,9 @@ def main(argv):
                 sys.exit(f"count-tactics: {argv[i]} needs a value")
             opts[argv[i]] = argv[i + 1]
             i += 2
+        elif argv[i] == "--no-declarations":
+            opts[argv[i]] = True
+            i += 1
         elif argv[i].startswith("--"):
             sys.exit(f"count-tactics: unknown option {argv[i]}")
         else:
@@ -276,6 +325,10 @@ def main(argv):
         "attributes": ranked(attributes),
         "files": out_files,
     }
+    if "--no-declarations" in opts:
+        del result["files"]
+        result["about"]["files_sha256"] = hashlib.sha256(
+            "".join(f"{v['sha256']}  {k}\n" for k, v in out_files.items()).encode()).hexdigest()
     text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
     if "--out" in opts:
         pathlib.Path(opts["--out"]).write_text(text, encoding="utf-8")
