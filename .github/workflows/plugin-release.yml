@@ -1,0 +1,85 @@
+# The plugin's release track (PLAN.md, Phase 5b). A release of the proof-posters plugin is a tag
+# proof-posters-vMAJOR.MINOR.PATCH, pushed by the custodian, never moved or reused, as a poster release is. The
+# two tracks are apart: release.yml answers to v* and this workflow to proof-posters-v*, and neither glob matches
+# the other's tags. Poster release v0.5.0 and plugin 0.5.0 are different things.
+#
+# This workflow checks the tag (the custodian's, annotated, with a message, on main, equal to the version in
+# plugin.json, greater than every earlier plugin tag), runs the plugin check as CI does, and creates the GitHub
+# release: a zip of the plugin folder, a zip of each skill's folder, plugin-release.json and SHA256SUMS, with
+# notes that open with the tag's message and say how to install at the tag. The zips are the files git tracks,
+# dated by the tagged commit, so the same tag gives the same bytes.
+#
+# A release does not gate installs: a marketplace added without a ref follows main. It is what a user pins to
+# (/plugin marketplace add scottcochran/riemann-diagrams#proof-posters-v0.5.0), and a record.
+name: plugin-release
+
+on:
+  push:
+    tags: ["proof-posters-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: The tag is the custodian's, annotated, on main, and the plugin's version
+        run: |
+          tag=${GITHUB_REF#refs/tags/}
+          [ "$GITHUB_ACTOR" = scottcochran ] || { echo "plugin-release: tags are pushed by the custodian only"; exit 1; }
+          [[ "$tag" =~ ^proof-posters-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "plugin-release: $tag is not proof-posters-vMAJOR.MINOR.PATCH"; exit 1; }
+          git fetch -q origin "refs/tags/$tag:refs/tags/$tag" --force
+          [ "$(git cat-file -t "refs/tags/$tag")" = tag ] || { echo "plugin-release: $tag is not annotated"; exit 1; }
+          [ -n "$(git tag -l --format='%(contents)' "$tag" | tr -d '[:space:]')" ] || { echo "plugin-release: $tag has no message"; exit 1; }
+          git merge-base --is-ancestor HEAD origin/main || { echo "plugin-release: $tag is not on main"; exit 1; }
+          git fetch -q origin "refs/tags/proof-posters-v*:refs/tags/proof-posters-v*"
+          python3 tools/plugin-release.py check --tag "$tag"
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/plugin.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Stage the assets
+        run: |
+          tag=${GITHUB_REF#refs/tags/}
+          # the checkout action fetches the tag peeled to its commit; the notes need the annotated tag's message
+          git fetch -q --force origin "refs/tags/$tag:refs/tags/$tag"
+          [ "$(git cat-file -t "refs/tags/$tag")" = tag ] || { echo "plugin-release: $tag is not annotated after fetch"; exit 1; }
+          TZ=UTC python3 tools/plugin-release.py stage "$tag" stage
+          (cd stage && sha256sum -c SHA256SUMS)
+          ls -la stage; head -30 notes.md
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=${GITHUB_REF#refs/tags/}
+          gh release create "$tag" --verify-tag --latest=false --title "proof-posters ${tag#proof-posters-v}" --notes-file notes.md stage/*

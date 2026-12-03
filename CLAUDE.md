@@ -24,7 +24,9 @@ And:
 - **Never loosen a check.** Fix a failure by recording what the source now says, traced to a source line.
 - **Never touch a published release or tag:** no edits, moves, deletions or re-creations, and no suggesting them. A
   wrong release gets a successor. The custodian (scottcochran) signs and pushes tags. Draft the message; don't
-  push.
+  push. The plugin's releases (`proof-posters-vX.Y.Z`, PLAN.md, Phase 5b) keep the same rule.
+- **Raise the plugin's version** in `plugins/proof-posters/.claude-plugin/plugin.json` with any change under its
+  `skills/` or `.claude-plugin/`; CI fails a pull request that does not.
 - **Stage files by name**, never a directory. Keep notes out of the tree.
 - Run Python with `uv run`. The generator is `uv run python diagrams/gen-diagrams.py` (and `--map`). Any
   WARNING or ERROR is a failure. An exit of 1 with a NOTE means anchors moved: run it again.
