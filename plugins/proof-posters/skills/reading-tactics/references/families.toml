@@ -1,0 +1,69 @@
+# The families count-tactics.py sorts tactic words into. This table is the skill's own classification, not a
+# fact about Lean: a poster that shows a family shows it as its own words. A word belongs to one family. A word
+# the sources use that is not here is reported as unclassified, never dropped; a word here that the sources
+# never use is reported as never seen. Where a tactic comes from (Lean core, Mathlib, the project) is not
+# recorded here: read it from the sources the proof pins (SKILL.md, "Where a tactic comes from").
+#
+# A project with its own tactics or its own grouping copies this file, changes it, and passes it with --families.
+
+[families.algebra]
+say = "normalises or decides an identity in a commutative ring, a field, a group or a module"
+tactics = ["ring", "ring_nf", "ring1", "field_simp", "norm_num", "linear_combination", "polyrith", "abel",
+           "abel_nf", "group", "noncomm_ring", "module"]
+
+[families.order]
+say = "proves an inequality or a sign: linear and nonlinear arithmetic, positivity, monotone congruence"
+tactics = ["linarith", "nlinarith", "positivity", "gcongr", "bound", "omega", "mono"]
+
+[families.casts]
+say = "moves coercions, or lifts a goal from one number type to a larger one"
+tactics = ["norm_cast", "push_cast", "exact_mod_cast", "assumption_mod_cast", "zify", "qify", "rify", "lift"]
+
+[families.logic]
+say = "reshapes the goal as logic: negation, contrapositive, contradiction, cases on a proposition, choice"
+tactics = ["push_neg", "contrapose", "by_contra", "by_cases", "wlog", "choose", "exfalso", "absurd",
+           "contradiction", "tauto", "classical"]
+
+[families.analysis]
+say = "discharges a side condition of analysis (continuity, measurability, differentiability) or works with filters"
+tactics = ["fun_prop", "continuity", "measurability", "filter_upwards", "borelize"]
+
+[families.simp]
+say = "rewrites to a normal form with the simp set, or closes the goal that way"
+tactics = ["simp", "simp_all", "simpa", "dsimp", "simp_rw", "norm_num1", "simp_arith"]
+
+[families.search]
+say = "closes the goal by a search or a decision procedure the author does not spell out"
+tactics = ["aesop", "grind", "decide", "trivial", "rfl", "assumption", "infer_instance"]
+
+[families.rewriting]
+say = "rewrites with named equations, unfolds a definition, or restates the goal"
+tactics = ["rw", "rwa", "rewrite", "erw", "nth_rw", "nth_rewrite", "subst", "subst_vars", "unfold", "delta",
+           "change", "conv", "conv_lhs", "conv_rhs", "symm", "trans"]
+
+[families.structure]
+say = "the skeleton of a proof: introduces, applies, splits, names an intermediate fact"
+tactics = ["intro", "intros", "rintro", "exact", "exacts", "apply", "refine", "refine'", "have", "obtain",
+           "rcases", "cases", "cases'", "induction", "induction'", "constructor", "use", "exists", "left",
+           "right", "ext", "funext", "congr", "congrm", "specialize", "set", "let", "show", "suffices", "calc",
+           "match", "next", "case", "rename_i", "clear", "revert", "generalize", "apply_fun", "convert",
+           "convert_to", "nomatch", "nofun", "fin_cases", "interval_cases", "rcongr",
+           "and_intros", "split", "split_ifs", "injection"]
+
+[families.combinators]
+say = "runs other tactics: on every goal, repeatedly, or as alternatives"
+tactics = ["try", "repeat", "repeat'", "all_goals", "any_goals", "first", "focus", "iterate", "on_goal",
+           "pick_goal", "swap", "rotate_left", "rotate_right", "<;>"]
+
+[families.left-in]
+say = "a search or a suggestion request left in the source: it asks the editor for a proof and is normally replaced by the answer"
+tactics = ["exact?", "apply?", "rw?", "simp?", "simp_all?", "aesop?", "hint", "show_term"]
+
+[families.trust]
+say = "closes a goal without a kernel-checked proof term, or by trusting the compiler"
+tactics = ["sorry", "admit", "native_decide"]
+
+# Words that open a line inside a tactic block and are never a tactic step: the continuation of the step above.
+[ignore]
+words = ["at", "with", "using", "only", "generalizing", "then", "else", "in", "from", "fun", "do", "where",
+         "deriving", "termination_by", "decreasing_by", "if", "by"]

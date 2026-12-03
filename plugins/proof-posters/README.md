@@ -12,18 +12,20 @@ repository is the first user, and its own copy of the project config is `proof-p
 | [`moving-pins`](skills/moving-pins/SKILL.md) | a source has new commits; a pin, re-read hash or derived-file hash fails; the daily sources check failed | every check passing by recording what the sources say, never by loosening one; the outputs byte-identical over two rounds; the list of posters to re-read |
 | [`linking-papers`](skills/linking-papers/SKILL.md) | a reference has no paper in the papers file, or a link needs checking | one verified, stable URL per reference, with how it was found |
 | [`extracting-lean-deps`](skills/extracting-lean-deps/SKILL.md) | a derived file about the formal proof must be rebuilt, or a poster needs a new fact about it | derived files read from the published export and the build cache, pinned by hash and commit |
+| [`reading-tactics`](skills/reading-tactics/SKILL.md) | asked which tactics or automation a formal proof uses, where one is concentrated, or whether searches or `sorry` were left in | a count of the tactic words in the source at a pin, per declaration and per family, by a recorded lexical rule (`count-tactics.py`); the words no family holds read by a person; the output saying it counts text and that nothing was elaborated |
 | [`recording-expectations`](skills/recording-expectations/SKILL.md) | an output is added, or what one reads, draws or says changes | every fact read from the sources, what it expects recorded as literals and compared both ways (`check-expectations.py` passing), every sentence one of four kinds, the bytes deterministic, the docs that count updated |
 | [`cutting-releases`](skills/cutting-releases/SKILL.md) | a release is due, or one needs checking | a class, a drafted tag message handed to the custodian, and a published release checked against the tree |
 | [`linking-posters`](skills/linking-posters/SKILL.md) | posters are to be linked to each other and to their sources, a link lands on nothing, or a reader cannot see where a link went | every link landing on an id that exists, at a pin or an allowed address, its target framed when opened (`check-links.py` passing), and a few targets seen in a browser |
 
 Each skill has a `SKILL.md` and, where a step is mechanical, a script under `scripts/` (Python standard library
 only) and reference tables under `references/`. Under Claude Code they are named `proof-posters:<skill>`.
-Three skills have a page to learn them from, each built on an example that was run:
+Four skills have a page to learn them from, each built on an example that was run:
 `recording-expectations/references/example.md` (one small output, broken by four changes to its source),
 `extracting-lean-deps/references/sketch.md` (the method in one picture, and a ten-statement example run through
 the reference tools, with each lesson's effect on it, and `docstrings.md` beside it, reading a formalisation's
-annotated docstrings, from riemann-masullo-diagrams), and `linking-posters/references/target-highlighting.md`
-(the markup and style of a framed target, from riemann-masullo-diagrams, and how to test one without being misled).
+annotated docstrings, from riemann-masullo-diagrams), `linking-posters/references/target-highlighting.md`
+(the markup and style of a framed target, from riemann-masullo-diagrams, and how to test one without being misled),
+and `reading-tactics/references/example.md` (a 51-line Lean file, its counts, the one word misread, and one run on the mirror at `c900e67c2f`).
 
 What stays out of the plugin because it is this repository's own: the poster recipe
 (`.claude/skills/drawing-posters/`), which applies recording-expectations with this repository's library, and the
@@ -89,6 +91,7 @@ part skips the skill that needs it.
 | A papers file, and a build check that fails on a reference with no entry or an entry with no reference | linking-papers | `diagrams/src/papers.toml`, checked by `diagrams/src/d_f4_literature.py` |
 | A release workflow that, on a pushed tag, publishes the outputs with a checksum file, and optionally a metadata file that names the tag and a Pages site that serves it (set up as `cutting-releases/references/pages-site.md` says; the site is public even for a private repository); on GitHub, since `verify-release.py` uses `gh` | cutting-releases | `.github/workflows/release.yml`, `pages.yml`, `tools/release-notes.py` |
 | A runbook and tools that read the formal proof's export and build cache and write the derived files, each with a `meta` file of the commits it was read at. The skill has no scripts | extracting-lean-deps | `tools/lean-edges/` and its `README.md` |
+| A checkout of the formal proof's Lean source at a pin, with every `.lean` file of the proof. `count-tactics.py` takes it as `--root` and reads no config. Optionally the project's own copy of `references/families.toml` | reading-tactics | run once, on a full checkout of the mirror at `MIRROR_COMMIT` (`references/example.md`); CI's mirror checkout is sparse (five files), and no poster reads tactic counts |
 | A poster library that writes ids on what a link may open, links through a registry of every poster's anchors (the committed manifest), and asks for a second run when anchors move; optionally, a style that frames a link's target | linking-posters | `diagrams/src/lib.py` (`REGISTRY`, `Canvas.link`, `halo`, `TOP`) and the generator's `NOTE`; the framing follows riemann-masullo-diagrams' (`references/target-highlighting.md`) |
 | Optionally, a skill for adding or reworking a poster with the project's own library, named in `[project].poster_skill` | recording-expectations defers to it for layout and look | `.claude/skills/drawing-posters/` |
 

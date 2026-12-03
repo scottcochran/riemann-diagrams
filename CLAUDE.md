@@ -51,6 +51,7 @@ repository's own, in `.claude/skills/`.
 | `proof-posters:moving-pins` | the blueprint or mirror moved; a pin, `NOTES_SHA256`, `CHECKS_SHA256` or a `LEAN_*_SHA256` fails; the daily `sources` run failed |
 | `proof-posters:linking-papers` | a reference has no entry in `diagrams/src/papers.toml` |
 | `proof-posters:extracting-lean-deps` | a `diagrams/src/lean-*.json` file must be rebuilt (`tools/lean-edges/README.md`) |
+| `proof-posters:reading-tactics` | asked which tactics or automation the Lean source uses, or for a poster of them; needs a full mirror checkout, not CI's sparse one |
 | `proof-posters:cutting-releases` | a release is due (PLAN.md, Phase 5), or a published one needs checking |
 | `proof-posters:recording-expectations` | the method for any poster: read, record, compare both ways, four kinds of sentence, deterministic |
 | `proof-posters:linking-posters` | posters are linked, a link lands on nothing, or a target should be framed when a link opens it |

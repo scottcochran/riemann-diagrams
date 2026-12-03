@@ -191,7 +191,7 @@ Depth | Statements | Published | Modified | New
 ## Skills
 
 The work that no script does is written up as Claude Code skills. Moving the pins, linking the papers, rebuilding
-the Lean-derived files and cutting a release are general: they are a plugin, `proof-posters`, in
+the Lean-derived files, counting the tactics a proof's source is written in and cutting a release are general: they are a plugin, `proof-posters`, in
 [plugins/proof-posters/](plugins/proof-posters/README.md). The plugin reads this repository's layout from `proof-posters.toml`, so another
 project can use it with a file of its own. Drawing a poster is specific to this repository and is in
 `.claude/skills/`. To install the plugin elsewhere:
