@@ -198,7 +198,31 @@ the project's declarations. There are 314 commits between them. The closures hol
 
 A renamed declaration counts as one that left and one that joined: names are all the comparison sees.
 
-## 11. What a verdict does not say
+## 11. How the proof is written (F11, F12)
+
+`diagrams/src/lean-tactics.json`, written by `tools/lean-edges/tactics.py`, is the one file here that is not read
+from the export or the cache. A tactic is not in either: elaboration leaves a term and discards the script. So
+the file is counted from the text of the mirror's source at `MIRROR_COMMIT`, all 149,231 `.lean` files, by the
+lexical rule of `count-tactics.py` in the `proof-posters` plugin (rule 2), and sorted by its `families.toml`.
+
+- **What a count is.** The word that opens a tactic step, as written. 836,131 declarations, 608,769 with a
+  tactic block, 8,545,712 steps; 8,497,178 fall in a family and 48,534, under 3,412 words, in none. The script's
+  docstring gives the rule and each case it misreads.
+- **What it is not.** Not what a tactic did, not the tactics run inside others, not a macro's expansion, and
+  not a measure of difficulty. The tree is the whole source, whether or not the main theorems use a declaration,
+  where the export holds only what they depend on.
+- **`sorry`.** Seven steps, five in `src/Challenge.lean` and two in `comparator/FormalConjecturesChallenge.lean`,
+  and the token occurs seven times. The fact behind the hint is section 8's: the export's axioms hold no
+  `sorryAx`. The export is of the tree at `MIRROR_PIN`, an earlier commit than the text counted.
+- **The blueprint's names.** Of its 1,194 Lean names, 449 are declarations with a tactic block, 731 are declared
+  with no step, and 14 have no declaration under that name by the rule. Twelve of the 14 are not compiled at
+  `MIRROR_COMMIT` (section 10); the other two are made by `alias`, which the rule does not read. The named
+  declarations hold 8,828 steps: the steps are in the helpers under them.
+
+The build checks the file's hash, its commits, the rule's number against the plugin's script and the families
+file's hash against the plugin's.
+
+## 12. What a verdict does not say
 
 - **Not that anything is proved.** A verdict reads references, which is what the compiler wrote, and checks
   nothing. The proof's status is the mirror's Comparator run, and its notes do not yet record a result.

@@ -75,6 +75,10 @@ PROP_CLASSES = ("outright", "conditional", "never", "absent")
 # src/lean-drift.json, what changed in the formal proof between MIRROR_PIN and MIRROR_COMMIT (tools/lean-edges/drift.py).
 LEAN_DRIFT_SHA256 = "07b7eb53e59f7ccf0f2d8e93c4babba212e9ef6ac539d157274f320de83d1688"
 LEAN_WEIGHT_SHA256 = "7ec0f3c130e12446aa1b6b1729d4945e64b6ec07c5921392017159a874f46245"
+# src/lean-tactics.json, the tactic steps written in the mirror's source at MIRROR_COMMIT, counted from its text by
+# the proof-posters plugin's count-tactics.py (tools/lean-edges/tactics.py, diagrams/EDGES.md). Pinned the same
+# way; the build also checks the rule's number and the families file it was counted with against the plugin's.
+LEAN_TACTICS_SHA256 = "ef39d9b387f690c2298c3c32c46138c5143e4aa88a688ed3edbd608a0f5383b0"
 # How an arrow is drawn by its verdict: (accent, or None for the arrow's own; dash; stroke width). An arrow the
 # formal proof bears out, directly or as a hypothesis, is drawn as before.
 VERDICT_STYLE = {
@@ -386,6 +390,32 @@ def read_weight(g):
         raise ValueError("src/lean-weight.json was read from other commits than the diagrams are drawn from: "
                          "rebuild it (tools/lean-edges/README.md)")
     return w
+
+
+TACTICS_SKILL = pathlib.Path(__file__).resolve().parents[2] / "plugins/proof-posters/skills/reading-tactics"
+
+
+def read_tactics(g):
+    """src/lean-tactics.json, checked: its hash against LEAN_TACTICS_SHA256; its commits against the blueprint's
+    and MIRROR_COMMIT; the rule it was counted by against RULE in the plugin's count-tactics.py; and the families
+    file it was sorted by against the plugin's families.toml, which is returned with it as `table`."""
+    raw = (pathlib.Path(__file__).parent / "lean-tactics.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != LEAN_TACTICS_SHA256:
+        raise ValueError(f"src/lean-tactics.json hashes to {digest[:12]}…, not {LEAN_TACTICS_SHA256[:12]}…: read what "
+                         "changed, bring diagrams/EDGES.md, F11 and F12 up to date, and update LEAN_TACTICS_SHA256")
+    t = json.loads(raw)
+    if t["blueprint"] != g.bp_full or t["mirror"] != g.mirror_full:
+        raise ValueError("src/lean-tactics.json was read from other commits than the diagrams are drawn from: "
+                         "rebuild it (tools/lean-edges/README.md)")
+    rule = re.search(r"^RULE = (\d+)", (TACTICS_SKILL / "scripts" / "count-tactics.py").read_text(encoding="utf-8"), re.M)
+    fam = (TACTICS_SKILL / "references" / "families.toml").read_bytes()
+    if not rule or int(rule.group(1)) != t["rule"] or hashlib.sha256(fam).hexdigest() != t["families_sha256"]:
+        raise ValueError("src/lean-tactics.json was counted by another rule or families file than the plugin's "
+                         f"reading-tactics has now (rule {t['rule']}, families {t['families_sha256'][:12]}…): rebuild "
+                         "it (tools/lean-edges/README.md)")
+    t["table"] = tomllib.loads(fam.decode("utf-8"))
+    return t
 
 
 def read_hypotheses(g):

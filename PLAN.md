@@ -7,7 +7,8 @@ with two of its eight posters waiting on things outside this repository, Phase 7
 first release whose posters link; what is left is Phase 4, two hand steps under Phase 5, and the decisions under
 "Open" at the end, of which 1 and 6 are taken. Phase 4 began on 2026.11.23: its edge data is done and every
 chapter and trace poster shows it; the statuses wait on the mirror's Comparator run. Phase 8, the frames the
-formal proof's references make possible, was planned and done the same day: F7 to F10.
+formal proof's references make possible, was planned and done the same day: F7 to F10. Phase 9, how the proof
+is written, was planned and done on 2026.12.03: F11 and F12.
 
 ## Goal
 
@@ -602,6 +603,41 @@ statements, not the declaration graph, and stays well under a megabyte.
 Order: 8a, then 8b, which need nothing new; then 8c, which has the most to say about the mathematics; 8d and 8e
 as wanted. Releases follow Phase 5's table: a batch of 8a's posters changes what they are verified against, a
 MAJOR that takes a MINOR before 1.0, and each new poster is a MINOR.
+
+### Phase 9: how the proof is written
+
+Phase 8 reads the proof as the kernel has it: terms and their references. The tactics that wrote those terms
+are in neither the export nor the cache, only in the source. This phase reads them there, with the plugin's
+reading-tactics: the word that opens each tactic step, counted from the text of every `.lean` file of the
+mirror at `MIRROR_COMMIT` by a lexical rule, and sorted into families that are the count's own grouping. Rule 5
+holds: nothing is elaborated, and each poster says that a count is of words as written.
+
+The data follows Phase 8's rule. `tools/lean-edges/tactics.py` writes one derived file,
+`src/lean-tactics.json`, of summaries only (116 kB), pinned by `LEAN_TACTICS_SHA256` and checked against
+`BP_COMMIT`, `MIRROR_COMMIT`, the rule's number and the families file's hash. It needs a full checkout of the
+mirror; the build and CI read only the file.
+
+- **9a: F11, by family and by word.** The families to scale, each family's words, the words used most, every
+  step that closes a goal unchecked (`sorry`, `admit`, `native_decide`) or asks the editor for a proof
+  (`exact?` and the like), and the words no family holds.
+- **9b: F12, by part of the tree.** Each part of `src/` with its mix of families, the directories with the most
+  steps, the spread of steps per declaration, the longest, and the blueprint's Lean names against the
+  declarations counted.
+
+What it does not show: what a tactic did, a tactic run inside another, where a tactic comes from (Lean, Mathlib
+or the project), and the tactics under each statement. The last was the first plan and the data refused it: the
+declarations the blueprint names hold 8,828 of the 8,545,712 steps, since the steps are in the helpers, and the
+weight file does not list helpers by name.
+
+Done 2026.12.03 as `d_f11_tactics.py` and `d_f12_tactic_areas.py`. The source holds 836,131 declarations, 608,769
+with a tactic block, and 8,545,712 steps; 8,497,178 are in a family. Structure, rewriting and simp hold 88.3% of
+the steps. There are 7 `sorry`, all in `src/Challenge.lean` and `comparator/FormalConjecturesChallenge.lean`,
+and no left-in search. `Development` holds 72.4% of the steps. Of the blueprint's 1,194 Lean names, 14 have no
+declaration under that name; 12 of those are not compiled at `MIRROR_COMMIT`, and two are made by `alias`. F11's
+build checks the totals, the steps by family, the twelve words used most and every trust and left-in step; F12's
+the steps by part, the spread, the three longest declarations and the 14 names. Not checked: the families
+file's words against a Mathlib commit, and a count by eye of a declaration with more than 6 steps. Two posters
+added is a MINOR release, not yet cut.
 
 ## Risks
 
