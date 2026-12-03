@@ -264,6 +264,16 @@ moved, `CHECKS_SHA256` moved for all three pages of `src/checks.toml`, and R1's 
 deploy included; `verify-release.py` checked the assets against the tree, and the site's `pins.json` names
 `v0.8.2`. Nothing was touched after the run.
 
+`v0.9.0` was cut 2026.12.03 from `3306a66` (the merge of pull request 57) by run 47070967672, a MINOR: F11 and
+F12 were added (Phase 9), and no pin moved. It is also the first release with R1's band 5 saying which proof is
+drawn, with `CHECKS_SHA256` holding a fourth page and the new expectation `MIRROR_MOVED` (pull request 54). The
+guard is a check added to an existing poster, which the table could read as MAJOR; it guards one sentence and
+changes no arrow, so the release stayed MINOR and the tag message names it. 46 assets, the 44 SVGs of both
+sets, each matching the tree at the tag byte for byte, `pins.json` and `SHA256SUMS`; 6 of the 44 are new or
+differ from `v0.8.2`'s: F11, F12 and R1 in each set. All 5 jobs passed, the Pages deploy included;
+`verify-release.py` checked the assets against the tree, and the site's `pins.json` names `v0.9.0`. Nothing was
+touched after the run.
+
 #### 5b: the plugin's releases
 
 Planned and built 2026.12.03. The `proof-posters` plugin has had a version of its own since 0.4.0, raised by hand
@@ -304,6 +314,14 @@ Not checked by the workflow: `claude plugin validate --strict`, which needs the 
 hand before a tag; and the plugin directory's safety scan and policy review. Not tested: the workflows
 themselves, which first run on a pull request and on the first tag. The earlier versions, 0.4.0 to 0.4.2, have
 no tags and get none: a tag made now would not be the release it names.
+
+Done 2026.12.03 (pull request 57). `plugin.yml` first ran on that pull request and passed. `proof-posters-v0.5.0`
+was cut the same day from `3306a66` by run 47070948075, the first run of `plugin-release.yml`, a MINOR:
+`reading-tactics` added to the six skills of 0.4.2. All 3 jobs passed. 10 assets: the plugin's zip, one zip for
+each of the 7 skills, `plugin-release.json` and `SHA256SUMS`. Each asset matches the checksum file, and the 8
+zips are byte for byte what `tools/plugin-release.py stage` writes from a checkout at the tag. The repository's
+latest release stayed `v0.9.0`. Nothing was touched after the run. Not checked: adding the marketplace at the
+tag, and whether the `proof-posters-v*` ruleset is set.
 
 ### Phase 6: other frames
 
@@ -678,7 +696,7 @@ declaration under that name; 12 of those are not compiled at `MIRROR_COMMIT`, an
 build checks the totals, the steps by family, the twelve words used most and every trust and left-in step; F12's
 the steps by part, the spread, the three longest declarations and the 14 names. Not checked: the families
 file's words against a Mathlib commit, and a count by eye of a declaration with more than 6 steps. Two posters
-added is a MINOR release, not yet cut.
+added is a MINOR release: `v0.9.0`, cut 2026.12.03 (Phase 5's done notes).
 
 ## Risks
 
