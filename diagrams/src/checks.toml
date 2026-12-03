@@ -1,5 +1,6 @@
 # The sources of R1's band 5, "What has been checked of the formal proof": the announcements and reports of the
-# checks run on the formal proof, one entry each. This is the diagram's own data, like papers.toml: the blueprint
+# checks run on the formal proof, one entry each, and the mirror's README, for what the mirror's main branch now
+# holds. This is the diagram's own data, like papers.toml: the blueprint
 # and the mirror carry none of it. A card of band 5 paraphrases these pages, and the build cannot fetch them, so
 # each entry records what was read: `read`, the day; `from` and `to`, the first and last words of the passage the
 # cards rest on; and `sha256`, the hash of that passage as tools/check-sources.py extracts it (the page's text with
@@ -38,3 +39,13 @@ read = "2026-11-28"
 from = "This post is an attempt to explain in simple terms"
 to = "it may be computationally costly."
 sha256 = "a842fcbd6eab421e35b2647be0f98e69ad8f790bcfded9cf1353eaac1b31cb5d"
+
+[mirror]
+title = "riemann-hypothesis: README.md on the main branch"
+author = "The maintainers of leanprover-community/riemann-hypothesis"
+url = "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/main/README.md"
+date = "undated; the passage gives 2026-11-25 as the day the repository moved"
+read = "2026-12-01"
+from = "This repo recently moved to a highly condensed version"
+to = "Prior progress is preserved on the `alpoge` branch."
+sha256 = "513c003e7717a48229c58a44c8387712176f8f901bd3d1f4f7ee83b828d4067b"

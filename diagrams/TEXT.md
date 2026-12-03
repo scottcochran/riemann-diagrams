@@ -130,7 +130,13 @@ standing:
   beneath it. The generator reads the notes and fails if they no longer hash to `NOTES_SHA256`, and reads
   `checks.toml` and fails if a page's recorded hash is not the one in `CHECKS_SHA256` (both in `src/bp.py`).
   The build cannot fetch the pages: `tools/check-sources.py` does, and with `--update` records a changed page,
-  which stops the build until the cards are re-read against it. The last card, that no check covers the
+  which stops the build until the cards are re-read against it. The amber card also paraphrases a fourth page of
+  `checks.toml`, the mirror's README on its `main` branch: that the repository moved on 25 November 2026 to a
+  highly condensed version, with prior progress on its `alpoge` branch. Its next sentence, that the mirror commit
+  read is dated before that move and so the posters draw the original proof, is computed from the commit's date
+  and guarded: the build fails unless that date is before `MIRROR_MOVED`. That the commit is on the `alpoge`
+  branch is not said on the poster: the build cannot see a branch, and `tools/check-upstream.py` checks it. The
+  last card, that no check covers the
   blueprint's edges or its words, is the posters' own reading.
 
 The rule for these is that a reader should be able to tell them from quotations. A quotation is in italics or

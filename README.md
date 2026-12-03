@@ -14,6 +14,12 @@ Its edges are then checked against the references of the published formal
 proof, read from Sutherland's export of it
 ([diagrams/EDGES.md](diagrams/EDGES.md)).
 
+The diagrams draw the original proof, as the blueprint read it. The community
+mirror's `main` branch has held a condensed version of the proof since 25
+November 2026 (its README, as read 2026-12-01). No diagram here draws that
+version: the blueprint describes the original, and its last commit is of 21
+November 2026.
+
 ## Posters
 
 Two generated SVG posters draw the proof for teaching. Open them on their own
@@ -230,7 +236,11 @@ edges, or whether the blueprint's words say what a declaration says.
   and its maintainers provided `Main.lean`, `Statements.lean` and
   `comparator.json`, which R1 states the theorems from, and the verification
   notes (`verification/NOTES.md`), which R1's band on what has been checked
-  paraphrases.
+  paraphrases. The mirror's README says the repository moved on 25 November
+  2026 to a highly condensed version, with prior progress preserved on its
+  `alpoge` branch. These diagrams read the mirror at `MIRROR_PIN` and
+  `MIRROR_COMMIT` (`diagrams/src/bp.py`), which are on that branch and not on
+  `main`; `tools/check-upstream.py` checks that they still are.
 * **The checks of the formal proof** that R1's band 5 reports are those
   described in three pages, recorded with the day each was read and a hash of
   the passage read in [`diagrams/src/checks.toml`](diagrams/src/checks.toml): Andrew Sutherland's
@@ -240,7 +250,9 @@ edges, or whether the blueprint's words say what a declaration says.
   and the Xena Project's post
   [“…and the proof is checked in Lean”](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/),
   whose four questions band 5 is arranged by. R1 paraphrases them and quotes
-  one sentence of the joint statement.
+  one sentence of the joint statement. A fourth entry records the mirror's
+  [README](https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/main/README.md)
+  on its `main` branch, for what that branch now holds.
 * **The blueprint tool** [chrisflav/blueprint](https://github.com/chrisflav/blueprint)
   defines the format the blueprint is written in and builds its website, which
   the full Graphviz graph links each statement to.

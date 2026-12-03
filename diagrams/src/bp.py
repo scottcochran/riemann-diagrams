@@ -46,16 +46,21 @@ MIRROR = pathlib.Path(os.environ.get("RIEMANN_MIRROR") or ROOT.parent / "leanpro
 BP_COMMIT = "137d976"
 MIRROR_PIN = "8c90877c"
 MIRROR_COMMIT = "c900e67c2f"
+# The mirror branch both mirror pins are on. The mirror's main branch has held another, condensed proof since
+# 2026-11-25 (src/checks.toml, mirror), and neither pin is on it. The build cannot see a branch: tools/check-upstream.py
+# checks that this one still holds both pins, and .github/workflows/sources.yml runs it daily.
+MIRROR_BRANCH = "alpoge"
 # verification/NOTES.md in the mirror, which band 5 of R1 paraphrases. The build fails if the file no longer
 # hashes to this, so that the three cards are re-read against the new text rather than left standing.
 NOTES_SHA256 = "26bbad4a892d241b19aa9ec05f56c45334a7e73d8650b4b4e18f61e627bf685e"
-# The pages band 5 of R1 rests on besides the notes (src/checks.toml): the hash of each passage as it was read when
-# the cards were written. The build fails if checks.toml records another, which tools/check-sources.py --update
+# The pages band 5 of R1 rests on besides the notes (src/checks.toml), the mirror's README among them: the hash of
+# each passage as it was read when the cards were written. The build fails if checks.toml records another, which tools/check-sources.py --update
 # writes when a page has changed, so that the cards are re-read against the new text and these bumped.
 CHECKS_SHA256 = {
     "sutherland": "983621afd35d9701daf7cb43ca6e4b62e17c0478403889d5511bf6258176438c",
     "community": "f72c0f5e14fe484143c787cb57694a3df2f6ac9cec74f8e440b2bf3077167c40",
     "xena": "a842fcbd6eab421e35b2647be0f98e69ad8f790bcfded9cf1353eaac1b31cb5d",
+    "mirror": "513c003e7717a48229c58a44c8387712176f8f901bd3d1f4f7ee83b828d4067b",
 }
 # src/lean-edges.json, the verdict on every blueprint arrow from the formal proof's references (tools/lean-edges/,
 # diagrams/EDGES.md). The build fails if the file no longer hashes to this, so that a rebuilt file is read, and
@@ -149,6 +154,15 @@ def git_at(path, pin, what):
     return full[:10] + ("+" if dirty.strip() else "")
 
 
+def git_date(path):
+    """The committer date of a checkout's commit, as YYYY-MM-DD in the committer's own time zone: what the commit
+    records, the same on every machine."""
+    out = subprocess.run(["git", "-C", str(path), "show", "-s", "--format=%cs", "HEAD"], capture_output=True, text=True)
+    if out.returncode or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", out.stdout.strip()):
+        raise ValueError(f"{path}: cannot read the date of its commit")
+    return out.stdout.strip()
+
+
 BP_URL = "https://github.com/chrisflav/riemann-blueprint"
 MIRROR_URL = "https://github.com/leanprover-community/riemann-hypothesis"
 
@@ -212,7 +226,7 @@ MAIN_HEADER = ("module", "@[expose] public section")
 
 def read_mirror():
     """The theorems of Main.lean and the Prop definitions of Statements.lean, checked against comparator.json;
-    and the verification notes, checked against NOTES_SHA256."""
+    the verification notes, checked against NOTES_SHA256; and the commit read, with its date."""
     notes = MIRROR / "verification" / "NOTES.md"
     if not notes.exists():
         raise ValueError(f"no {notes}: R1's band 5 paraphrases it, and the build checks it has not changed")
@@ -260,7 +274,7 @@ def read_mirror():
     if not m:
         raise ValueError(f"lean-toolchain: cannot parse {toolchain!r}")
     return {"theorems": theorems, "props": props, "axioms": cfg["permitted_axioms"], "notes_sha256": digest,
-            "lean": m.group(1), "commit": git_at(MIRROR, MIRROR_COMMIT, "the mirror")}
+            "lean": m.group(1), "commit": git_at(MIRROR, MIRROR_COMMIT, "the mirror"), "date": git_date(MIRROR)}
 
 
 def read_checks():
