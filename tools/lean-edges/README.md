@@ -117,3 +117,20 @@ py tools/lean-edges/drift.py $BP $D/export-run/edges.graph.pkl $D/edges.graph.pk
 ```
 
 `drift.py`'s docstring says how names are sorted into user-written, auxiliary and private, and why.
+
+## The tactics file
+
+`diagrams/src/lean-tactics.json`, which F11 and F12 read, is the one file here that needs neither the export nor
+the cache: it counts the tactic steps in the text of the mirror's source. It needs a full checkout of the mirror
+at `MIRROR_COMMIT`, with no `.lean` file changed or untracked (CI's sparse checkout will not do), and the
+`proof-posters` plugin in this repository, whose `count-tactics.py` holds the rule and whose `families.toml`
+sorts the words. `meta-tactics.json` records the two commits, the rule's number and the families file's hash;
+the script stops if any differs.
+
+```sh
+uv run python tools/lean-edges/tactics.py $BP <mirror checkout> \
+  --meta tools/lean-edges/meta-tactics.json > diagrams/src/lean-tactics.json                         # 4 min
+```
+
+`tactics.py`'s docstring says what the file holds. After a change to the rule or the families file, update
+`meta-tactics.json`, rebuild, and set `LEAN_TACTICS_SHA256` in `diagrams/src/bp.py`.

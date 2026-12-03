@@ -1,0 +1,6300 @@
+{
+ "about": "The tactic steps written in the mirror's Lean source: the words that open them, counted from the text of every .lean file by the lexical rule of the proof-posters plugin's count-tactics.py and sorted by its families.toml. Written by tools/lean-edges/tactics.py; the README beside it says how to rebuild it. No Lean was built and nothing was elaborated: a count is of words as written, not of what a tactic did.",
+ "blueprint": "137d97602647e450901981a7decfb86ab3024a48",
+ "mirror": "c900e67c2fcd1fdb041685820bbd2b867fbc5a4b",
+ "rule": 2,
+ "families_sha256": "5aaf191244dbd91ccfa7f51f97f30075cf68d322239681e4b66da1aa700b0d3b",
+ "script": "plugins/proof-posters/skills/reading-tactics/scripts/count-tactics.py",
+ "families": {
+  "structure": {
+   "say": "the skeleton of a proof: introduces, applies, splits, names an intermediate fact",
+   "steps": 5101888,
+   "declarations": 535932,
+   "words": {
+    "have": {
+     "steps": 1875861,
+     "declarations": 333777
+    },
+    "exact": {
+     "steps": 909604,
+     "declarations": 377971
+    },
+    "obtain": {
+     "steps": 492988,
+     "declarations": 191692
+    },
+    "intro": {
+     "steps": 438978,
+     "declarations": 192748
+    },
+    "refine": {
+     "steps": 438167,
+     "declarations": 230496
+    },
+    "apply": {
+     "steps": 133693,
+     "declarations": 100458
+    },
+    "let": {
+     "steps": 124344,
+     "declarations": 59467
+    },
+    "show": {
+     "steps": 82471,
+     "declarations": 52123
+    },
+    "ext": {
+     "steps": 78215,
+     "declarations": 59772
+    },
+    "rintro": {
+     "steps": 76841,
+     "declarations": 50980
+    },
+    "set": {
+     "steps": 65745,
+     "declarations": 33251
+    },
+    "funext": {
+     "steps": 62528,
+     "declarations": 45182
+    },
+    "congr": {
+     "steps": 52639,
+     "declarations": 41613
+    },
+    "induction": {
+     "steps": 44669,
+     "declarations": 38912
+    },
+    "intros": {
+     "steps": 40821,
+     "declarations": 39209
+    },
+    "rcases": {
+     "steps": 39995,
+     "declarations": 30033
+    },
+    "calc": {
+     "steps": 33209,
+     "declarations": 24523
+    },
+    "constructor": {
+     "steps": 29649,
+     "declarations": 26575
+    },
+    "split_ifs": {
+     "steps": 28989,
+     "declarations": 22986
+    },
+    "fin_cases": {
+     "steps": 11751,
+     "declarations": 6271
+    },
+    "convert": {
+     "steps": 10482,
+     "declarations": 7957
+    },
+    "cases": {
+     "steps": 10396,
+     "declarations": 6788
+    },
+    "generalize": {
+     "steps": 7807,
+     "declarations": 4729
+    },
+    "right": {
+     "steps": 2277,
+     "declarations": 2024
+    },
+    "left": {
+     "steps": 2017,
+     "declarations": 1747
+    },
+    "exacts": {
+     "steps": 1817,
+     "declarations": 1450
+    },
+    "clear": {
+     "steps": 1584,
+     "declarations": 1394
+    },
+    "suffices": {
+     "steps": 1218,
+     "declarations": 1190
+    },
+    "revert": {
+     "steps": 959,
+     "declarations": 841
+    },
+    "case": {
+     "steps": 840,
+     "declarations": 162
+    },
+    "next": {
+     "steps": 384,
+     "declarations": 136
+    },
+    "rename_i": {
+     "steps": 336,
+     "declarations": 225
+    },
+    "interval_cases": {
+     "steps": 239,
+     "declarations": 208
+    },
+    "split": {
+     "steps": 146,
+     "declarations": 129
+    },
+    "match": {
+     "steps": 109,
+     "declarations": 98
+    },
+    "injection": {
+     "steps": 54,
+     "declarations": 42
+    },
+    "specialize": {
+     "steps": 21,
+     "declarations": 10
+    },
+    "induction'": {
+     "steps": 15,
+     "declarations": 15
+    },
+    "apply_fun": {
+     "steps": 14,
+     "declarations": 14
+    },
+    "refine'": {
+     "steps": 12,
+     "declarations": 12
+    },
+    "use": {
+     "steps": 4,
+     "declarations": 4
+    }
+   }
+  },
+  "rewriting": {
+   "say": "rewrites with named equations, unfolds a definition, or restates the goal",
+   "steps": 1737038,
+   "declarations": 445570,
+   "words": {
+    "rw": {
+     "steps": 1501079,
+     "declarations": 418527
+    },
+    "unfold": {
+     "steps": 94400,
+     "declarations": 72107
+    },
+    "change": {
+     "steps": 47804,
+     "declarations": 31951
+    },
+    "subst": {
+     "steps": 39512,
+     "declarations": 30749
+    },
+    "rwa": {
+     "steps": 35096,
+     "declarations": 28456
+    },
+    "conv_lhs": {
+     "steps": 8581,
+     "declarations": 7698
+    },
+    "conv_rhs": {
+     "steps": 4029,
+     "declarations": 3725
+    },
+    "erw": {
+     "steps": 3483,
+     "declarations": 2341
+    },
+    "symm": {
+     "steps": 1863,
+     "declarations": 1787
+    },
+    "delta": {
+     "steps": 407,
+     "declarations": 325
+    },
+    "nth_rewrite": {
+     "steps": 355,
+     "declarations": 337
+    },
+    "rewrite": {
+     "steps": 140,
+     "declarations": 70
+    },
+    "subst_vars": {
+     "steps": 118,
+     "declarations": 95
+    },
+    "nth_rw": {
+     "steps": 72,
+     "declarations": 66
+    },
+    "trans": {
+     "steps": 57,
+     "declarations": 53
+    },
+    "conv": {
+     "steps": 42,
+     "declarations": 38
+    }
+   }
+  },
+  "simp": {
+   "say": "rewrites to a normal form with the simp set, or closes the goal that way",
+   "steps": 714721,
+   "declarations": 299826,
+   "words": {
+    "simp": {
+     "steps": 605125,
+     "declarations": 271867
+    },
+    "simpa": {
+     "steps": 97508,
+     "declarations": 65423
+    },
+    "simp_rw": {
+     "steps": 5904,
+     "declarations": 4445
+    },
+    "dsimp": {
+     "steps": 4807,
+     "declarations": 3465
+    },
+    "simp_all": {
+     "steps": 1377,
+     "declarations": 1134
+    }
+   }
+  },
+  "order": {
+   "say": "proves an inequality or a sign: linear and nonlinear arithmetic, positivity, monotone congruence",
+   "steps": 226679,
+   "declarations": 70483,
+   "words": {
+    "omega": {
+     "steps": 114276,
+     "declarations": 45319
+    },
+    "linarith": {
+     "steps": 55064,
+     "declarations": 19768
+    },
+    "positivity": {
+     "steps": 34383,
+     "declarations": 15403
+    },
+    "nlinarith": {
+     "steps": 16090,
+     "declarations": 9428
+    },
+    "gcongr": {
+     "steps": 6860,
+     "declarations": 4134
+    },
+    "mono": {
+     "steps": 5,
+     "declarations": 5
+    },
+    "bound": {
+     "steps": 1,
+     "declarations": 1
+    }
+   }
+  },
+  "algebra": {
+   "say": "normalises or decides an identity in a commutative ring, a field, a group or a module",
+   "steps": 173844,
+   "declarations": 91290,
+   "words": {
+    "ring": {
+     "steps": 90555,
+     "declarations": 57912
+    },
+    "linear_combination": {
+     "steps": 22050,
+     "declarations": 14071
+    },
+    "norm_num": {
+     "steps": 19050,
+     "declarations": 10778
+    },
+    "field_simp": {
+     "steps": 15301,
+     "declarations": 11452
+    },
+    "abel": {
+     "steps": 13590,
+     "declarations": 9896
+    },
+    "group": {
+     "steps": 8164,
+     "declarations": 4785
+    },
+    "module": {
+     "steps": 2075,
+     "declarations": 1530
+    },
+    "ring_nf": {
+     "steps": 1458,
+     "declarations": 1206
+    },
+    "noncomm_ring": {
+     "steps": 1381,
+     "declarations": 863
+    },
+    "ring1": {
+     "steps": 195,
+     "declarations": 136
+    },
+    "abel_nf": {
+     "steps": 25,
+     "declarations": 22
+    }
+   }
+  },
+  "logic": {
+   "say": "reshapes the goal as logic: negation, contrapositive, contradiction, cases on a proposition, choice",
+   "steps": 158883,
+   "declarations": 96269,
+   "words": {
+    "by_cases": {
+     "steps": 62220,
+     "declarations": 43898
+    },
+    "classical": {
+     "steps": 33280,
+     "declarations": 33092
+    },
+    "choose": {
+     "steps": 27679,
+     "declarations": 20866
+    },
+    "by_contra": {
+     "steps": 25732,
+     "declarations": 21103
+    },
+    "push_neg": {
+     "steps": 5432,
+     "declarations": 4790
+    },
+    "exfalso": {
+     "steps": 3613,
+     "declarations": 3081
+    },
+    "tauto": {
+     "steps": 827,
+     "declarations": 576
+    },
+    "wlog": {
+     "steps": 55,
+     "declarations": 43
+    },
+    "contradiction": {
+     "steps": 25,
+     "declarations": 17
+    },
+    "absurd": {
+     "steps": 17,
+     "declarations": 14
+    },
+    "contrapose": {
+     "steps": 3,
+     "declarations": 3
+    }
+   }
+  },
+  "combinators": {
+   "say": "runs other tactics: on every goal, repeatedly, or as alternatives",
+   "steps": 149757,
+   "declarations": 78141,
+   "words": {
+    "<;>": {
+     "steps": 93972,
+     "declarations": 70042
+    },
+    "first": {
+     "steps": 50590,
+     "declarations": 47191
+    },
+    "try": {
+     "steps": 2228,
+     "declarations": 1255
+    },
+    "all_goals": {
+     "steps": 1636,
+     "declarations": 1302
+    },
+    "swap": {
+     "steps": 1151,
+     "declarations": 1021
+    },
+    "rotate_left": {
+     "steps": 64,
+     "declarations": 47
+    },
+    "repeat": {
+     "steps": 48,
+     "declarations": 26
+    },
+    "repeat'": {
+     "steps": 26,
+     "declarations": 14
+    },
+    "rotate_right": {
+     "steps": 19,
+     "declarations": 15
+    },
+    "on_goal": {
+     "steps": 11,
+     "declarations": 7
+    },
+    "any_goals": {
+     "steps": 6,
+     "declarations": 6
+    },
+    "iterate": {
+     "steps": 4,
+     "declarations": 2
+    },
+    "focus": {
+     "steps": 2,
+     "declarations": 2
+    }
+   }
+  },
+  "search": {
+   "say": "closes the goal by a search or a decision procedure the author does not spell out",
+   "steps": 145802,
+   "declarations": 115812,
+   "words": {
+    "rfl": {
+     "steps": 88050,
+     "declarations": 68447
+    },
+    "assumption": {
+     "steps": 41576,
+     "declarations": 39270
+    },
+    "infer_instance": {
+     "steps": 7815,
+     "declarations": 6049
+    },
+    "decide": {
+     "steps": 5416,
+     "declarations": 2101
+    },
+    "trivial": {
+     "steps": 2817,
+     "declarations": 2546
+    },
+    "grind": {
+     "steps": 103,
+     "declarations": 44
+    },
+    "aesop": {
+     "steps": 25,
+     "declarations": 22
+    }
+   }
+  },
+  "casts": {
+   "say": "moves coercions, or lifts a goal from one number type to a larger one",
+   "steps": 69309,
+   "declarations": 38636,
+   "words": {
+    "exact_mod_cast": {
+     "steps": 38379,
+     "declarations": 23882
+    },
+    "push_cast": {
+     "steps": 29816,
+     "declarations": 20738
+    },
+    "norm_cast": {
+     "steps": 839,
+     "declarations": 747
+    },
+    "lift": {
+     "steps": 201,
+     "declarations": 134
+    },
+    "zify": {
+     "steps": 74,
+     "declarations": 55
+    }
+   }
+  },
+  "analysis": {
+   "say": "discharges a side condition of analysis (continuity, measurability, differentiability) or works with filters",
+   "steps": 19250,
+   "declarations": 13137,
+   "words": {
+    "filter_upwards": {
+     "steps": 12448,
+     "declarations": 9120
+    },
+    "fun_prop": {
+     "steps": 6585,
+     "declarations": 4565
+    },
+    "borelize": {
+     "steps": 141,
+     "declarations": 136
+    },
+    "continuity": {
+     "steps": 53,
+     "declarations": 48
+    },
+    "measurability": {
+     "steps": 23,
+     "declarations": 19
+    }
+   }
+  },
+  "trust": {
+   "say": "closes a goal without a kernel-checked proof term, or by trusting the compiler",
+   "steps": 7,
+   "declarations": 7,
+   "words": {
+    "sorry": {
+     "steps": 7,
+     "declarations": 7
+    }
+   }
+  },
+  "left-in": {
+   "say": "a search or a suggestion request left in the source: it asks the editor for a proof and is normally replaced by the answer",
+   "steps": 0,
+   "declarations": 0,
+   "words": {}
+  }
+ },
+ "files_sha256": "ce63674709f64967acfeaf1dd719f42c47e8583876c56390206dda1a2a31402e",
+ "totals": {
+  "files": 149231,
+  "declarations": 836131,
+  "declarations_with_by": 608769,
+  "tactic_declarations": 608769,
+  "steps": 8545712,
+  "classified": 8497178,
+  "unclassified": 48534,
+  "unclassified_words": 3412,
+  "sorry_tokens": 7
+ },
+ "never_seen": [
+  "admit",
+  "aesop?",
+  "and_intros",
+  "apply?",
+  "assumption_mod_cast",
+  "cases'",
+  "congrm",
+  "convert_to",
+  "exact?",
+  "exists",
+  "hint",
+  "native_decide",
+  "nofun",
+  "nomatch",
+  "norm_num1",
+  "pick_goal",
+  "polyrith",
+  "qify",
+  "rcongr",
+  "rify",
+  "rw?",
+  "show_term",
+  "simp?",
+  "simp_all?",
+  "simp_arith"
+ ],
+ "unclassified": [
+  {
+   "word": "with_unfolding_all",
+   "steps": 5632,
+   "declarations": 757
+  },
+  {
+   "word": "haveI",
+   "steps": 5098,
+   "declarations": 3272
+  },
+  {
+   "word": "push",
+   "steps": 3717,
+   "declarations": 3337
+  },
+  {
+   "word": "set_option",
+   "steps": 2703,
+   "declarations": 2431
+  },
+  {
+   "word": "beta_reduce",
+   "steps": 2692,
+   "declarations": 2020
+  },
+  {
+   "word": "ext1",
+   "steps": 2513,
+   "declarations": 1898
+  },
+  {
+   "word": "map_smul'",
+   "steps": 2032,
+   "declarations": 2032
+  },
+  {
+   "word": "map_mul'",
+   "steps": 1752,
+   "declarations": 1751
+  },
+  {
+   "word": "replace",
+   "steps": 1400,
+   "declarations": 932
+  },
+  {
+   "word": "map_add'",
+   "steps": 1339,
+   "declarations": 1339
+  },
+  {
+   "word": "letI",
+   "steps": 1276,
+   "declarations": 825
+  },
+  {
+   "word": "right_inv",
+   "steps": 1059,
+   "declarations": 1059
+  },
+  {
+   "word": "choose!",
+   "steps": 941,
+   "declarations": 869
+  },
+  {
+   "word": "done",
+   "steps": 898,
+   "declarations": 526
+  },
+  {
+   "word": "open",
+   "steps": 563,
+   "declarations": 466
+  },
+  {
+   "word": "left_inv",
+   "steps": 465,
+   "declarations": 465
+  },
+  {
+   "word": "ac_rfl",
+   "steps": 402,
+   "declarations": 311
+  },
+  {
+   "word": "smul_mem'",
+   "steps": 374,
+   "declarations": 374
+  },
+  {
+   "word": "solve_by_elim",
+   "steps": 343,
+   "declarations": 333
+  },
+  {
+   "word": "by_contra!",
+   "steps": 312,
+   "declarations": 294
+  },
+  {
+   "word": "clear_value",
+   "steps": 287,
+   "declarations": 258
+  },
+  {
+   "word": "invFun",
+   "steps": 243,
+   "declarations": 243
+  },
+  {
+   "word": "map_comp",
+   "steps": 216,
+   "declarations": 216
+  },
+  {
+   "word": "map_sum",
+   "steps": 215,
+   "declarations": 211
+  },
+  {
+   "word": "match_scalars",
+   "steps": 212,
+   "declarations": 162
+  },
+  {
+   "word": "zero_mem'",
+   "steps": 210,
+   "declarations": 210
+  },
+  {
+   "word": "add_mem'",
+   "steps": 179,
+   "declarations": 179
+  },
+  {
+   "word": "algebraize",
+   "steps": 168,
+   "declarations": 160
+  },
+  {
+   "word": "monicity!",
+   "steps": 161,
+   "declarations": 155
+  },
+  {
+   "word": "smul_eq_mul",
+   "steps": 159,
+   "declarations": 151
+  },
+  {
+   "word": "enter",
+   "steps": 155,
+   "declarations": 119
+  },
+  {
+   "word": "neg_mem'",
+   "steps": 149,
+   "declarations": 149
+  },
+  {
+   "word": "inv_mem'",
+   "steps": 148,
+   "declarations": 148
+  },
+  {
+   "word": "commutes'",
+   "steps": 132,
+   "declarations": 132
+  },
+  {
+   "word": "mul_smul",
+   "steps": 127,
+   "declarations": 127
+  },
+  {
+   "word": "h",
+   "steps": 112,
+   "declarations": 85
+  },
+  {
+   "word": "arg",
+   "steps": 105,
+   "declarations": 92
+  },
+  {
+   "word": "exact_by_kernel",
+   "steps": 102,
+   "declarations": 26
+  },
+  {
+   "word": "mul_mem'",
+   "steps": 100,
+   "declarations": 100
+  },
+  {
+   "word": "skip",
+   "steps": 98,
+   "declarations": 86
+  }
+ ],
+ "unclassified_rest": {
+  "words": 3372,
+  "steps": 9745
+ },
+ "attributes": [
+  {
+   "attribute": "expose",
+   "uses": 149210
+  },
+  {
+   "attribute": "instance",
+   "uses": 46305
+  },
+  {
+   "attribute": "simp",
+   "uses": 3474
+  },
+  {
+   "attribute": "reducible",
+   "uses": 705
+  },
+  {
+   "attribute": "-instance",
+   "uses": 408
+  },
+  {
+   "attribute": "reassoc",
+   "uses": 190
+  },
+  {
+   "attribute": "irreducible",
+   "uses": 78
+  },
+  {
+   "attribute": "ext",
+   "uses": 76
+  },
+  {
+   "attribute": "instance_reducible",
+   "uses": 73
+  },
+  {
+   "attribute": "to_additive",
+   "uses": 37
+  },
+  {
+   "attribute": "fun_prop",
+   "uses": 28
+  },
+  {
+   "attribute": "no_expose",
+   "uses": 12
+  },
+  {
+   "attribute": "simps",
+   "uses": 9
+  },
+  {
+   "attribute": "nolint",
+   "uses": 8
+  },
+  {
+   "attribute": "elab_as_elim",
+   "uses": 5
+  },
+  {
+   "attribute": "coe",
+   "uses": 4
+  }
+ ],
+ "areas": {
+  "CompanionTheory": {
+   "files": 1946,
+   "declarations": 10705,
+   "with_by": 7909,
+   "steps": 116079,
+   "unclassified": 549,
+   "families": {
+    "algebra": 2332,
+    "order": 3304,
+    "casts": 925,
+    "logic": 2418,
+    "analysis": 410,
+    "simp": 12286,
+    "search": 1683,
+    "rewriting": 21129,
+    "structure": 68988,
+    "combinators": 2055
+   }
+  },
+  "Development": {
+   "files": 121214,
+   "declarations": 565349,
+   "with_by": 430182,
+   "steps": 6193270,
+   "unclassified": 37662,
+   "families": {
+    "algebra": 113783,
+    "order": 130992,
+    "casts": 44135,
+    "logic": 110283,
+    "analysis": 13429,
+    "simp": 509190,
+    "search": 117365,
+    "rewriting": 1228416,
+    "structure": 3767734,
+    "combinators": 120281
+   }
+  },
+  "Formalism": {
+   "files": 15292,
+   "declarations": 174469,
+   "with_by": 112657,
+   "steps": 1482939,
+   "unclassified": 5767,
+   "families": {
+    "algebra": 39926,
+    "order": 71891,
+    "casts": 17666,
+    "logic": 29398,
+    "analysis": 2474,
+    "simp": 127192,
+    "search": 17381,
+    "rewriting": 326772,
+    "structure": 825292,
+    "combinators": 19180
+   }
+  },
+  "GroundTheory": {
+   "files": 6667,
+   "declarations": 50127,
+   "with_by": 32264,
+   "steps": 410077,
+   "unclassified": 2871,
+   "families": {
+    "algebra": 8334,
+    "order": 9698,
+    "casts": 3450,
+    "logic": 9597,
+    "analysis": 1520,
+    "simp": 32462,
+    "search": 5215,
+    "rewriting": 89079,
+    "structure": 246204,
+    "combinators": 1647
+   }
+  },
+  "Lemmata": {
+   "files": 158,
+   "declarations": 235,
+   "with_by": 229,
+   "steps": 4670,
+   "unclassified": 11,
+   "families": {
+    "algebra": 99,
+    "order": 53,
+    "casts": 21,
+    "logic": 106,
+    "analysis": 7,
+    "simp": 359,
+    "search": 23,
+    "rewriting": 992,
+    "structure": 2988,
+    "combinators": 11
+   }
+  },
+  "PositivityTheory": {
+   "files": 355,
+   "declarations": 3124,
+   "with_by": 2013,
+   "steps": 26506,
+   "unclassified": 101,
+   "families": {
+    "algebra": 817,
+    "order": 751,
+    "casts": 205,
+    "logic": 478,
+    "analysis": 100,
+    "simp": 2317,
+    "search": 329,
+    "rewriting": 5591,
+    "structure": 15249,
+    "combinators": 568
+   }
+  },
+  "ReciprocityTheory": {
+   "files": 3581,
+   "declarations": 32042,
+   "with_by": 23497,
+   "steps": 312069,
+   "unclassified": 1572,
+   "families": {
+    "algebra": 8548,
+    "order": 9986,
+    "casts": 2903,
+    "logic": 6600,
+    "analysis": 1310,
+    "simp": 30914,
+    "search": 3804,
+    "rewriting": 65041,
+    "structure": 175378,
+    "combinators": 6013
+   }
+  },
+  "Supplements": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "comparator": {
+   "files": 4,
+   "declarations": 18,
+   "with_by": 12,
+   "steps": 95,
+   "unclassified": 1,
+   "families": {
+    "algebra": 5,
+    "order": 4,
+    "casts": 4,
+    "logic": 3,
+    "simp": 1,
+    "search": 2,
+    "rewriting": 18,
+    "structure": 53,
+    "combinators": 2,
+    "trust": 2
+   }
+  },
+  "scripts": {
+   "files": 7,
+   "declarations": 33,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "src": {
+   "files": 3,
+   "declarations": 18,
+   "with_by": 6,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "structure": 2,
+    "trust": 5
+   }
+  },
+  "tools": {
+   "files": 3,
+   "declarations": 7,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  }
+ },
+ "subareas": {
+  "CompanionTheory/AutomorphicTheory": {
+   "files": 436,
+   "declarations": 2473,
+   "with_by": 1735,
+   "steps": 26874,
+   "unclassified": 98,
+   "families": {
+    "algebra": 509,
+    "order": 1318,
+    "casts": 268,
+    "logic": 443,
+    "analysis": 94,
+    "simp": 2188,
+    "search": 334,
+    "rewriting": 5099,
+    "structure": 16190,
+    "combinators": 333
+   }
+  },
+  "CompanionTheory/EightfoldTheory": {
+   "files": 9,
+   "declarations": 0,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "CompanionTheory/HarishChandraModules": {
+   "files": 111,
+   "declarations": 1192,
+   "with_by": 715,
+   "steps": 11920,
+   "unclassified": 74,
+   "families": {
+    "algebra": 223,
+    "order": 286,
+    "casts": 64,
+    "logic": 302,
+    "analysis": 75,
+    "simp": 1435,
+    "search": 158,
+    "rewriting": 2336,
+    "structure": 6800,
+    "combinators": 167
+   }
+  },
+  "CompanionTheory/RealGroups": {
+   "files": 138,
+   "declarations": 1024,
+   "with_by": 515,
+   "steps": 7104,
+   "unclassified": 35,
+   "families": {
+    "algebra": 158,
+    "order": 189,
+    "casts": 48,
+    "logic": 148,
+    "analysis": 27,
+    "simp": 694,
+    "search": 93,
+    "rewriting": 1316,
+    "structure": 4345,
+    "combinators": 51
+   }
+  },
+  "CompanionTheory/SpectralGeometry": {
+   "files": 1237,
+   "declarations": 5798,
+   "with_by": 4811,
+   "steps": 68803,
+   "unclassified": 333,
+   "families": {
+    "algebra": 1382,
+    "order": 1481,
+    "casts": 525,
+    "logic": 1516,
+    "analysis": 201,
+    "simp": 7759,
+    "search": 1066,
+    "rewriting": 12091,
+    "structure": 40946,
+    "combinators": 1503
+   }
+  },
+  "CompanionTheory/ThickeningEstimates": {
+   "files": 15,
+   "declarations": 218,
+   "with_by": 133,
+   "steps": 1378,
+   "unclassified": 9,
+   "families": {
+    "algebra": 60,
+    "order": 30,
+    "casts": 20,
+    "logic": 9,
+    "analysis": 13,
+    "simp": 210,
+    "search": 32,
+    "rewriting": 287,
+    "structure": 707,
+    "combinators": 1
+   }
+  },
+  "Development/AbelianVarietyTheory": {
+   "files": 81319,
+   "declarations": 353619,
+   "with_by": 276548,
+   "steps": 3927813,
+   "unclassified": 24449,
+   "families": {
+    "algebra": 73130,
+    "order": 88206,
+    "casts": 30725,
+    "logic": 67756,
+    "analysis": 7351,
+    "simp": 311103,
+    "search": 80388,
+    "rewriting": 783168,
+    "structure": 2375256,
+    "combinators": 86281
+   }
+  },
+  "Development/AutomorphicArithmetic": {
+   "files": 17522,
+   "declarations": 84157,
+   "with_by": 60498,
+   "steps": 1035663,
+   "unclassified": 7228,
+   "families": {
+    "algebra": 20021,
+    "order": 18592,
+    "casts": 6789,
+    "logic": 18983,
+    "analysis": 2382,
+    "simp": 87777,
+    "search": 16122,
+    "rewriting": 205025,
+    "structure": 639208,
+    "combinators": 13536
+   }
+  },
+  "Development/AutomorphicSpectrum": {
+   "files": 13644,
+   "declarations": 57982,
+   "with_by": 46640,
+   "steps": 627793,
+   "unclassified": 2687,
+   "families": {
+    "algebra": 10368,
+    "order": 11190,
+    "casts": 3237,
+    "logic": 12045,
+    "analysis": 1942,
+    "simp": 54706,
+    "search": 12770,
+    "rewriting": 114759,
+    "structure": 389027,
+    "combinators": 15062
+   }
+  },
+  "Development/DiscreteGroups": {
+   "files": 125,
+   "declarations": 728,
+   "with_by": 525,
+   "steps": 7601,
+   "unclassified": 38,
+   "families": {
+    "algebra": 169,
+    "order": 246,
+    "casts": 30,
+    "logic": 205,
+    "analysis": 18,
+    "simp": 672,
+    "search": 66,
+    "rewriting": 1706,
+    "structure": 4395,
+    "combinators": 56
+   }
+  },
+  "Development/EtaleCohomology": {
+   "files": 1307,
+   "declarations": 9436,
+   "with_by": 6020,
+   "steps": 56894,
+   "unclassified": 479,
+   "families": {
+    "algebra": 506,
+    "order": 1321,
+    "casts": 138,
+    "logic": 768,
+    "analysis": 1,
+    "simp": 4907,
+    "search": 1173,
+    "rewriting": 11849,
+    "structure": 34977,
+    "combinators": 775
+   }
+  },
+  "Development/ResolutionOfSingularities": {
+   "files": 499,
+   "declarations": 7756,
+   "with_by": 5157,
+   "steps": 55132,
+   "unclassified": 71,
+   "families": {
+    "algebra": 175,
+    "order": 967,
+    "casts": 136,
+    "logic": 775,
+    "simp": 2610,
+    "search": 574,
+    "rewriting": 11346,
+    "structure": 38429,
+    "combinators": 49
+   }
+  },
+  "Development/WeilBound": {
+   "files": 6798,
+   "declarations": 51671,
+   "with_by": 34794,
+   "steps": 482374,
+   "unclassified": 2710,
+   "families": {
+    "algebra": 9414,
+    "order": 10470,
+    "casts": 3080,
+    "logic": 9751,
+    "analysis": 1735,
+    "simp": 47415,
+    "search": 6272,
+    "rewriting": 100563,
+    "structure": 286442,
+    "combinators": 4522
+   }
+  },
+  "Formalism (top level)": {
+   "files": 7,
+   "declarations": 25,
+   "with_by": 1,
+   "steps": 1,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1
+   }
+  },
+  "Formalism/AdicCompletionExports": {
+   "files": 3,
+   "declarations": 11,
+   "with_by": 1,
+   "steps": 16,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 3,
+    "structure": 13
+   }
+  },
+  "Formalism/AdmissibleDesigns": {
+   "files": 91,
+   "declarations": 1380,
+   "with_by": 810,
+   "steps": 7116,
+   "unclassified": 116,
+   "families": {
+    "algebra": 42,
+    "order": 61,
+    "casts": 19,
+    "logic": 92,
+    "analysis": 4,
+    "simp": 475,
+    "search": 151,
+    "rewriting": 1577,
+    "structure": 4506,
+    "combinators": 73
+   }
+  },
+  "Formalism/AlgebraicWeights": {
+   "files": 2,
+   "declarations": 17,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/ArtinHasse": {
+   "files": 1,
+   "declarations": 7,
+   "with_by": 7,
+   "steps": 61,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "simp": 14,
+    "search": 1,
+    "rewriting": 19,
+    "structure": 25
+   }
+  },
+  "Formalism/BranchSandwichDivisors": {
+   "files": 14,
+   "declarations": 417,
+   "with_by": 325,
+   "steps": 3963,
+   "unclassified": 8,
+   "families": {
+    "algebra": 84,
+    "order": 239,
+    "casts": 80,
+    "logic": 127,
+    "simp": 428,
+    "search": 27,
+    "rewriting": 947,
+    "structure": 1953,
+    "combinators": 70
+   }
+  },
+  "Formalism/CMTypeGalois": {
+   "files": 4,
+   "declarations": 19,
+   "with_by": 14,
+   "steps": 246,
+   "unclassified": 1,
+   "families": {
+    "algebra": 12,
+    "casts": 3,
+    "logic": 5,
+    "simp": 20,
+    "search": 1,
+    "rewriting": 51,
+    "structure": 151,
+    "combinators": 2
+   }
+  },
+  "Formalism/CharacterColumnKernels": {
+   "files": 43,
+   "declarations": 278,
+   "with_by": 160,
+   "steps": 2811,
+   "unclassified": 38,
+   "families": {
+    "algebra": 41,
+    "order": 32,
+    "casts": 8,
+    "logic": 77,
+    "simp": 261,
+    "search": 38,
+    "rewriting": 557,
+    "structure": 1712,
+    "combinators": 47
+   }
+  },
+  "Formalism/CoboundaryTransfers": {
+   "files": 10,
+   "declarations": 83,
+   "with_by": 36,
+   "steps": 365,
+   "unclassified": 4,
+   "families": {
+    "algebra": 14,
+    "order": 3,
+    "simp": 18,
+    "search": 9,
+    "rewriting": 83,
+    "structure": 229,
+    "combinators": 5
+   }
+  },
+  "Formalism/ConjugateSelfDual": {
+   "files": 3,
+   "declarations": 13,
+   "with_by": 1,
+   "steps": 4,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 2
+   }
+  },
+  "Formalism/CorankShare": {
+   "files": 3,
+   "declarations": 22,
+   "with_by": 16,
+   "steps": 153,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 6,
+    "casts": 2,
+    "logic": 3,
+    "analysis": 1,
+    "simp": 17,
+    "rewriting": 40,
+    "structure": 78,
+    "combinators": 4
+   }
+  },
+  "Formalism/CyclotomicNorms": {
+   "files": 8,
+   "declarations": 69,
+   "with_by": 40,
+   "steps": 1037,
+   "unclassified": 0,
+   "families": {
+    "algebra": 6,
+    "order": 15,
+    "logic": 25,
+    "simp": 47,
+    "search": 12,
+    "rewriting": 237,
+    "structure": 686,
+    "combinators": 9
+   }
+  },
+  "Formalism/DegreeFormula": {
+   "files": 5,
+   "declarations": 55,
+   "with_by": 29,
+   "steps": 250,
+   "unclassified": 0,
+   "families": {
+    "algebra": 9,
+    "order": 15,
+    "casts": 5,
+    "logic": 7,
+    "simp": 32,
+    "search": 4,
+    "rewriting": 82,
+    "structure": 93,
+    "combinators": 3
+   }
+  },
+  "Formalism/DirichletDensity": {
+   "files": 5,
+   "declarations": 23,
+   "with_by": 16,
+   "steps": 382,
+   "unclassified": 1,
+   "families": {
+    "algebra": 15,
+    "order": 10,
+    "casts": 10,
+    "logic": 5,
+    "analysis": 3,
+    "simp": 33,
+    "search": 5,
+    "rewriting": 68,
+    "structure": 226,
+    "combinators": 6
+   }
+  },
+  "Formalism/DistinguishedUnitIdeals": {
+   "files": 42,
+   "declarations": 920,
+   "with_by": 575,
+   "steps": 7265,
+   "unclassified": 31,
+   "families": {
+    "algebra": 296,
+    "order": 287,
+    "casts": 53,
+    "logic": 166,
+    "simp": 558,
+    "search": 72,
+    "rewriting": 1585,
+    "structure": 4113,
+    "combinators": 104
+   }
+  },
+  "Formalism/DivisorInequality": {
+   "files": 5,
+   "declarations": 9,
+   "with_by": 5,
+   "steps": 245,
+   "unclassified": 0,
+   "families": {
+    "algebra": 4,
+    "order": 60,
+    "casts": 1,
+    "logic": 2,
+    "simp": 4,
+    "rewriting": 29,
+    "structure": 145
+   }
+  },
+  "Formalism/DoubleCosetMeasures": {
+   "files": 14,
+   "declarations": 212,
+   "with_by": 126,
+   "steps": 1591,
+   "unclassified": 4,
+   "families": {
+    "algebra": 26,
+    "order": 61,
+    "casts": 3,
+    "logic": 48,
+    "simp": 203,
+    "search": 10,
+    "rewriting": 340,
+    "structure": 879,
+    "combinators": 17
+   }
+  },
+  "Formalism/DropLevelBounds": {
+   "files": 3,
+   "declarations": 15,
+   "with_by": 2,
+   "steps": 16,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 4,
+    "rewriting": 4,
+    "structure": 7
+   }
+  },
+  "Formalism/EisensteinCokernelLengths": {
+   "files": 12,
+   "declarations": 53,
+   "with_by": 39,
+   "steps": 733,
+   "unclassified": 0,
+   "families": {
+    "algebra": 26,
+    "order": 111,
+    "casts": 26,
+    "logic": 12,
+    "simp": 39,
+    "rewriting": 111,
+    "structure": 396,
+    "combinators": 12
+   }
+  },
+  "Formalism/EllipticTorsion": {
+   "files": 44,
+   "declarations": 556,
+   "with_by": 372,
+   "steps": 5389,
+   "unclassified": 26,
+   "families": {
+    "algebra": 292,
+    "order": 199,
+    "casts": 19,
+    "logic": 122,
+    "simp": 534,
+    "search": 50,
+    "rewriting": 1229,
+    "structure": 2828,
+    "combinators": 90
+   }
+  },
+  "Formalism/FilteredPoleLength": {
+   "files": 27,
+   "declarations": 90,
+   "with_by": 58,
+   "steps": 1393,
+   "unclassified": 2,
+   "families": {
+    "algebra": 46,
+    "order": 101,
+    "casts": 22,
+    "logic": 22,
+    "simp": 64,
+    "search": 21,
+    "rewriting": 271,
+    "structure": 822,
+    "combinators": 22
+   }
+  },
+  "Formalism/FlagUnipotentLattices": {
+   "files": 38,
+   "declarations": 815,
+   "with_by": 468,
+   "steps": 10916,
+   "unclassified": 10,
+   "families": {
+    "algebra": 525,
+    "order": 1025,
+    "casts": 177,
+    "logic": 185,
+    "analysis": 3,
+    "simp": 861,
+    "search": 94,
+    "rewriting": 1952,
+    "structure": 6008,
+    "combinators": 76
+   }
+  },
+  "Formalism/FockGram": {
+   "files": 8,
+   "declarations": 17,
+   "with_by": 8,
+   "steps": 209,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 5,
+    "simp": 15,
+    "search": 3,
+    "rewriting": 56,
+    "structure": 128,
+    "combinators": 1
+   }
+  },
+  "Formalism/FormalDegreeBessel": {
+   "files": 28,
+   "declarations": 427,
+   "with_by": 255,
+   "steps": 2906,
+   "unclassified": 23,
+   "families": {
+    "algebra": 50,
+    "order": 255,
+    "casts": 13,
+    "logic": 99,
+    "analysis": 9,
+    "simp": 410,
+    "search": 49,
+    "rewriting": 645,
+    "structure": 1239,
+    "combinators": 114
+   }
+  },
+  "Formalism/FormalGroupLog": {
+   "files": 5,
+   "declarations": 72,
+   "with_by": 46,
+   "steps": 483,
+   "unclassified": 0,
+   "families": {
+    "algebra": 4,
+    "order": 7,
+    "logic": 9,
+    "simp": 64,
+    "search": 15,
+    "rewriting": 109,
+    "structure": 247,
+    "combinators": 28
+   }
+  },
+  "Formalism/FormalGroupWitt": {
+   "files": 13,
+   "declarations": 117,
+   "with_by": 74,
+   "steps": 1003,
+   "unclassified": 11,
+   "families": {
+    "algebra": 17,
+    "order": 50,
+    "casts": 3,
+    "logic": 36,
+    "simp": 68,
+    "search": 18,
+    "rewriting": 237,
+    "structure": 535,
+    "combinators": 28
+   }
+  },
+  "Formalism/FrobeniusBaseCase": {
+   "files": 2,
+   "declarations": 18,
+   "with_by": 9,
+   "steps": 41,
+   "unclassified": 0,
+   "families": {
+    "order": 3,
+    "logic": 1,
+    "simp": 3,
+    "search": 1,
+    "rewriting": 12,
+    "structure": 21
+   }
+  },
+  "Formalism/FrobeniusContraction": {
+   "files": 5,
+   "declarations": 22,
+   "with_by": 7,
+   "steps": 153,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 1,
+    "logic": 2,
+    "simp": 6,
+    "rewriting": 36,
+    "structure": 107
+   }
+  },
+  "Formalism/FrobeniusOrbits": {
+   "files": 29,
+   "declarations": 389,
+   "with_by": 278,
+   "steps": 5065,
+   "unclassified": 25,
+   "families": {
+    "algebra": 177,
+    "order": 257,
+    "casts": 97,
+    "logic": 74,
+    "simp": 272,
+    "search": 84,
+    "rewriting": 989,
+    "structure": 2940,
+    "combinators": 150
+   }
+  },
+  "Formalism/GL3MeanSquares": {
+   "files": 355,
+   "declarations": 2683,
+   "with_by": 2093,
+   "steps": 40148,
+   "unclassified": 96,
+   "families": {
+    "algebra": 1925,
+    "order": 3705,
+    "casts": 664,
+    "logic": 610,
+    "analysis": 76,
+    "simp": 1832,
+    "search": 194,
+    "rewriting": 8131,
+    "structure": 22598,
+    "combinators": 317
+   }
+  },
+  "Formalism/GaloisCohomology": {
+   "files": 4,
+   "declarations": 49,
+   "with_by": 5,
+   "steps": 39,
+   "unclassified": 1,
+   "families": {
+    "logic": 1,
+    "simp": 6,
+    "search": 1,
+    "rewriting": 5,
+    "structure": 25
+   }
+  },
+  "Formalism/GaloisIrreducibility": {
+   "files": 14,
+   "declarations": 64,
+   "with_by": 40,
+   "steps": 819,
+   "unclassified": 2,
+   "families": {
+    "algebra": 10,
+    "order": 23,
+    "casts": 1,
+    "logic": 22,
+    "simp": 56,
+    "search": 3,
+    "rewriting": 168,
+    "structure": 528,
+    "combinators": 6
+   }
+  },
+  "Formalism/GaussIdealIdentity": {
+   "files": 2,
+   "declarations": 8,
+   "with_by": 5,
+   "steps": 32,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "search": 1,
+    "rewriting": 9,
+    "structure": 20,
+    "combinators": 1
+   }
+  },
+  "Formalism/GaussJetBounds": {
+   "files": 60,
+   "declarations": 481,
+   "with_by": 336,
+   "steps": 5530,
+   "unclassified": 14,
+   "families": {
+    "algebra": 95,
+    "order": 298,
+    "casts": 85,
+    "logic": 223,
+    "simp": 530,
+    "search": 48,
+    "rewriting": 1277,
+    "structure": 2857,
+    "combinators": 103
+   }
+  },
+  "Formalism/GaussValuationBounds": {
+   "files": 10,
+   "declarations": 44,
+   "with_by": 28,
+   "steps": 467,
+   "unclassified": 4,
+   "families": {
+    "algebra": 14,
+    "order": 37,
+    "casts": 22,
+    "logic": 11,
+    "simp": 24,
+    "search": 1,
+    "rewriting": 104,
+    "structure": 250
+   }
+  },
+  "Formalism/GelfandTransference": {
+   "files": 4,
+   "declarations": 8,
+   "with_by": 3,
+   "steps": 39,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 2,
+    "casts": 2,
+    "simp": 1,
+    "search": 2,
+    "rewriting": 6,
+    "structure": 21,
+    "combinators": 3
+   }
+  },
+  "Formalism/GradedWeylDivisibility": {
+   "files": 102,
+   "declarations": 603,
+   "with_by": 378,
+   "steps": 4590,
+   "unclassified": 9,
+   "families": {
+    "algebra": 60,
+    "order": 150,
+    "casts": 21,
+    "logic": 210,
+    "simp": 593,
+    "search": 33,
+    "rewriting": 1063,
+    "structure": 2386,
+    "combinators": 65
+   }
+  },
+  "Formalism/GrowthSums": {
+   "files": 12,
+   "declarations": 33,
+   "with_by": 17,
+   "steps": 459,
+   "unclassified": 2,
+   "families": {
+    "algebra": 19,
+    "order": 86,
+    "casts": 17,
+    "logic": 9,
+    "simp": 10,
+    "rewriting": 75,
+    "structure": 241
+   }
+  },
+  "Formalism/HarderNarasimhan": {
+   "files": 38,
+   "declarations": 399,
+   "with_by": 280,
+   "steps": 6183,
+   "unclassified": 20,
+   "families": {
+    "algebra": 110,
+    "order": 211,
+    "casts": 89,
+    "logic": 105,
+    "analysis": 1,
+    "simp": 449,
+    "search": 58,
+    "rewriting": 1143,
+    "structure": 3912,
+    "combinators": 85
+   }
+  },
+  "Formalism/HermitianCurvature": {
+   "files": 1796,
+   "declarations": 29469,
+   "with_by": 20366,
+   "steps": 256123,
+   "unclassified": 1012,
+   "families": {
+    "algebra": 6948,
+    "order": 15485,
+    "casts": 2337,
+    "logic": 4381,
+    "analysis": 1277,
+    "simp": 27758,
+    "search": 2946,
+    "rewriting": 52864,
+    "structure": 136618,
+    "combinators": 4497
+   }
+  },
+  "Formalism/HermitianLattices": {
+   "files": 38,
+   "declarations": 293,
+   "with_by": 209,
+   "steps": 3575,
+   "unclassified": 18,
+   "families": {
+    "algebra": 81,
+    "order": 40,
+    "casts": 58,
+    "logic": 81,
+    "analysis": 1,
+    "simp": 281,
+    "search": 35,
+    "rewriting": 760,
+    "structure": 2188,
+    "combinators": 32
+   }
+  },
+  "Formalism/HyperbolicPlaceProducts": {
+   "files": 10,
+   "declarations": 57,
+   "with_by": 35,
+   "steps": 645,
+   "unclassified": 8,
+   "families": {
+    "algebra": 17,
+    "order": 19,
+    "casts": 6,
+    "logic": 17,
+    "simp": 38,
+    "search": 2,
+    "rewriting": 119,
+    "structure": 419
+   }
+  },
+  "Formalism/IncomingBounds": {
+   "files": 17,
+   "declarations": 160,
+   "with_by": 105,
+   "steps": 1130,
+   "unclassified": 4,
+   "families": {
+    "algebra": 41,
+    "order": 83,
+    "casts": 25,
+    "logic": 24,
+    "analysis": 5,
+    "simp": 106,
+    "search": 3,
+    "rewriting": 248,
+    "structure": 583,
+    "combinators": 8
+   }
+  },
+  "Formalism/JacobiWeightFamilies": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/JacquetSubsetSums": {
+   "files": 1,
+   "declarations": 6,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/JumpKernelCokernel": {
+   "files": 27,
+   "declarations": 104,
+   "with_by": 68,
+   "steps": 1147,
+   "unclassified": 2,
+   "families": {
+    "algebra": 30,
+    "order": 134,
+    "casts": 57,
+    "logic": 10,
+    "analysis": 2,
+    "simp": 47,
+    "search": 3,
+    "rewriting": 205,
+    "structure": 652,
+    "combinators": 5
+   }
+  },
+  "Formalism/LFunctionBounds": {
+   "files": 7,
+   "declarations": 60,
+   "with_by": 36,
+   "steps": 532,
+   "unclassified": 2,
+   "families": {
+    "algebra": 34,
+    "order": 64,
+    "casts": 17,
+    "analysis": 1,
+    "simp": 39,
+    "rewriting": 80,
+    "structure": 286,
+    "combinators": 9
+   }
+  },
+  "Formalism/LagrangeIdealLifts": {
+   "files": 7,
+   "declarations": 89,
+   "with_by": 52,
+   "steps": 575,
+   "unclassified": 2,
+   "families": {
+    "algebra": 26,
+    "order": 18,
+    "casts": 2,
+    "logic": 4,
+    "simp": 27,
+    "search": 1,
+    "rewriting": 157,
+    "structure": 337,
+    "combinators": 1
+   }
+  },
+  "Formalism/LandauZeroFreeBounds": {
+   "files": 57,
+   "declarations": 289,
+   "with_by": 206,
+   "steps": 5379,
+   "unclassified": 0,
+   "families": {
+    "algebra": 331,
+    "order": 871,
+    "casts": 122,
+    "logic": 61,
+    "analysis": 24,
+    "simp": 225,
+    "search": 9,
+    "rewriting": 812,
+    "structure": 2878,
+    "combinators": 46
+   }
+  },
+  "Formalism/LatticeRigidity": {
+   "files": 4,
+   "declarations": 22,
+   "with_by": 18,
+   "steps": 483,
+   "unclassified": 1,
+   "families": {
+    "algebra": 25,
+    "order": 45,
+    "casts": 19,
+    "logic": 9,
+    "simp": 15,
+    "search": 3,
+    "rewriting": 84,
+    "structure": 269,
+    "combinators": 13
+   }
+  },
+  "Formalism/LatticeSlopes": {
+   "files": 18,
+   "declarations": 95,
+   "with_by": 51,
+   "steps": 1215,
+   "unclassified": 11,
+   "families": {
+    "algebra": 12,
+    "order": 32,
+    "casts": 22,
+    "logic": 33,
+    "analysis": 3,
+    "simp": 67,
+    "search": 11,
+    "rewriting": 235,
+    "structure": 776,
+    "combinators": 13
+   }
+  },
+  "Formalism/LatticeTheta": {
+   "files": 14,
+   "declarations": 66,
+   "with_by": 45,
+   "steps": 455,
+   "unclassified": 0,
+   "families": {
+    "algebra": 11,
+    "order": 24,
+    "casts": 7,
+    "logic": 9,
+    "analysis": 2,
+    "simp": 47,
+    "search": 5,
+    "rewriting": 89,
+    "structure": 249,
+    "combinators": 12
+   }
+  },
+  "Formalism/LocalRingCardinality": {
+   "files": 109,
+   "declarations": 1990,
+   "with_by": 900,
+   "steps": 10037,
+   "unclassified": 189,
+   "families": {
+    "algebra": 292,
+    "order": 440,
+    "casts": 174,
+    "logic": 114,
+    "analysis": 20,
+    "simp": 801,
+    "search": 910,
+    "rewriting": 1831,
+    "structure": 5106,
+    "combinators": 160
+   }
+  },
+  "Formalism/LocalToGlobal": {
+   "files": 4895,
+   "declarations": 55312,
+   "with_by": 34727,
+   "steps": 424365,
+   "unclassified": 1822,
+   "families": {
+    "algebra": 10958,
+    "order": 9927,
+    "casts": 4170,
+    "logic": 7786,
+    "analysis": 499,
+    "simp": 35639,
+    "search": 5626,
+    "rewriting": 102333,
+    "structure": 240814,
+    "combinators": 4791
+   }
+  },
+  "Formalism/LogFactorialBounds": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 93,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 3,
+    "casts": 13,
+    "simp": 4,
+    "rewriting": 14,
+    "structure": 57
+   }
+  },
+  "Formalism/LogFactorialIndices": {
+   "files": 10,
+   "declarations": 54,
+   "with_by": 34,
+   "steps": 551,
+   "unclassified": 0,
+   "families": {
+    "algebra": 8,
+    "order": 25,
+    "casts": 8,
+    "logic": 3,
+    "simp": 31,
+    "search": 13,
+    "rewriting": 110,
+    "structure": 335,
+    "combinators": 18
+   }
+  },
+  "Formalism/LogSumExpBounds": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/LogVandermondeBounds": {
+   "files": 17,
+   "declarations": 99,
+   "with_by": 61,
+   "steps": 1576,
+   "unclassified": 4,
+   "families": {
+    "algebra": 38,
+    "order": 320,
+    "casts": 31,
+    "logic": 17,
+    "simp": 77,
+    "search": 2,
+    "rewriting": 249,
+    "structure": 836,
+    "combinators": 2
+   }
+  },
+  "Formalism/MahlerMeasure": {
+   "files": 48,
+   "declarations": 1246,
+   "with_by": 942,
+   "steps": 10136,
+   "unclassified": 29,
+   "families": {
+    "algebra": 276,
+    "order": 455,
+    "casts": 188,
+    "logic": 368,
+    "analysis": 9,
+    "simp": 1239,
+    "search": 99,
+    "rewriting": 2386,
+    "structure": 4883,
+    "combinators": 204
+   }
+  },
+  "Formalism/MeanHeightDescent": {
+   "files": 14,
+   "declarations": 65,
+   "with_by": 42,
+   "steps": 1161,
+   "unclassified": 0,
+   "families": {
+    "algebra": 28,
+    "order": 70,
+    "casts": 36,
+    "logic": 12,
+    "simp": 37,
+    "search": 6,
+    "rewriting": 270,
+    "structure": 697,
+    "combinators": 5
+   }
+  },
+  "Formalism/MirabolicMackeyTheory": {
+   "files": 22,
+   "declarations": 199,
+   "with_by": 112,
+   "steps": 1809,
+   "unclassified": 1,
+   "families": {
+    "algebra": 46,
+    "order": 73,
+    "casts": 46,
+    "logic": 31,
+    "simp": 80,
+    "search": 10,
+    "rewriting": 423,
+    "structure": 1089,
+    "combinators": 10
+   }
+  },
+  "Formalism/MoebiusJetDuality": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/MonomialMeanResidues": {
+   "files": 3,
+   "declarations": 43,
+   "with_by": 37,
+   "steps": 487,
+   "unclassified": 1,
+   "families": {
+    "algebra": 9,
+    "order": 1,
+    "casts": 4,
+    "logic": 11,
+    "simp": 47,
+    "search": 8,
+    "rewriting": 118,
+    "structure": 287,
+    "combinators": 1
+   }
+  },
+  "Formalism/NormUnitaryBounds": {
+   "files": 2,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 179,
+   "unclassified": 0,
+   "families": {
+    "algebra": 5,
+    "order": 1,
+    "casts": 4,
+    "logic": 3,
+    "simp": 14,
+    "search": 1,
+    "rewriting": 27,
+    "structure": 123,
+    "combinators": 1
+   }
+  },
+  "Formalism/PadicSubsetSums": {
+   "files": 60,
+   "declarations": 464,
+   "with_by": 304,
+   "steps": 6207,
+   "unclassified": 18,
+   "families": {
+    "algebra": 139,
+    "order": 469,
+    "casts": 87,
+    "logic": 168,
+    "analysis": 1,
+    "simp": 398,
+    "search": 63,
+    "rewriting": 1172,
+    "structure": 3612,
+    "combinators": 80
+   }
+  },
+  "Formalism/PairingDivisors": {
+   "files": 7,
+   "declarations": 31,
+   "with_by": 14,
+   "steps": 182,
+   "unclassified": 1,
+   "families": {
+    "algebra": 9,
+    "order": 7,
+    "casts": 10,
+    "logic": 2,
+    "simp": 12,
+    "search": 1,
+    "rewriting": 39,
+    "structure": 97,
+    "combinators": 4
+   }
+  },
+  "Formalism/PeriodIntegrals": {
+   "files": 3369,
+   "declarations": 25078,
+   "with_by": 17101,
+   "steps": 213427,
+   "unclassified": 858,
+   "families": {
+    "algebra": 5689,
+    "order": 5838,
+    "casts": 1792,
+    "logic": 4694,
+    "analysis": 341,
+    "simp": 21004,
+    "search": 2381,
+    "rewriting": 47212,
+    "structure": 120362,
+    "combinators": 3256
+   }
+  },
+  "Formalism/PieriBlockIdeals": {
+   "files": 86,
+   "declarations": 1796,
+   "with_by": 1042,
+   "steps": 13943,
+   "unclassified": 34,
+   "families": {
+    "algebra": 340,
+    "order": 1094,
+    "casts": 240,
+    "logic": 276,
+    "analysis": 3,
+    "simp": 1139,
+    "search": 119,
+    "rewriting": 2932,
+    "structure": 7630,
+    "combinators": 136
+   }
+  },
+  "Formalism/PolynomialDimension": {
+   "files": 32,
+   "declarations": 745,
+   "with_by": 557,
+   "steps": 7422,
+   "unclassified": 18,
+   "families": {
+    "algebra": 176,
+    "order": 514,
+    "casts": 108,
+    "logic": 260,
+    "simp": 641,
+    "search": 51,
+    "rewriting": 1729,
+    "structure": 3859,
+    "combinators": 66
+   }
+  },
+  "Formalism/PrimeAboveExistence": {
+   "files": 1,
+   "declarations": 5,
+   "with_by": 5,
+   "steps": 48,
+   "unclassified": 0,
+   "families": {
+    "casts": 4,
+    "simp": 5,
+    "rewriting": 9,
+    "structure": 30
+   }
+  },
+  "Formalism/QuotientMetricDivisors": {
+   "files": 60,
+   "declarations": 605,
+   "with_by": 424,
+   "steps": 6455,
+   "unclassified": 2,
+   "families": {
+    "algebra": 256,
+    "order": 315,
+    "casts": 168,
+    "logic": 113,
+    "simp": 468,
+    "search": 37,
+    "rewriting": 1398,
+    "structure": 3670,
+    "combinators": 28
+   }
+  },
+  "Formalism/RankGapBounds": {
+   "files": 10,
+   "declarations": 82,
+   "with_by": 38,
+   "steps": 510,
+   "unclassified": 0,
+   "families": {
+    "algebra": 36,
+    "order": 84,
+    "casts": 13,
+    "simp": 17,
+    "search": 1,
+    "rewriting": 68,
+    "structure": 290,
+    "combinators": 1
+   }
+  },
+  "Formalism/RealPlaceAnalysis": {
+   "files": 51,
+   "declarations": 949,
+   "with_by": 572,
+   "steps": 5793,
+   "unclassified": 24,
+   "families": {
+    "algebra": 171,
+    "order": 162,
+    "casts": 52,
+    "logic": 144,
+    "analysis": 11,
+    "simp": 727,
+    "search": 72,
+    "rewriting": 1304,
+    "structure": 2941,
+    "combinators": 185
+   }
+  },
+  "Formalism/ResultantValuation": {
+   "files": 4,
+   "declarations": 31,
+   "with_by": 28,
+   "steps": 266,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "order": 12,
+    "casts": 4,
+    "logic": 3,
+    "simp": 27,
+    "search": 6,
+    "rewriting": 63,
+    "structure": 147,
+    "combinators": 1
+   }
+  },
+  "Formalism/SatakeDualWeyl": {
+   "files": 83,
+   "declarations": 931,
+   "with_by": 671,
+   "steps": 8131,
+   "unclassified": 29,
+   "families": {
+    "algebra": 190,
+    "order": 137,
+    "casts": 33,
+    "logic": 238,
+    "analysis": 1,
+    "simp": 884,
+    "search": 88,
+    "rewriting": 1793,
+    "structure": 4603,
+    "combinators": 135
+   }
+  },
+  "Formalism/SelfDualUnimodular": {
+   "files": 6,
+   "declarations": 52,
+   "with_by": 42,
+   "steps": 613,
+   "unclassified": 3,
+   "families": {
+    "algebra": 20,
+    "order": 1,
+    "logic": 12,
+    "simp": 39,
+    "search": 3,
+    "rewriting": 149,
+    "structure": 381,
+    "combinators": 5
+   }
+  },
+  "Formalism/SharpRestriction": {
+   "files": 2757,
+   "declarations": 37612,
+   "with_by": 23237,
+   "steps": 331844,
+   "unclassified": 1077,
+   "families": {
+    "algebra": 8149,
+    "order": 23903,
+    "casts": 5484,
+    "logic": 6889,
+    "analysis": 121,
+    "simp": 23047,
+    "search": 3358,
+    "rewriting": 70764,
+    "structure": 185646,
+    "combinators": 3406
+   }
+  },
+  "Formalism/SizeWindowBrackets": {
+   "files": 33,
+   "declarations": 661,
+   "with_by": 340,
+   "steps": 4954,
+   "unclassified": 10,
+   "families": {
+    "algebra": 292,
+    "order": 666,
+    "casts": 71,
+    "logic": 44,
+    "analysis": 3,
+    "simp": 167,
+    "search": 34,
+    "rewriting": 979,
+    "structure": 2659,
+    "combinators": 29
+   }
+  },
+  "Formalism/SmithDeterminants": {
+   "files": 4,
+   "declarations": 6,
+   "with_by": 2,
+   "steps": 77,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 2,
+    "simp": 7,
+    "rewriting": 12,
+    "structure": 55
+   }
+  },
+  "Formalism/SobolevGaussianKernels": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/SubspaceCounting": {
+   "files": 13,
+   "declarations": 115,
+   "with_by": 70,
+   "steps": 1300,
+   "unclassified": 5,
+   "families": {
+    "algebra": 22,
+    "order": 99,
+    "casts": 13,
+    "logic": 39,
+    "simp": 106,
+    "search": 7,
+    "rewriting": 256,
+    "structure": 742,
+    "combinators": 11
+   }
+  },
+  "Formalism/SuccessiveMinima": {
+   "files": 9,
+   "declarations": 51,
+   "with_by": 33,
+   "steps": 852,
+   "unclassified": 1,
+   "families": {
+    "algebra": 13,
+    "order": 55,
+    "casts": 9,
+    "logic": 26,
+    "simp": 56,
+    "search": 3,
+    "rewriting": 139,
+    "structure": 546,
+    "combinators": 4
+   }
+  },
+  "Formalism/TameInertiaTowers": {
+   "files": 14,
+   "declarations": 263,
+   "with_by": 199,
+   "steps": 2436,
+   "unclassified": 6,
+   "families": {
+    "algebra": 114,
+    "order": 95,
+    "casts": 43,
+    "logic": 22,
+    "simp": 159,
+    "search": 75,
+    "rewriting": 536,
+    "structure": 1336,
+    "combinators": 50
+   }
+  },
+  "Formalism/ThetaLiftIndependence": {
+   "files": 5,
+   "declarations": 29,
+   "with_by": 16,
+   "steps": 143,
+   "unclassified": 4,
+   "families": {
+    "algebra": 3,
+    "casts": 2,
+    "logic": 3,
+    "simp": 10,
+    "search": 1,
+    "rewriting": 34,
+    "structure": 86
+   }
+  },
+  "Formalism/ThetaLogCoordinates": {
+   "files": 205,
+   "declarations": 2976,
+   "with_by": 2038,
+   "steps": 27093,
+   "unclassified": 71,
+   "families": {
+    "algebra": 456,
+    "order": 1613,
+    "casts": 427,
+    "logic": 904,
+    "simp": 2453,
+    "search": 273,
+    "rewriting": 6225,
+    "structure": 14316,
+    "combinators": 355
+   }
+  },
+  "Formalism/ThetaSupremumBounds": {
+   "files": 10,
+   "declarations": 64,
+   "with_by": 35,
+   "steps": 507,
+   "unclassified": 0,
+   "families": {
+    "algebra": 38,
+    "order": 31,
+    "casts": 7,
+    "logic": 3,
+    "analysis": 2,
+    "simp": 26,
+    "search": 2,
+    "rewriting": 122,
+    "structure": 274,
+    "combinators": 2
+   }
+  },
+  "Formalism/ThickAverageLoss": {
+   "files": 3,
+   "declarations": 30,
+   "with_by": 12,
+   "steps": 83,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "casts": 1,
+    "simp": 4,
+    "search": 10,
+    "rewriting": 14,
+    "structure": 46,
+    "combinators": 5
+   }
+  },
+  "Formalism/TorsionNormIteration": {
+   "files": 11,
+   "declarations": 90,
+   "with_by": 65,
+   "steps": 606,
+   "unclassified": 1,
+   "families": {
+    "algebra": 12,
+    "order": 19,
+    "casts": 4,
+    "logic": 17,
+    "simp": 42,
+    "search": 5,
+    "rewriting": 148,
+    "structure": 346,
+    "combinators": 12
+   }
+  },
+  "Formalism/TowerValuationBounds": {
+   "files": 4,
+   "declarations": 35,
+   "with_by": 24,
+   "steps": 911,
+   "unclassified": 5,
+   "families": {
+    "algebra": 59,
+    "order": 100,
+    "casts": 26,
+    "logic": 23,
+    "simp": 59,
+    "search": 2,
+    "rewriting": 159,
+    "structure": 473,
+    "combinators": 5
+   }
+  },
+  "Formalism/TranslateCocycles": {
+   "files": 1,
+   "declarations": 8,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/TruncatedSeriesCounting": {
+   "files": 35,
+   "declarations": 134,
+   "with_by": 85,
+   "steps": 2270,
+   "unclassified": 0,
+   "families": {
+    "algebra": 93,
+    "order": 315,
+    "casts": 92,
+    "logic": 20,
+    "simp": 145,
+    "search": 9,
+    "rewriting": 372,
+    "structure": 1204,
+    "combinators": 20
+   }
+  },
+  "Formalism/UnipotentAdelicQuotients": {
+   "files": 39,
+   "declarations": 348,
+   "with_by": 156,
+   "steps": 2469,
+   "unclassified": 2,
+   "families": {
+    "algebra": 132,
+    "order": 215,
+    "casts": 24,
+    "logic": 33,
+    "analysis": 24,
+    "simp": 190,
+    "search": 17,
+    "rewriting": 403,
+    "structure": 1408,
+    "combinators": 21
+   }
+  },
+  "Formalism/WachLatticeTwists": {
+   "files": 115,
+   "declarations": 593,
+   "with_by": 300,
+   "steps": 6298,
+   "unclassified": 36,
+   "families": {
+    "algebra": 117,
+    "order": 257,
+    "casts": 75,
+    "logic": 118,
+    "simp": 448,
+    "search": 54,
+    "rewriting": 1260,
+    "structure": 3889,
+    "combinators": 44
+   }
+  },
+  "Formalism/WachModuleLifts": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/WeaklyAdmissibleFiltrations": {
+   "files": 11,
+   "declarations": 140,
+   "with_by": 50,
+   "steps": 459,
+   "unclassified": 5,
+   "families": {
+    "algebra": 18,
+    "order": 6,
+    "logic": 8,
+    "simp": 83,
+    "search": 4,
+    "rewriting": 99,
+    "structure": 234,
+    "combinators": 2
+   }
+  },
+  "Formalism/WeightedDeltaMeans": {
+   "files": 1,
+   "declarations": 6,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Formalism/WindowSums": {
+   "files": 8,
+   "declarations": 38,
+   "with_by": 21,
+   "steps": 447,
+   "unclassified": 1,
+   "families": {
+    "algebra": 14,
+    "order": 30,
+    "casts": 19,
+    "logic": 10,
+    "simp": 35,
+    "rewriting": 105,
+    "structure": 233
+   }
+  },
+  "Formalism/YangianSpanCharacter": {
+   "files": 9,
+   "declarations": 49,
+   "with_by": 21,
+   "steps": 324,
+   "unclassified": 0,
+   "families": {
+    "algebra": 23,
+    "simp": 37,
+    "rewriting": 87,
+    "structure": 146,
+    "combinators": 31
+   }
+  },
+  "Formalism/ZeroFreeRegion": {
+   "files": 34,
+   "declarations": 142,
+   "with_by": 103,
+   "steps": 2516,
+   "unclassified": 2,
+   "families": {
+    "algebra": 163,
+    "order": 341,
+    "casts": 39,
+    "logic": 30,
+    "analysis": 20,
+    "simp": 147,
+    "search": 6,
+    "rewriting": 422,
+    "structure": 1336,
+    "combinators": 10
+   }
+  },
+  "Formalism/ZetaNonvanishing": {
+   "files": 5,
+   "declarations": 50,
+   "with_by": 36,
+   "steps": 581,
+   "unclassified": 0,
+   "families": {
+    "algebra": 31,
+    "order": 72,
+    "casts": 30,
+    "logic": 6,
+    "analysis": 7,
+    "simp": 39,
+    "rewriting": 103,
+    "structure": 286,
+    "combinators": 7
+   }
+  },
+  "GroundTheory/ArithmeticGeometry": {
+   "files": 178,
+   "declarations": 2684,
+   "with_by": 1691,
+   "steps": 15397,
+   "unclassified": 170,
+   "families": {
+    "algebra": 419,
+    "order": 246,
+    "casts": 101,
+    "logic": 292,
+    "simp": 1066,
+    "search": 361,
+    "rewriting": 3806,
+    "structure": 8877,
+    "combinators": 59
+   }
+  },
+  "GroundTheory/AutomorphicForms": {
+   "files": 478,
+   "declarations": 8377,
+   "with_by": 5579,
+   "steps": 63457,
+   "unclassified": 617,
+   "families": {
+    "algebra": 1150,
+    "order": 1736,
+    "casts": 401,
+    "logic": 1650,
+    "analysis": 207,
+    "simp": 5923,
+    "search": 827,
+    "rewriting": 13744,
+    "structure": 36844,
+    "combinators": 358
+   }
+  },
+  "GroundTheory/Brauer": {
+   "files": 7,
+   "declarations": 42,
+   "with_by": 26,
+   "steps": 291,
+   "unclassified": 9,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "logic": 6,
+    "simp": 45,
+    "search": 2,
+    "rewriting": 56,
+    "structure": 171
+   }
+  },
+  "GroundTheory/FunctionField": {
+   "files": 12,
+   "declarations": 252,
+   "with_by": 165,
+   "steps": 2068,
+   "unclassified": 23,
+   "families": {
+    "algebra": 35,
+    "order": 104,
+    "casts": 24,
+    "logic": 79,
+    "simp": 117,
+    "search": 10,
+    "rewriting": 448,
+    "structure": 1227,
+    "combinators": 1
+   }
+  },
+  "GroundTheory/GlobalFields": {
+   "files": 355,
+   "declarations": 4924,
+   "with_by": 3236,
+   "steps": 30129,
+   "unclassified": 209,
+   "families": {
+    "algebra": 843,
+    "order": 451,
+    "casts": 283,
+    "logic": 686,
+    "analysis": 219,
+    "simp": 2019,
+    "search": 499,
+    "rewriting": 7630,
+    "structure": 17181,
+    "combinators": 109
+   }
+  },
+  "GroundTheory/HeightsAndTheta": {
+   "files": 4878,
+   "declarations": 23284,
+   "with_by": 14847,
+   "steps": 237666,
+   "unclassified": 1243,
+   "families": {
+    "algebra": 4886,
+    "order": 5707,
+    "casts": 2133,
+    "logic": 6078,
+    "analysis": 1062,
+    "simp": 19760,
+    "search": 2295,
+    "rewriting": 48498,
+    "structure": 145021,
+    "combinators": 983
+   }
+  },
+  "GroundTheory/IdeleRoots": {
+   "files": 9,
+   "declarations": 60,
+   "with_by": 42,
+   "steps": 465,
+   "unclassified": 0,
+   "families": {
+    "algebra": 16,
+    "order": 11,
+    "casts": 1,
+    "logic": 5,
+    "simp": 40,
+    "search": 9,
+    "rewriting": 105,
+    "structure": 272,
+    "combinators": 6
+   }
+  },
+  "GroundTheory/LocalFields": {
+   "files": 136,
+   "declarations": 2460,
+   "with_by": 1718,
+   "steps": 15459,
+   "unclassified": 144,
+   "families": {
+    "algebra": 271,
+    "order": 326,
+    "casts": 243,
+    "logic": 207,
+    "analysis": 12,
+    "simp": 1168,
+    "search": 212,
+    "rewriting": 3839,
+    "structure": 9003,
+    "combinators": 34
+   }
+  },
+  "GroundTheory/PAdicHodge": {
+   "files": 103,
+   "declarations": 1775,
+   "with_by": 1188,
+   "steps": 10815,
+   "unclassified": 97,
+   "families": {
+    "algebra": 285,
+    "order": 386,
+    "casts": 112,
+    "logic": 151,
+    "analysis": 4,
+    "simp": 578,
+    "search": 96,
+    "rewriting": 2813,
+    "structure": 6278,
+    "combinators": 15
+   }
+  },
+  "GroundTheory/PowerSubgroups": {
+   "files": 16,
+   "declarations": 41,
+   "with_by": 32,
+   "steps": 567,
+   "unclassified": 5,
+   "families": {
+    "algebra": 19,
+    "order": 11,
+    "casts": 1,
+    "logic": 15,
+    "simp": 43,
+    "search": 4,
+    "rewriting": 114,
+    "structure": 355
+   }
+  },
+  "GroundTheory/ProfiniteCohomology": {
+   "files": 445,
+   "declarations": 5592,
+   "with_by": 3325,
+   "steps": 30685,
+   "unclassified": 317,
+   "families": {
+    "algebra": 362,
+    "order": 515,
+    "casts": 142,
+    "logic": 391,
+    "analysis": 16,
+    "simp": 1408,
+    "search": 806,
+    "rewriting": 7314,
+    "structure": 19337,
+    "combinators": 77
+   }
+  },
+  "GroundTheory/TateCohomology": {
+   "files": 50,
+   "declarations": 636,
+   "with_by": 415,
+   "steps": 3078,
+   "unclassified": 37,
+   "families": {
+    "algebra": 47,
+    "order": 204,
+    "casts": 9,
+    "logic": 37,
+    "simp": 295,
+    "search": 94,
+    "rewriting": 712,
+    "structure": 1638,
+    "combinators": 5
+   }
+  },
+  "Lemmata/AddValuationProducts": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 33,
+   "unclassified": 0,
+   "families": {
+    "logic": 2,
+    "simp": 5,
+    "rewriting": 7,
+    "structure": 19
+   }
+  },
+  "Lemmata/B110": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 36,
+   "unclassified": 0,
+   "families": {
+    "logic": 2,
+    "simp": 2,
+    "search": 1,
+    "rewriting": 6,
+    "structure": 25
+   }
+  },
+  "Lemmata/B1959r": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 31,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "logic": 2,
+    "simp": 4,
+    "rewriting": 6,
+    "structure": 17
+   }
+  },
+  "Lemmata/B1962s": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 2,
+   "steps": 19,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 17
+   }
+  },
+  "Lemmata/Cancellation": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 70,
+   "unclassified": 1,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "logic": 2,
+    "simp": 6,
+    "rewriting": 15,
+    "structure": 44
+   }
+  },
+  "Lemmata/CharacterDirections": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 79,
+   "unclassified": 0,
+   "families": {
+    "algebra": 4,
+    "order": 6,
+    "logic": 2,
+    "analysis": 1,
+    "simp": 7,
+    "rewriting": 11,
+    "structure": 48
+   }
+  },
+  "Lemmata/ClearingDenominators": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 41,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 1,
+    "simp": 6,
+    "rewriting": 8,
+    "structure": 25
+   }
+  },
+  "Lemmata/ComplementLifts": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 54,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 1,
+    "simp": 5,
+    "rewriting": 12,
+    "structure": 35
+   }
+  },
+  "Lemmata/CurryModusPonens": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 14,
+   "unclassified": 0,
+   "families": {
+    "simp": 2,
+    "rewriting": 4,
+    "structure": 8
+   }
+  },
+  "Lemmata/Denominators": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 41,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "order": 2,
+    "casts": 3,
+    "simp": 2,
+    "rewriting": 6,
+    "structure": 25
+   }
+  },
+  "Lemmata/DetMonotoneStarMulSelf": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 55,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 2,
+    "logic": 1,
+    "simp": 4,
+    "rewriting": 14,
+    "structure": 32
+   }
+  },
+  "Lemmata/DetNormLeProdRows": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 7,
+    "structure": 16
+   }
+  },
+  "Lemmata/DiscreteValuationQuotients": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 43,
+   "unclassified": 0,
+   "families": {
+    "logic": 3,
+    "rewriting": 13,
+    "structure": 27
+   }
+  },
+  "Lemmata/DualWeylPullback": {
+   "files": 1,
+   "declarations": 8,
+   "with_by": 8,
+   "steps": 111,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "logic": 1,
+    "simp": 12,
+    "search": 2,
+    "rewriting": 27,
+    "structure": 66,
+    "combinators": 1
+   }
+  },
+  "Lemmata/FiberEquations": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 16
+   }
+  },
+  "Lemmata/FirstBlockLemmaA": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 6,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 2,
+    "structure": 2
+   }
+  },
+  "Lemmata/FirstBlockLemmaB": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 6,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 2,
+    "structure": 4
+   }
+  },
+  "Lemmata/FirstBlockLemmaC": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 4,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 1,
+    "structure": 3
+   }
+  },
+  "Lemmata/FirstBlockLemmaD": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 4,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 1,
+    "structure": 3
+   }
+  },
+  "Lemmata/FirstBlockLemmaE": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 9,
+   "unclassified": 1,
+   "families": {
+    "simp": 2,
+    "structure": 6
+   }
+  },
+  "Lemmata/FirstBlockLemmaF": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 5,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 2,
+    "structure": 3
+   }
+  },
+  "Lemmata/FirstBlockLemmaG": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "rewriting": 1,
+    "structure": 5
+   }
+  },
+  "Lemmata/FirstBlockLemmaH": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 5,
+    "structure": 15
+   }
+  },
+  "Lemmata/FirstBlockLemmaI": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 2,
+    "structure": 5
+   }
+  },
+  "Lemmata/FirstBlockLemmaJ": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "simp": 5,
+    "rewriting": 1,
+    "structure": 20
+   }
+  },
+  "Lemmata/FirstBlockLemmaK": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 18,
+   "unclassified": 0,
+   "families": {
+    "simp": 4,
+    "rewriting": 3,
+    "structure": 11
+   }
+  },
+  "Lemmata/FunctionAtZero": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 34,
+   "unclassified": 0,
+   "families": {
+    "simp": 4,
+    "rewriting": 5,
+    "structure": 25
+   }
+  },
+  "Lemmata/GeneralBFact": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "search": 2,
+    "rewriting": 3,
+    "structure": 4
+   }
+  },
+  "Lemmata/GeneralBFactAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 24,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 7,
+    "structure": 17
+   }
+  },
+  "Lemmata/GeneralBFactBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 12,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "rewriting": 6,
+    "structure": 5
+   }
+  },
+  "Lemmata/GeneralBFactBisAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 1,
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactBisForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 42,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 1,
+    "simp": 5,
+    "rewriting": 4,
+    "structure": 31
+   }
+  },
+  "Lemmata/GeneralBFactForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 61,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 21,
+    "structure": 38
+   }
+  },
+  "Lemmata/GeneralBFactFurther": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 21,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 5,
+    "structure": 14
+   }
+  },
+  "Lemmata/GeneralBFactLast": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 5,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 2
+   }
+  },
+  "Lemmata/GeneralBFactLeft": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 58,
+   "unclassified": 0,
+   "families": {
+    "algebra": 14,
+    "logic": 2,
+    "simp": 1,
+    "search": 1,
+    "rewriting": 14,
+    "structure": 24,
+    "combinators": 2
+   }
+  },
+  "Lemmata/GeneralBFactLeftAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 9,
+   "unclassified": 0,
+   "families": {
+    "search": 1,
+    "rewriting": 3,
+    "structure": 5
+   }
+  },
+  "Lemmata/GeneralBFactLeftAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 28,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 9,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactLeftBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 31,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 9,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactLeftBisAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 25,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 2,
+    "rewriting": 6,
+    "structure": 16
+   }
+  },
+  "Lemmata/GeneralBFactLeftBisForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 23,
+   "unclassified": 0,
+   "families": {
+    "simp": 3,
+    "rewriting": 5,
+    "structure": 15
+   }
+  },
+  "Lemmata/GeneralBFactLeftExtra": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 4
+   }
+  },
+  "Lemmata/GeneralBFactLeftForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 23,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "logic": 2,
+    "rewriting": 6,
+    "structure": 13
+   }
+  },
+  "Lemmata/GeneralBFactLeftFurther": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 25,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "logic": 2,
+    "rewriting": 7,
+    "structure": 14
+   }
+  },
+  "Lemmata/GeneralBFactLeftLast": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 22,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "rewriting": 7,
+    "structure": 13
+   }
+  },
+  "Lemmata/GeneralBFactLeftMore": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 13,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "simp": 3,
+    "rewriting": 2,
+    "structure": 6
+   }
+  },
+  "Lemmata/GeneralBFactLeftRest": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "structure": 11
+   }
+  },
+  "Lemmata/GeneralBFactLeftSide": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 41,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 9,
+    "structure": 30
+   }
+  },
+  "Lemmata/GeneralBFactLeftTail": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 16,
+   "unclassified": 0,
+   "families": {
+    "casts": 2,
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 10
+   }
+  },
+  "Lemmata/GeneralBFactLeftTer": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 21,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "logic": 1,
+    "rewriting": 6,
+    "structure": 12
+   }
+  },
+  "Lemmata/GeneralBFactLeftTerForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 27,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 2,
+    "rewriting": 6,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactLeftVariant": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 58,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "simp": 9,
+    "rewriting": 10,
+    "structure": 36,
+    "combinators": 1
+   }
+  },
+  "Lemmata/GeneralBFactLeftVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 9,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactMore": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 16,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 3,
+    "structure": 10
+   }
+  },
+  "Lemmata/GeneralBFactRest": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 56,
+   "unclassified": 2,
+   "families": {
+    "logic": 1,
+    "rewriting": 13,
+    "structure": 40
+   }
+  },
+  "Lemmata/GeneralBFactRight": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "simp": 3,
+    "rewriting": 1,
+    "structure": 3
+   }
+  },
+  "Lemmata/GeneralBFactRightAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 10,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 5,
+    "structure": 1
+   }
+  },
+  "Lemmata/GeneralBFactRightAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactRightBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 9,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 5
+   }
+  },
+  "Lemmata/GeneralBFactRightBisAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 9,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 3,
+    "structure": 6
+   }
+  },
+  "Lemmata/GeneralBFactRightBisForm": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 35,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 10,
+    "structure": 22
+   }
+  },
+  "Lemmata/GeneralBFactRightExtra": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 14,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 2,
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 7
+   }
+  },
+  "Lemmata/GeneralBFactRightForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 34,
+   "unclassified": 0,
+   "families": {
+    "logic": 4,
+    "simp": 7,
+    "rewriting": 5,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactRightFurther": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 14,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 2,
+    "structure": 11
+   }
+  },
+  "Lemmata/GeneralBFactRightMore": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 22,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 3,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactRightRest": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 17,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "rewriting": 5,
+    "structure": 11
+   }
+  },
+  "Lemmata/GeneralBFactRightSide": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 15,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 2,
+    "simp": 1,
+    "rewriting": 2,
+    "structure": 9
+   }
+  },
+  "Lemmata/GeneralBFactRightTer": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 6,
+   "unclassified": 1,
+   "families": {
+    "logic": 1,
+    "rewriting": 1,
+    "structure": 3
+   }
+  },
+  "Lemmata/GeneralBFactRightTerForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 53,
+   "unclassified": 1,
+   "families": {
+    "algebra": 6,
+    "casts": 1,
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 13,
+    "structure": 29
+   }
+  },
+  "Lemmata/GeneralBFactRightVariant": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 24,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactRightVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 15,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 9
+   }
+  },
+  "Lemmata/GeneralBFactSecond": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "search": 1,
+    "rewriting": 10,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactSecondAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 27,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 7,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactSecondAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 92,
+   "unclassified": 0,
+   "families": {
+    "logic": 4,
+    "simp": 7,
+    "rewriting": 16,
+    "structure": 65
+   }
+  },
+  "Lemmata/GeneralBFactSecondBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 32,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 2,
+    "rewriting": 7,
+    "structure": 22
+   }
+  },
+  "Lemmata/GeneralBFactSecondBisAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 28,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 5,
+    "rewriting": 5,
+    "structure": 17
+   }
+  },
+  "Lemmata/GeneralBFactSecondBisForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 47,
+   "unclassified": 0,
+   "families": {
+    "analysis": 1,
+    "simp": 4,
+    "rewriting": 7,
+    "structure": 35
+   }
+  },
+  "Lemmata/GeneralBFactSecondExtra": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "simp": 3,
+    "rewriting": 2,
+    "structure": 24
+   }
+  },
+  "Lemmata/GeneralBFactSecondForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 21
+   }
+  },
+  "Lemmata/GeneralBFactSecondFurther": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 8,
+    "structure": 21
+   }
+  },
+  "Lemmata/GeneralBFactSecondLast": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 24,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "rewriting": 6,
+    "structure": 16
+   }
+  },
+  "Lemmata/GeneralBFactSecondMore": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 9,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactSecondRest": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 35,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 1,
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 24
+   }
+  },
+  "Lemmata/GeneralBFactSecondSide": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 32,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 1,
+    "simp": 2,
+    "search": 1,
+    "rewriting": 7,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactSecondTail": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 2,
+    "rewriting": 6,
+    "structure": 17
+   }
+  },
+  "Lemmata/GeneralBFactSecondTer": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 22,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "logic": 2,
+    "simp": 2,
+    "rewriting": 4,
+    "structure": 12
+   }
+  },
+  "Lemmata/GeneralBFactSecondTerForm": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 39,
+   "unclassified": 1,
+   "families": {
+    "logic": 2,
+    "simp": 2,
+    "rewriting": 7,
+    "structure": 27
+   }
+  },
+  "Lemmata/GeneralBFactSecondVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 33,
+   "unclassified": 0,
+   "families": {
+    "logic": 3,
+    "simp": 5,
+    "rewriting": 1,
+    "structure": 24
+   }
+  },
+  "Lemmata/GeneralBFactSide": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 18,
+   "unclassified": 0,
+   "families": {
+    "simp": 2,
+    "rewriting": 3,
+    "structure": 13
+   }
+  },
+  "Lemmata/GeneralBFactTail": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 13,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 9
+   }
+  },
+  "Lemmata/GeneralBFactTer": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 46,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 14,
+    "structure": 30
+   }
+  },
+  "Lemmata/GeneralBFactTerForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "casts": 2,
+    "logic": 1,
+    "search": 3,
+    "rewriting": 4,
+    "structure": 10
+   }
+  },
+  "Lemmata/GeneralBFactThird": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "order": 3,
+    "logic": 1,
+    "rewriting": 6,
+    "structure": 10
+   }
+  },
+  "Lemmata/GeneralBFactThirdAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 28,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 8,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactThirdAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 18,
+   "unclassified": 0,
+   "families": {
+    "logic": 2,
+    "simp": 4,
+    "rewriting": 3,
+    "structure": 9
+   }
+  },
+  "Lemmata/GeneralBFactThirdBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 54,
+   "unclassified": 1,
+   "families": {
+    "logic": 1,
+    "simp": 6,
+    "search": 2,
+    "rewriting": 8,
+    "structure": 34,
+    "combinators": 2
+   }
+  },
+  "Lemmata/GeneralBFactThirdBisAlt": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 25,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 7,
+    "structure": 18
+   }
+  },
+  "Lemmata/GeneralBFactThirdBisForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 19,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 2,
+    "structure": 14
+   }
+  },
+  "Lemmata/GeneralBFactThirdExtra": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 32,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 9,
+    "structure": 22
+   }
+  },
+  "Lemmata/GeneralBFactThirdForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 27,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 8,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactThirdFurther": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 64,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "logic": 1,
+    "simp": 8,
+    "rewriting": 12,
+    "structure": 40,
+    "combinators": 1
+   }
+  },
+  "Lemmata/GeneralBFactThirdMore": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 33,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 5,
+    "rewriting": 7,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactThirdRest": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 8,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactThirdSide": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 27,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 8,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactThirdTail": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 10,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactThirdTer": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 9,
+    "structure": 20
+   }
+  },
+  "Lemmata/GeneralBFactThirdTerForm": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "search": 1,
+    "rewriting": 8,
+    "structure": 19
+   }
+  },
+  "Lemmata/GeneralBFactThirdVariant": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "casts": 1,
+    "logic": 2,
+    "simp": 2,
+    "rewriting": 3,
+    "structure": 12
+   }
+  },
+  "Lemmata/GeneralBFactThirdVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 34,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 2,
+    "rewriting": 8,
+    "structure": 23
+   }
+  },
+  "Lemmata/GeneralBFactUpper": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 6
+   }
+  },
+  "Lemmata/GeneralBFactUpperAltForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 12,
+   "unclassified": 0,
+   "families": {
+    "simp": 2,
+    "rewriting": 2,
+    "structure": 8
+   }
+  },
+  "Lemmata/GeneralBFactUpperBis": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 134,
+   "unclassified": 1,
+   "families": {
+    "algebra": 1,
+    "logic": 4,
+    "simp": 15,
+    "rewriting": 29,
+    "structure": 84
+   }
+  },
+  "Lemmata/GeneralBFactUpperForm": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 3,
+    "structure": 8
+   }
+  },
+  "Lemmata/GeneralBFactUpperTerForm": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 9,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 6
+   }
+  },
+  "Lemmata/GeneralBFactUpperVariant": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 10,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "simp": 3,
+    "rewriting": 1,
+    "structure": 4
+   }
+  },
+  "Lemmata/GeneralBFactUpperVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 7
+   }
+  },
+  "Lemmata/GeneralBFactVariant": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 42,
+   "unclassified": 0,
+   "families": {
+    "logic": 2,
+    "simp": 1,
+    "rewriting": 12,
+    "structure": 27
+   }
+  },
+  "Lemmata/GeneralBFactVersion": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 12,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 2,
+    "rewriting": 2,
+    "structure": 7
+   }
+  },
+  "Lemmata/HermitianSesquilinear": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 17,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "simp": 3,
+    "rewriting": 3,
+    "structure": 9
+   }
+  },
+  "Lemmata/IdempotentTraceVanishing": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 55,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 1,
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 22,
+    "structure": 28
+   }
+  },
+  "Lemmata/IntegerMulIntegral": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 27,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 3,
+    "rewriting": 4,
+    "structure": 19
+   }
+  },
+  "Lemmata/IterateZero": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 43,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "order": 4,
+    "simp": 5,
+    "rewriting": 4,
+    "structure": 28
+   }
+  },
+  "Lemmata/MiscLemmasA": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 110,
+   "unclassified": 0,
+   "families": {
+    "algebra": 5,
+    "simp": 26,
+    "rewriting": 3,
+    "structure": 74,
+    "combinators": 2
+   }
+  },
+  "Lemmata/MiscLemmasB": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 74,
+   "unclassified": 1,
+   "families": {
+    "order": 1,
+    "logic": 1,
+    "analysis": 3,
+    "simp": 10,
+    "search": 1,
+    "rewriting": 7,
+    "structure": 50
+   }
+  },
+  "Lemmata/MiscLemmasC": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "casts": 3,
+    "rewriting": 7,
+    "structure": 9
+   }
+  },
+  "Lemmata/MiscLemmasD": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 23,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 8,
+    "structure": 15
+   }
+  },
+  "Lemmata/MiscLemmasE": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 18,
+   "unclassified": 0,
+   "families": {
+    "simp": 6,
+    "rewriting": 1,
+    "structure": 11
+   }
+  },
+  "Lemmata/MiscLemmasF": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 35,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 1,
+    "simp": 3,
+    "search": 1,
+    "rewriting": 4,
+    "structure": 25
+   }
+  },
+  "Lemmata/MiscLemmasH": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 24,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "simp": 3,
+    "rewriting": 5,
+    "structure": 13
+   }
+  },
+  "Lemmata/MiscLemmasI": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 3,
+   "unclassified": 0,
+   "families": {
+    "structure": 3
+   }
+  },
+  "Lemmata/MiscLemmasJ": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 29,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 8,
+    "structure": 20
+   }
+  },
+  "Lemmata/MiscLemmasL": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 24,
+   "unclassified": 0,
+   "families": {
+    "simp": 2,
+    "rewriting": 7,
+    "structure": 15
+   }
+  },
+  "Lemmata/MiscLemmasM": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 33,
+   "unclassified": 0,
+   "families": {
+    "algebra": 4,
+    "order": 4,
+    "logic": 1,
+    "simp": 3,
+    "rewriting": 3,
+    "structure": 18
+   }
+  },
+  "Lemmata/MiscLemmasN": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 22,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "simp": 1,
+    "rewriting": 4,
+    "structure": 16
+   }
+  },
+  "Lemmata/MiscLemmasO": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "rewriting": 6,
+    "structure": 19
+   }
+  },
+  "Lemmata/MiscLemmasP": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  },
+  "Lemmata/MiscLemmasQ": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 3,
+   "unclassified": 0,
+   "families": {
+    "simp": 3
+   }
+  },
+  "Lemmata/MiscLemmasR": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 11,
+   "unclassified": 0,
+   "families": {
+    "simp": 3,
+    "search": 1,
+    "rewriting": 2,
+    "structure": 5
+   }
+  },
+  "Lemmata/MovedPointExistence": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 36,
+   "unclassified": 1,
+   "families": {
+    "logic": 2,
+    "simp": 3,
+    "search": 1,
+    "rewriting": 6,
+    "structure": 23
+   }
+  },
+  "Lemmata/MultivariateIntegrals": {
+   "files": 1,
+   "declarations": 5,
+   "with_by": 3,
+   "steps": 40,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 3,
+    "rewriting": 13,
+    "structure": 23
+   }
+  },
+  "Lemmata/NatMulIsIntegral": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 36,
+   "unclassified": 0,
+   "families": {
+    "order": 2,
+    "simp": 4,
+    "rewriting": 7,
+    "structure": 21,
+    "combinators": 2
+   }
+  },
+  "Lemmata/NearbyExistence": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 28,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "simp": 2,
+    "rewriting": 7,
+    "structure": 17
+   }
+  },
+  "Lemmata/PaddedFamilies": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 86,
+   "unclassified": 0,
+   "families": {
+    "logic": 4,
+    "simp": 2,
+    "search": 1,
+    "rewriting": 20,
+    "structure": 59
+   }
+  },
+  "Lemmata/PadicNatCastNorm": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 32,
+   "unclassified": 0,
+   "families": {
+    "rewriting": 9,
+    "structure": 23
+   }
+  },
+  "Lemmata/PartialDerivativeDegree": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 2,
+    "rewriting": 5,
+    "structure": 12
+   }
+  },
+  "Lemmata/PeriodicFunctions": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 10,
+   "unclassified": 0,
+   "families": {
+    "algebra": 2,
+    "casts": 1,
+    "simp": 3,
+    "rewriting": 2,
+    "structure": 2
+   }
+  },
+  "Lemmata/PlaneOverMembership": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 20,
+   "unclassified": 0,
+   "families": {
+    "casts": 2,
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 5,
+    "structure": 11
+   }
+  },
+  "Lemmata/PosDefOfRealQuadratic": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 2,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "casts": 1,
+    "analysis": 2,
+    "simp": 2,
+    "rewriting": 3,
+    "structure": 16
+   }
+  },
+  "Lemmata/PowMulVecEigen": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 6,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 2
+   }
+  },
+  "Lemmata/PowerApplication": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 6,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 2
+   }
+  },
+  "Lemmata/PowerMembership": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 12,
+   "unclassified": 0,
+   "families": {
+    "simp": 1,
+    "rewriting": 3,
+    "structure": 8
+   }
+  },
+  "Lemmata/ProductIdentities": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 33,
+   "unclassified": 0,
+   "families": {
+    "logic": 3,
+    "simp": 4,
+    "rewriting": 6,
+    "structure": 20
+   }
+  },
+  "Lemmata/RankOneOrbitForms": {
+   "files": 1,
+   "declarations": 5,
+   "with_by": 5,
+   "steps": 139,
+   "unclassified": 0,
+   "families": {
+    "logic": 4,
+    "simp": 13,
+    "search": 2,
+    "rewriting": 27,
+    "structure": 93
+   }
+  },
+  "Lemmata/ScalarExtension": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 30,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 1,
+    "simp": 4,
+    "rewriting": 2,
+    "structure": 22
+   }
+  },
+  "Lemmata/SecondBlockLemmaA": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 5,
+   "unclassified": 0,
+   "families": {
+    "logic": 1,
+    "simp": 1,
+    "rewriting": 1,
+    "structure": 2
+   }
+  },
+  "Lemmata/SimultaneousEigenvectors": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 50,
+   "unclassified": 0,
+   "families": {
+    "logic": 3,
+    "simp": 1,
+    "search": 1,
+    "rewriting": 6,
+    "structure": 39
+   }
+  },
+  "Lemmata/SmulListSum": {
+   "files": 1,
+   "declarations": 2,
+   "with_by": 2,
+   "steps": 26,
+   "unclassified": 0,
+   "families": {
+    "simp": 4,
+    "rewriting": 3,
+    "structure": 19
+   }
+  },
+  "Lemmata/TwistedIdempotents": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 97,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "logic": 3,
+    "simp": 10,
+    "rewriting": 18,
+    "structure": 65
+   }
+  },
+  "PositivityTheory/AutomorphicForms": {
+   "files": 351,
+   "declarations": 3119,
+   "with_by": 2008,
+   "steps": 26380,
+   "unclassified": 101,
+   "families": {
+    "algebra": 811,
+    "order": 750,
+    "casts": 204,
+    "logic": 477,
+    "analysis": 98,
+    "simp": 2315,
+    "search": 329,
+    "rewriting": 5561,
+    "structure": 15166,
+    "combinators": 568
+   }
+  },
+  "PositivityTheory/PublishedTheorems": {
+   "files": 3,
+   "declarations": 4,
+   "with_by": 4,
+   "steps": 88,
+   "unclassified": 0,
+   "families": {
+    "algebra": 5,
+    "logic": 1,
+    "simp": 2,
+    "rewriting": 20,
+    "structure": 60
+   }
+  },
+  "PositivityTheory/Representations": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 38,
+   "unclassified": 0,
+   "families": {
+    "algebra": 1,
+    "order": 1,
+    "casts": 1,
+    "analysis": 2,
+    "rewriting": 10,
+    "structure": 23
+   }
+  },
+  "ReciprocityTheory/AdeleApproximation": {
+   "files": 1,
+   "declarations": 8,
+   "with_by": 5,
+   "steps": 136,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "order": 1,
+    "logic": 8,
+    "simp": 4,
+    "search": 1,
+    "rewriting": 36,
+    "structure": 83
+   }
+  },
+  "ReciprocityTheory/AdicCompleteness": {
+   "files": 1,
+   "declarations": 6,
+   "with_by": 5,
+   "steps": 78,
+   "unclassified": 0,
+   "families": {
+    "order": 4,
+    "logic": 1,
+    "simp": 14,
+    "rewriting": 19,
+    "structure": 40
+   }
+  },
+  "ReciprocityTheory/AnalyticForms": {
+   "files": 182,
+   "declarations": 1941,
+   "with_by": 1392,
+   "steps": 19056,
+   "unclassified": 91,
+   "families": {
+    "algebra": 549,
+    "order": 466,
+    "casts": 106,
+    "logic": 394,
+    "analysis": 211,
+    "simp": 1793,
+    "search": 157,
+    "rewriting": 3525,
+    "structure": 11560,
+    "combinators": 204
+   }
+  },
+  "ReciprocityTheory/Automorphisms": {
+   "files": 4,
+   "declarations": 43,
+   "with_by": 21,
+   "steps": 247,
+   "unclassified": 0,
+   "families": {
+    "algebra": 5,
+    "order": 3,
+    "casts": 2,
+    "logic": 6,
+    "simp": 28,
+    "search": 2,
+    "rewriting": 52,
+    "structure": 145,
+    "combinators": 4
+   }
+  },
+  "ReciprocityTheory/BasicDefinitions": {
+   "files": 2,
+   "declarations": 14,
+   "with_by": 3,
+   "steps": 15,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "simp": 6,
+    "structure": 6
+   }
+  },
+  "ReciprocityTheory/BurnsideSurjectivity": {
+   "files": 1,
+   "declarations": 3,
+   "with_by": 3,
+   "steps": 145,
+   "unclassified": 0,
+   "families": {
+    "order": 1,
+    "logic": 8,
+    "simp": 4,
+    "search": 2,
+    "rewriting": 26,
+    "structure": 104
+   }
+  },
+  "ReciprocityTheory/Chebotarev": {
+   "files": 2,
+   "declarations": 12,
+   "with_by": 11,
+   "steps": 150,
+   "unclassified": 0,
+   "families": {
+    "order": 3,
+    "casts": 3,
+    "logic": 3,
+    "analysis": 1,
+    "simp": 22,
+    "search": 1,
+    "rewriting": 33,
+    "structure": 84
+   }
+  },
+  "ReciprocityTheory/ClassFieldTheory": {
+   "files": 88,
+   "declarations": 1007,
+   "with_by": 671,
+   "steps": 6586,
+   "unclassified": 40,
+   "families": {
+    "algebra": 130,
+    "order": 81,
+    "casts": 37,
+    "logic": 73,
+    "analysis": 7,
+    "simp": 178,
+    "search": 129,
+    "rewriting": 1497,
+    "structure": 4397,
+    "combinators": 17
+   }
+  },
+  "ReciprocityTheory/CommutativeAlgebra": {
+   "files": 23,
+   "declarations": 137,
+   "with_by": 118,
+   "steps": 1779,
+   "unclassified": 19,
+   "families": {
+    "algebra": 1,
+    "order": 29,
+    "casts": 60,
+    "logic": 40,
+    "simp": 108,
+    "search": 19,
+    "rewriting": 301,
+    "structure": 1135,
+    "combinators": 67
+   }
+  },
+  "ReciprocityTheory/DualLattices": {
+   "files": 175,
+   "declarations": 1329,
+   "with_by": 921,
+   "steps": 14275,
+   "unclassified": 79,
+   "families": {
+    "algebra": 304,
+    "order": 144,
+    "casts": 53,
+    "logic": 358,
+    "analysis": 2,
+    "simp": 1454,
+    "search": 140,
+    "rewriting": 3305,
+    "structure": 8346,
+    "combinators": 90
+   }
+  },
+  "ReciprocityTheory/EigenFrames": {
+   "files": 2,
+   "declarations": 5,
+   "with_by": 5,
+   "steps": 105,
+   "unclassified": 0,
+   "families": {
+    "order": 5,
+    "logic": 4,
+    "simp": 4,
+    "search": 2,
+    "rewriting": 27,
+    "structure": 62,
+    "combinators": 1
+   }
+  },
+  "ReciprocityTheory/GaloisValuations": {
+   "files": 9,
+   "declarations": 149,
+   "with_by": 86,
+   "steps": 869,
+   "unclassified": 21,
+   "families": {
+    "algebra": 13,
+    "order": 1,
+    "casts": 3,
+    "logic": 14,
+    "simp": 95,
+    "search": 5,
+    "rewriting": 182,
+    "structure": 532,
+    "combinators": 3
+   }
+  },
+  "ReciprocityTheory/GeneralLinearIntegers": {
+   "files": 1,
+   "declarations": 5,
+   "with_by": 4,
+   "steps": 7,
+   "unclassified": 0,
+   "families": {
+    "structure": 6,
+    "combinators": 1
+   }
+  },
+  "ReciprocityTheory/GeometryOfNumbers": {
+   "files": 28,
+   "declarations": 239,
+   "with_by": 188,
+   "steps": 2180,
+   "unclassified": 7,
+   "families": {
+    "algebra": 90,
+    "order": 164,
+    "casts": 67,
+    "logic": 28,
+    "analysis": 6,
+    "simp": 173,
+    "search": 23,
+    "rewriting": 456,
+    "structure": 1133,
+    "combinators": 33
+   }
+  },
+  "ReciprocityTheory/GroupCohomology": {
+   "files": 45,
+   "declarations": 482,
+   "with_by": 321,
+   "steps": 3873,
+   "unclassified": 45,
+   "families": {
+    "algebra": 87,
+    "order": 79,
+    "casts": 12,
+    "logic": 30,
+    "analysis": 5,
+    "simp": 306,
+    "search": 87,
+    "rewriting": 772,
+    "structure": 2356,
+    "combinators": 94
+   }
+  },
+  "ReciprocityTheory/Hypotheses": {
+   "files": 3,
+   "declarations": 48,
+   "with_by": 5,
+   "steps": 22,
+   "unclassified": 2,
+   "families": {
+    "algebra": 2,
+    "simp": 4,
+    "rewriting": 3,
+    "structure": 11
+   }
+  },
+  "ReciprocityTheory/L2DbarEstimates": {
+   "files": 198,
+   "declarations": 1474,
+   "with_by": 1104,
+   "steps": 16811,
+   "unclassified": 62,
+   "families": {
+    "algebra": 671,
+    "order": 623,
+    "casts": 113,
+    "logic": 282,
+    "analysis": 281,
+    "simp": 1591,
+    "search": 86,
+    "rewriting": 2952,
+    "structure": 9917,
+    "combinators": 233
+   }
+  },
+  "ReciprocityTheory/NeutralLocalFields": {
+   "files": 19,
+   "declarations": 277,
+   "with_by": 150,
+   "steps": 1816,
+   "unclassified": 20,
+   "families": {
+    "algebra": 20,
+    "order": 58,
+    "casts": 15,
+    "logic": 36,
+    "analysis": 6,
+    "simp": 127,
+    "search": 12,
+    "rewriting": 392,
+    "structure": 1111,
+    "combinators": 19
+   }
+  },
+  "ReciprocityTheory/ReducedBases": {
+   "files": 9,
+   "declarations": 77,
+   "with_by": 58,
+   "steps": 881,
+   "unclassified": 3,
+   "families": {
+    "algebra": 29,
+    "order": 59,
+    "casts": 4,
+    "logic": 18,
+    "simp": 73,
+    "search": 1,
+    "rewriting": 212,
+    "structure": 472,
+    "combinators": 10
+   }
+  },
+  "ReciprocityTheory/ReductiveGroups": {
+   "files": 2661,
+   "declarations": 23867,
+   "with_by": 17759,
+   "steps": 233275,
+   "unclassified": 1141,
+   "families": {
+    "algebra": 6407,
+    "order": 7907,
+    "casts": 2333,
+    "logic": 5035,
+    "analysis": 755,
+    "simp": 23860,
+    "search": 3037,
+    "rewriting": 49217,
+    "structure": 128478,
+    "combinators": 5105
+   }
+  },
+  "ReciprocityTheory/ResidueCardinality": {
+   "files": 1,
+   "declarations": 1,
+   "with_by": 1,
+   "steps": 119,
+   "unclassified": 0,
+   "families": {
+    "algebra": 4,
+    "order": 5,
+    "casts": 2,
+    "logic": 4,
+    "simp": 3,
+    "search": 2,
+    "rewriting": 24,
+    "structure": 74,
+    "combinators": 1
+   }
+  },
+  "ReciprocityTheory/SemistableReduction": {
+   "files": 115,
+   "declarations": 814,
+   "with_by": 606,
+   "steps": 9163,
+   "unclassified": 40,
+   "families": {
+    "algebra": 205,
+    "order": 333,
+    "casts": 87,
+    "logic": 250,
+    "analysis": 35,
+    "simp": 998,
+    "search": 94,
+    "rewriting": 1899,
+    "structure": 5094,
+    "combinators": 128
+   }
+  },
+  "ReciprocityTheory/ThetaQuasiPeriods": {
+   "files": 5,
+   "declarations": 63,
+   "with_by": 43,
+   "steps": 382,
+   "unclassified": 2,
+   "families": {
+    "algebra": 22,
+    "order": 18,
+    "casts": 6,
+    "logic": 8,
+    "analysis": 1,
+    "simp": 54,
+    "search": 4,
+    "rewriting": 87,
+    "structure": 179,
+    "combinators": 1
+   }
+  },
+  "ReciprocityTheory/ThetaSummability": {
+   "files": 6,
+   "declarations": 41,
+   "with_by": 17,
+   "steps": 99,
+   "unclassified": 0,
+   "families": {
+    "algebra": 3,
+    "order": 2,
+    "simp": 15,
+    "rewriting": 24,
+    "structure": 53,
+    "combinators": 2
+   }
+  },
+  "Supplements/Kernels": {
+   "files": 1,
+   "declarations": 4,
+   "with_by": 0,
+   "steps": 0,
+   "unclassified": 0,
+   "families": {}
+  }
+ },
+ "histogram": [
+  {
+   "from": 1,
+   "declarations": 44386
+  },
+  {
+   "from": 2,
+   "declarations": 115533
+  },
+  {
+   "from": 4,
+   "declarations": 175322
+  },
+  {
+   "from": 8,
+   "declarations": 119616
+  },
+  {
+   "from": 16,
+   "declarations": 85503
+  },
+  {
+   "from": 32,
+   "declarations": 48201
+  },
+  {
+   "from": 64,
+   "declarations": 17413
+  },
+  {
+   "from": 128,
+   "declarations": 2666
+  },
+  {
+   "from": 256,
+   "declarations": 126
+  },
+  {
+   "from": 512,
+   "declarations": 3
+  }
+ ],
+ "longest": [
+  {
+   "declaration": "Formalism.FourierDecayAlt.P.Dx2.DF.YA_gram",
+   "file": "src/Formalism/HermitianCurvature/HermitianCurvatureProofs/UnipotentCoordinatesMeasurePreserving.lean",
+   "line": 1311,
+   "steps": 986,
+   "families": {
+    "algebra": 144,
+    "casts": 1,
+    "combinators": 585,
+    "logic": 16,
+    "rewriting": 57,
+    "simp": 110,
+    "structure": 73
+   }
+  },
+  {
+   "declaration": "Formalism.HermitianLattices.GlobalBoundRefinements.exceptional_zero_estimates",
+   "file": "src/Formalism/GL3MeanSquares/HookFormulaTorsion/GlobalBoundRefinements.lean",
+   "line": 97,
+   "steps": 681,
+   "families": {
+    "algebra": 77,
+    "casts": 3,
+    "combinators": 3,
+    "logic": 1,
+    "order": 178,
+    "rewriting": 94,
+    "simp": 3,
+    "structure": 322
+   }
+  },
+  {
+   "declaration": "Formalism.RepresentationBoundsCohomology.ringDataObjects.ring_objects_of_matrix_data",
+   "file": "src/Formalism/WachLatticeTwists/RamifiedBlockRings/RamifiedBlockProofs/RingObjectsOfMatrixData.lean",
+   "line": 172,
+   "steps": 523,
+   "families": {
+    "algebra": 2,
+    "combinators": 8,
+    "logic": 18,
+    "order": 4,
+    "rewriting": 115,
+    "search": 9,
+    "simp": 50,
+    "structure": 310,
+    "unclassified": 7
+   }
+  },
+  {
+   "declaration": "UpperTheory.V.Z.J.typeII_of_blochKato_localPoint",
+   "file": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LinkedUnramifiedChains/WeightInfinitesimalCharacters/TypeIIOfBlochKatoLocalPoint.lean",
+   "line": 54,
+   "steps": 506,
+   "families": {
+    "algebra": 28,
+    "combinators": 121,
+    "rewriting": 45,
+    "search": 9,
+    "simp": 39,
+    "structure": 251,
+    "unclassified": 13
+   }
+  },
+  {
+   "declaration": "Formalism.FourierDecayAlt.P.SignAntidiagonal.isotropicNormalFormFull_statement",
+   "file": "src/Formalism/HermitianCurvature/HermitianCurvatureProofs/IsotropicNormalFormFullStatement.lean",
+   "line": 72,
+   "steps": 477,
+   "families": {
+    "algebra": 4,
+    "combinators": 9,
+    "logic": 19,
+    "order": 35,
+    "rewriting": 114,
+    "search": 1,
+    "simp": 64,
+    "structure": 231
+   }
+  },
+  {
+   "declaration": "GroundTheory.Automorphic.IsExpLieAlgebra.exists_haar_density_prodExp",
+   "file": "src/GroundTheory/AutomorphicForms/DixmierMalliavinHaar.lean",
+   "line": 79,
+   "steps": 443,
+   "families": {
+    "algebra": 5,
+    "analysis": 1,
+    "casts": 3,
+    "logic": 12,
+    "order": 27,
+    "rewriting": 70,
+    "search": 3,
+    "simp": 11,
+    "structure": 311
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.AuxBlock8.Pf.G5.Nu.prime_sum_facts_eventually",
+   "file": "src/Formalism/SharpRestriction/GrowthBounds/LogarithmicSums/PrimeSumNumericFacts.lean",
+   "line": 66,
+   "steps": 441,
+   "families": {
+    "algebra": 43,
+    "analysis": 1,
+    "casts": 6,
+    "combinators": 1,
+    "logic": 2,
+    "order": 67,
+    "rewriting": 112,
+    "structure": 209
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.FrobeniusPowerSeries.arc_length_one_or_two_case_b",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseB.lean",
+   "line": 78,
+   "steps": 426,
+   "families": {
+    "algebra": 15,
+    "casts": 3,
+    "combinators": 1,
+    "logic": 14,
+    "order": 14,
+    "rewriting": 88,
+    "search": 4,
+    "simp": 37,
+    "structure": 249,
+    "unclassified": 1
+   }
+  },
+  {
+   "declaration": "UpperTheory.V.Z.Win.Birth.jacq",
+   "file": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/AutomorphyLifting/PrimeIndexConstruction/PsOfForm.lean",
+   "line": 65,
+   "steps": 408,
+   "families": {
+    "algebra": 6,
+    "analysis": 7,
+    "combinators": 23,
+    "logic": 6,
+    "order": 2,
+    "rewriting": 57,
+    "search": 1,
+    "simp": 66,
+    "structure": 240
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.FrobeniusPowerSeries.ArcLengthTwo.lift2a",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/CoeffXSubCPowSelf.lean",
+   "line": 204,
+   "steps": 405,
+   "families": {
+    "algebra": 16,
+    "casts": 1,
+    "combinators": 2,
+    "logic": 14,
+    "order": 22,
+    "rewriting": 83,
+    "search": 2,
+    "simp": 37,
+    "structure": 228
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.FrobeniusPowerSeries.exists_horizontal_lift_of_len_three_of_up",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsHorizontalLiftOfLenThreeOfUp.lean",
+   "line": 214,
+   "steps": 396,
+   "families": {
+    "algebra": 23,
+    "casts": 6,
+    "logic": 16,
+    "order": 17,
+    "rewriting": 86,
+    "search": 2,
+    "simp": 34,
+    "structure": 209,
+    "unclassified": 3
+   }
+  },
+  {
+   "declaration": "GlobalTheory.SizeNum.num_of_size",
+   "file": "src/Development/AbelianVarietyTheory/Proofs/FlagMeasures/MomentPieriNumericsOfSizeHyps.lean",
+   "line": 214,
+   "steps": 394,
+   "families": {
+    "algebra": 17,
+    "casts": 16,
+    "combinators": 2,
+    "logic": 6,
+    "order": 130,
+    "rewriting": 38,
+    "search": 1,
+    "structure": 184
+   }
+  },
+  {
+   "declaration": "GlobalTheory.SharpGen.gen_eighthPower",
+   "file": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/GenericEighthPowerUniformisedIsPolarised.lean",
+   "line": 115,
+   "steps": 392,
+   "families": {
+    "combinators": 99,
+    "rewriting": 13,
+    "search": 135,
+    "simp": 15,
+    "structure": 129,
+    "unclassified": 1
+   }
+  },
+  {
+   "declaration": "GlobalTheory.CycFr.exists_frame",
+   "file": "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/AssociatedRootSubOnePow.lean",
+   "line": 231,
+   "steps": 392,
+   "families": {
+    "algebra": 13,
+    "logic": 3,
+    "order": 4,
+    "rewriting": 90,
+    "simp": 20,
+    "structure": 262
+   }
+  },
+  {
+   "declaration": "Formalism.L2.Col.finite_sum_target_equality",
+   "file": "src/Formalism/LocalToGlobal/Columns/ReductionColumnStandardBasis.lean",
+   "line": 306,
+   "steps": 386,
+   "families": {
+    "algebra": 15,
+    "logic": 3,
+    "order": 19,
+    "rewriting": 92,
+    "search": 6,
+    "simp": 7,
+    "structure": 244
+   }
+  },
+  {
+   "declaration": "PositivityTheory.KReal.local_of",
+   "file": "src/Development/WeilBound/CoreStatements/GaussianSeminormBounds/RealSeminormFiltration/CoreMain.lean",
+   "line": 200,
+   "steps": 382,
+   "families": {
+    "algebra": 6,
+    "casts": 3,
+    "logic": 14,
+    "rewriting": 104,
+    "search": 2,
+    "simp": 35,
+    "structure": 218
+   }
+  },
+  {
+   "declaration": "UpperTheory.V.Z.Keep.keeps2",
+   "file": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/UpperTriangularPlaces/KatoThreePlus.lean",
+   "line": 62,
+   "steps": 376,
+   "families": {
+    "algebra": 30,
+    "casts": 1,
+    "combinators": 8,
+    "logic": 2,
+    "order": 2,
+    "rewriting": 68,
+    "search": 11,
+    "simp": 26,
+    "structure": 224,
+    "unclassified": 4
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.FrobeniusPowerSeries.arc_length_three_case_c",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseC.lean",
+   "line": 77,
+   "steps": 375,
+   "families": {
+    "algebra": 14,
+    "casts": 9,
+    "combinators": 6,
+    "logic": 3,
+    "order": 18,
+    "rewriting": 84,
+    "search": 2,
+    "simp": 36,
+    "structure": 200,
+    "unclassified": 3
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.Ln34.UniversalLiftFrames.universal_lift_frame",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/DvrLatticeRank/UniversalLiftFrame.lean",
+   "line": 152,
+   "steps": 370,
+   "families": {
+    "algebra": 7,
+    "logic": 10,
+    "order": 17,
+    "rewriting": 91,
+    "search": 2,
+    "simp": 18,
+    "structure": 225
+   }
+  },
+  {
+   "declaration": "Formalism.MainNotions.N.Ln34.u2ringPfD_main",
+   "file": "src/Formalism/SharpRestriction/LevelLetterCocycles/DvrLatticeRank/U2ringPfDMain.lean",
+   "line": 74,
+   "steps": 357,
+   "families": {
+    "algebra": 17,
+    "logic": 10,
+    "order": 5,
+    "rewriting": 73,
+    "search": 6,
+    "simp": 30,
+    "structure": 216
+   }
+  },
+  {
+   "declaration": "GlobalTheory.FibreVol.haar_chart_formula",
+   "file": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HaarSpecialUnitaryProductChartFormula.lean",
+   "line": 225,
+   "steps": 353,
+   "families": {
+    "algebra": 3,
+    "casts": 3,
+    "logic": 11,
+    "order": 5,
+    "rewriting": 60,
+    "search": 4,
+    "simp": 27,
+    "structure": 237,
+    "unclassified": 3
+   }
+  },
+  {
+   "declaration": "Formalism.InvariantFactorPaths.BranchingDimensions.pathWeightBound_of",
+   "file": "src/Formalism/ThetaLogCoordinates/ResidueClassEstimates/VandermondeRankEstimates/AtypicalWeightBoundOf.lean",
+   "line": 413,
+   "steps": 351,
+   "families": {
+    "algebra": 3,
+    "casts": 13,
+    "logic": 10,
+    "order": 66,
+    "rewriting": 61,
+    "simp": 11,
+    "structure": 187
+   }
+  },
+  {
+   "declaration": "Formalism.HermitianLattices.GlobalBoundRefinements.log_l_value_field_bound",
+   "file": "src/Formalism/GL3MeanSquares/HookFormulaTorsion/GlobalBoundRefinements.lean",
+   "line": 778,
+   "steps": 348,
+   "families": {
+    "algebra": 7,
+    "casts": 14,
+    "combinators": 5,
+    "logic": 8,
+    "order": 47,
+    "rewriting": 64,
+    "simp": 13,
+    "structure": 190
+   }
+  },
+  {
+   "declaration": "UpperTheory.V.Z.Win.Birth.mix_birth_of_prints",
+   "file": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/BirthMix.lean",
+   "line": 69,
+   "steps": 347,
+   "families": {
+    "algebra": 7,
+    "analysis": 1,
+    "casts": 2,
+    "combinators": 6,
+    "logic": 4,
+    "order": 3,
+    "rewriting": 73,
+    "search": 3,
+    "simp": 39,
+    "structure": 208,
+    "unclassified": 1
+   }
+  }
+ ],
+ "findings": [
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "comparator/FormalConjecturesChallenge.lean",
+   "declaration": "RiemannHypothesis.riemannHypothesis",
+   "line": 83,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "comparator/FormalConjecturesChallenge.lean",
+   "declaration": "GRH.generalized_riemann_hypothesis",
+   "line": 104,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "src/Challenge.lean",
+   "declaration": "riemannHypothesis",
+   "line": 19,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "src/Challenge.lean",
+   "declaration": "riemannZeta_eq_zero_re",
+   "line": 21,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "src/Challenge.lean",
+   "declaration": "LFunction_ne_zero_of_half_lt_re",
+   "line": 23,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "src/Challenge.lean",
+   "declaration": "LFunction_eq_zero_re",
+   "line": 25,
+   "steps": 1
+  },
+  {
+   "word": "sorry",
+   "family": "trust",
+   "file": "src/Challenge.lean",
+   "declaration": "LFunction_eq_zero_re_of_isPrimitive",
+   "line": 27,
+   "steps": 1
+  }
+ ],
+ "statements": {
+  "chapters": {
+   "architecture": {
+    "names": 25,
+    "with_steps": 3,
+    "no_steps": 22,
+    "absent": 0,
+    "steps": 47
+   },
+   "chap-families": {
+    "names": 136,
+    "with_steps": 95,
+    "no_steps": 39,
+    "absent": 2,
+    "steps": 1218
+   },
+   "chap-galois": {
+    "names": 97,
+    "with_steps": 32,
+    "no_steps": 65,
+    "absent": 0,
+    "steps": 624
+   },
+   "chap-heights": {
+    "names": 100,
+    "with_steps": 56,
+    "no_steps": 43,
+    "absent": 1,
+    "steps": 1195
+   },
+   "chap-literature": {
+    "names": 445,
+    "with_steps": 89,
+    "no_steps": 356,
+    "absent": 0,
+    "steps": 1688
+   },
+   "chap-sha": {
+    "names": 101,
+    "with_steps": 60,
+    "no_steps": 41,
+    "absent": 0,
+    "steps": 1631
+   },
+   "chap-theta": {
+    "names": 180,
+    "with_steps": 82,
+    "no_steps": 95,
+    "absent": 3,
+    "steps": 1542
+   },
+   "chap-zero-free": {
+    "names": 78,
+    "with_steps": 21,
+    "no_steps": 57,
+    "absent": 0,
+    "steps": 773
+   },
+   "main-theorems": {
+    "names": 32,
+    "with_steps": 11,
+    "no_steps": 13,
+    "absent": 8,
+    "steps": 110
+   }
+  },
+  "absent": [
+   [
+    "def-riemann-hypothesis",
+    "RiemannHypothesis"
+   ],
+   [
+    "lem-theta-constant-term-big-cone",
+    "GlobalTheory.T.exists_isCT_integral_eq_cone_integral_add_hasLaw"
+   ],
+   [
+    "lem-theta-constant-term-big-cone",
+    "GlobalTheory.ThK.unfoldCTBigCone"
+   ],
+   [
+    "lem-zeta-nonvanishing",
+    "UpperTheory.zeta_ne_zero_of_everyCharacter"
+   ],
+   [
+    "prop-intermediate-constructions-exist",
+    "GlobalTheory.T.all_stages_at_member_of_specializations_alt"
+   ],
+   [
+    "prop-theta-integrals-along-towers",
+    "GlobalTheory.ThK.ctBigCone"
+   ],
+   [
+    "thm-critical-line-primitive",
+    "Formalism.VW.critLine"
+   ],
+   [
+    "thm-critical-line-primitive",
+    "Formalism.VW.gammaFactor_ne_zero"
+   ],
+   [
+    "thm-family-membership-admissible-data",
+    "GlobalTheory.T.large_unramified_exponent_bundles_exist_alt"
+   ],
+   [
+    "thm-good-towers-from-arakelov-inputs",
+    "GlobalTheory.T.volume_theorem_of_inputs"
+   ],
+   [
+    "thm-riemann-hypothesis",
+    "Formalism.VW.rh_of_every"
+   ],
+   [
+    "thm-riemann-hypothesis",
+    "Formalism.VW.rh_of_right"
+   ],
+   [
+    "thm-riemann-hypothesis",
+    "UpperTheory.riemannHypothesis_of_everyCharacter"
+   ],
+   [
+    "thm-riemann-hypothesis",
+    "UpperTheory.FinalTheorems.riemannHypothesis"
+   ]
+  ]
+ }
+}

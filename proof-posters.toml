@@ -30,11 +30,12 @@ ci = ".github/workflows/posters.yml"  # regenerates at the pins and fails on any
 # Module-level names in the poster modules that record what the sources say. A pin move may change their values
 # to what the sources now say; it never removes a check or widens one. cutting-releases compares them between
 # a tag and HEAD.
-expected_names = ["EXPECTED", "HYPOTHESES", "VERDICTS", "VERDICT", "HYPOTHESES_LEAN", "PLACE", "TARGET", "BORNE",
-                  "BY_KIND", "CHAPTER_THEOREM", "CLASSES", "CONCENTRATED", "COUNTS", "EXPECTED_DEPTHS", "HEAVIEST",
-                  "INTERFACES", "KINDS", "LIBRARY", "MIRROR_MOVED", "MOVES", "NAME_STATUS", "NOLEAN", "NO_LEAN",
-                  "N_CITING", "N_DECLS", "N_DEFS", "N_MODULES2", "N_REFS", "N_SECTIONS", "N_UNITS", "OPENED",
-                  "OTHERS_MAX", "TOP", "TOPS", "TOTALS", "UNREACHED", "UPWARD", "USER_LEFT", "YEARS"]
+expected_names = ["EXPECTED", "HYPOTHESES", "VERDICTS", "VERDICT", "HYPOTHESES_LEAN", "PLACE", "TARGET", "ABSENT",
+                  "BORNE", "BY_KIND", "CHAPTER_THEOREM", "CLASSES", "CONCENTRATED", "COUNTS", "EXPECTED_DEPTHS",
+                  "FINDINGS", "HEAVIEST", "HISTOGRAM", "INTERFACES", "KINDS", "LIBRARY", "LONGEST", "MIRROR_MOVED",
+                  "MOVES", "NAME_STATUS", "NOLEAN", "NO_LEAN", "N_CITING", "N_DECLS", "N_DEFS", "N_MODULES2",
+                  "N_REFS", "N_SECTIONS", "N_UNITS", "OPENED", "OTHERS_MAX", "TOP", "TOPS", "TOTALS", "UNREACHED",
+                  "UPWARD", "USER_LEFT", "YEARS"]
 # The expected_names whose change makes a release MINOR: PLAN.md, Phase 5, keeps PATCH for "every EXPECTED and
 # HYPOTHESES list unchanged". A change to the others is reported, and is PATCH unless something else moved.
 minor_names = ["EXPECTED", "HYPOTHESES"]
@@ -95,6 +96,10 @@ meta = "tools/lean-edges/meta-weight.json"
 name = "LEAN_DRIFT_SHA256"
 file = "diagrams/src/lean-drift.json"
 meta = "tools/lean-edges/meta-drift.json"
+[[pins.derived]]
+name = "LEAN_TACTICS_SHA256"
+file = "diagrams/src/lean-tactics.json"
+meta = "tools/lean-edges/meta-tactics.json"
 
 [papers]
 file = "diagrams/src/papers.toml"

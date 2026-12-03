@@ -168,6 +168,14 @@ and the posters say so where they appear.
   (`diagrams/EDGES.md`). Its counts and lists are read from the file. Its sentences are written in the module,
   and each fact they state is checked: the arrows' verdicts (each module's `VERDICTS`), and what the Lean does
   with each dashed arrow's source (`HYPOTHESES_LEAN`). An arrow's style follows its verdict (`bp.VERDICT_STYLE`).
+- **Tactic steps and families** (F11, F12). Every count is read from `src/lean-tactics.json`. A **family** is not
+  read: it is the grouping of the `proof-posters` plugin's `families.toml`, and both posters say so; the
+  sentence that opens each family's card on F11 is that file's, marked "the grouping says". A step is a word
+  counted from the text by a rule, which both posters state with what it misses. Two sentences interpret and
+  are guarded: that every `sorry` is in a file that poses the challenge (the build checks that each file's name
+  holds `Challenge` and that the token occurs as often as the steps), and that the export's axioms hold no
+  `sorryAx` (read from `src/lean-hypotheses.json`). On F12, the status of a name with no declaration is F10's,
+  from `src/lean-drift.json`. No declaration's text is quoted in either set: names, files and lines only.
   The file's hash is pinned in `src/bp.py`, so a rebuilt file fails the build until it is read.
 - **Layouts.** Which card stands where is computed from the edges (R4 to R8, F1), the chapter order (R2, F2),
   or a shortest path (T1, T2); R3 is laid out by hand in its module. A layout is a reading of the argument, and

@@ -87,6 +87,15 @@ and zoom in.
   formal proof from the commit the blueprint pins to the mirror's head, by
   kind of name, for each of the blueprint's Lean names, by namespace, and
   for the statements whose Lean lost the most.
+- [How the proof is written](diagrams/F11-tactics-2026.11.23.svg): the
+  8,545,712 tactic steps of the mirror's Lean source, counted from its text
+  and not from a build, by family of move and by word, with the seven
+  `sorry` (all in the files that pose the challenge) and the words no family
+  holds.
+- [Where the tactics are](diagrams/F12-tactic-areas-2026.11.23.svg): the
+  same steps by part of the source tree, each part's mix of families, how
+  many steps a tactic block runs to, the declarations with the most, and
+  the blueprint's Lean names against the declarations counted.
 
 [![Main.lean, theorem by theorem](diagrams/R1-main-theorems-2026.11.23.svg)](diagrams/R1-main-theorems-2026.11.23.svg)
 

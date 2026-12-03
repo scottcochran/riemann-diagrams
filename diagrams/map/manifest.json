@@ -193,6 +193,26 @@
   "links_out": 35,
   "links_ext": 3
  },
+ "F11": {
+  "file": "map-F11-tactics-2026.11.23.svg",
+  "title": "How the proof is written: the tactic steps of the Lean source, by family and by word",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 0,
+  "links_ext": 2
+ },
+ "F12": {
+  "file": "map-F12-tactic-areas-2026.11.23.svg",
+  "title": "Where the tactics are: the steps of the Lean source by part of the tree, and how long its proofs run",
+  "cards": 0,
+  "arrows": 0,
+  "anchors": [],
+  "links": 0,
+  "links_out": 14,
+  "links_ext": 0
+ },
  "R1": {
   "file": "map-R1-main-theorems-2026.11.23.svg",
   "title": "`Main.lean`, theorem by theorem: the five theorems, the statements they are made of, and the chain of reductions that proves them",

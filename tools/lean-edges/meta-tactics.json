@@ -1,0 +1,9 @@
+{
+ "about": "The tactic steps written in the mirror's Lean source: the words that open them, counted from the text of every .lean file by the lexical rule of the proof-posters plugin's count-tactics.py and sorted by its families.toml. Written by tools/lean-edges/tactics.py; the README beside it says how to rebuild it. No Lean was built and nothing was elaborated: a count is of words as written, not of what a tactic did.",
+ "blueprint": "137d97602647e450901981a7decfb86ab3024a48",
+ "mirror": "c900e67c2fcd1fdb041685820bbd2b867fbc5a4b",
+ "rule": 2,
+ "families_sha256": "5aaf191244dbd91ccfa7f51f97f30075cf68d322239681e4b66da1aa700b0d3b",
+ "script": "plugins/proof-posters/skills/reading-tactics/scripts/count-tactics.py",
+ "families": "plugins/proof-posters/skills/reading-tactics/references/families.toml"
+}

@@ -1,6 +1,6 @@
 # Diagrams of the theorem dependency graph of Levent Alpöge's Lean proof of the Riemann Hypothesis
 
-Twenty generated SVG posters of the proof, drawn for teaching. They have clickable links, adapt to
+Twenty-two generated SVG posters of the proof, drawn for teaching. They have clickable links, adapt to
 light and dark, and are meant to be opened on their own and zoomed.
 
 Nothing here builds the Lean source. The graph is read from the
@@ -34,7 +34,8 @@ Three families; the table below names each poster.
   [F4](F4-literature-2026.11.23.svg), [F5](F5-sections-2026.11.23.svg),
   [F6](F6-depth-2026.11.23.svg), [F7](F7-verdicts-2026.11.23.svg),
   [F8](F8-assumptions-2026.11.23.svg), [F9](F9-weight-2026.11.23.svg),
-  [F10](F10-drift-2026.11.23.svg)
+  [F10](F10-drift-2026.11.23.svg), [F11](F11-tactics-2026.11.23.svg),
+  [F12](F12-tactic-areas-2026.11.23.svg)
 
 [![The proof, chapter by chapter](R2-chapters-2026.11.23.svg)](R2-chapters-2026.11.23.svg)
 
@@ -60,6 +61,8 @@ Three families; the table below names each poster.
 | F8 | [Where the assumptions enter](F8-assumptions-2026.11.23.svg) | Where the formal proof's assumptions enter and where they are discharged, from `src/lean-hypotheses.json`: one card for each structure of assumptions behind the arrows borne out only as hypotheses, with the claims its fields state, the statements that take it and the declarations that build it; each chapter's stated claims by whether a theorem of the proof concludes them; every claim not concluded outright; and the axioms the export holds, against those `comparator.json` permits. |
 | F9 | [Where the formal work is](F9-weight-2026.11.23.svg) | The Lean declarations under each statement, from `src/lean-weight.json`: each statement's own declarations and the helpers only its Lean reaches, counted and sized by expression nodes; by chapter and by provenance; the statements with the most formal work of their own against the length of their proofs in the blueprint; and R3's chapter theorem and the heaviest statement opened to their helpers by namespace. |
 | F10 | [Between the pins](F10-drift-2026.11.23.svg) | What changed in the formal proof from `MIRROR_PIN` to `MIRROR_COMMIT`, from `src/lean-drift.json`: the two proof closures compared by name, by kind of name (user-written, the compiler's auxiliaries, private names); each of the blueprint's Lean names in each tree; the user-written names that left and joined, by namespace; and the statements whose Lean lost the most, with the mirror's commit count between the pins. |
+| F11 | [How the proof is written](F11-tactics-2026.11.23.svg) | The tactic steps of the mirror's Lean source at `MIRROR_COMMIT`, from `src/lean-tactics.json`: 8,545,712 steps in 608,769 declarations with a tactic block, counted from the text of 149,231 files by a lexical rule, with nothing elaborated. The twelve families of the count's grouping to scale, each family's words, the thirty words used most, every step that closes a goal unchecked or asks the editor for a proof (seven `sorry`, in the two files that pose the challenge), the words no family holds, and the attributes. |
+| F12 | [Where the tactics are](F12-tactic-areas-2026.11.23.svg) | The same steps by where the text is: the six parts of `src/` with each one's mix of families, the 28 directories with the most steps, the declarations by how many steps their tactic blocks have, the 24 with the most, and the blueprint's 1,194 Lean names against the declarations counted, with the 14 that no declaration has and F10's status of each. |
 
 R4 to R8 are laid out by `src/chapter.py` from the chapter's own edges: a card
 sits above the cards whose proofs use it, section heads and the chapter
@@ -71,7 +74,7 @@ the chapter against the formal proof.
 
 ## Map mode
 
-[map/](map/) holds the same twenty posters built with `--map`, named
+[map/](map/) holds the same twenty-two posters built with `--map`, named
 `map-<id>-<slug>-<date>.svg`: nothing of the blueprint's text and nothing of
 the formal proof's source is quoted. Each card
 keeps the statement's title, id, kind, provenance, Lean name and file location,
@@ -103,7 +106,8 @@ written on both posters. Each edge is checked against the references of the
 published formal proof, read from Sutherland's export of it rather than from a
 build (`src/lean-edges.json`, [EDGES.md](EDGES.md)). The chapter and trace
 posters draw each arrow by its verdict, and F7 to F10 are drawn from that
-export. What others have checked of the formal proof is on
+export. F11 and F12 count the tactic steps of the mirror's source from its
+text (`src/lean-tactics.json`): words as written, with nothing elaborated. What others have checked of the formal proof is on
 R1's band 5, from the mirror's verification notes and the three pages
 recorded in `src/checks.toml`: Sutherland's verification files, the Lean FRO and the
 Mathlib Initiative's joint statement and the Xena post whose four questions
@@ -144,6 +148,8 @@ say otherwise.
 | F8 | the structures of assumptions, the stated claims by class, and the export's axioms, which must be those `comparator.json` permits |
 | F9 | the totals of `lean-weight.json`, the three heaviest statements, and the statements opened |
 | F10 | the closures by kind of name, the user-written names that left, and the status of the blueprint's Lean names |
+| F11 | the totals of `lean-tactics.json`, the steps of each family, the twelve words used most, and every `trust` and `left-in` step; that each `sorry` is a step in a file named for the challenge, and that the export's axioms hold no `sorryAx` |
+| F12 | the steps in each part of the source tree, the declarations by their steps, the three with the most, and the blueprint's Lean names that no declaration has |
 
 The build also fails if:
 
@@ -160,11 +166,15 @@ The build also fails if:
   does not list;
 - a link out is not under the blueprint or the mirror at its pinned commit,
   and is not a paper of `src/papers.toml` or a page of `src/checks.toml`;
-- `src/lean-edges.json`, `src/lean-hypotheses.json`, `src/lean-weight.json` or
-  `src/lean-drift.json` no longer hashes to its pin in `src/bp.py`
-  (`LEAN_EDGES_SHA256` and the like), or was read from other commits than
-  `BP_COMMIT`, `MIRROR_PIN` and, for the drift file, `MIRROR_COMMIT`, so that a
-  rebuilt file is read before it is drawn;
+- `src/lean-edges.json`, `src/lean-hypotheses.json`, `src/lean-weight.json`,
+  `src/lean-drift.json` or `src/lean-tactics.json` no longer hashes to its pin
+  in `src/bp.py` (`LEAN_EDGES_SHA256` and the like), or was read from other
+  commits than `BP_COMMIT`, `MIRROR_PIN` and, for the drift file,
+  `MIRROR_COMMIT` (the tactics file: `BP_COMMIT` and `MIRROR_COMMIT`), so that
+  a rebuilt file is read before it is drawn;
+- `src/lean-tactics.json` was counted by another rule than `RULE` in the
+  plugin's `count-tactics.py`, or sorted by another families file than the
+  plugin's `families.toml` now hashes to;
 - the mirror's `verification/NOTES.md` no longer hashes to `NOTES_SHA256`, or
   a page of `src/checks.toml` records another reading than `CHECKS_SHA256`
   (both in `src/bp.py`), so that R1's band 5 is re-read against the new text;
@@ -296,6 +306,10 @@ four files the generator reads.
 | `src/lean-hypotheses.json` | the structures of assumptions behind the hypothesis arrows, the theorems that conclude each statement's `Prop`, and the export's axioms; written by `tools/lean-edges/hypotheses.py`, pinned by `LEAN_HYPOTHESES_SHA256` in `bp.py`; F8 reads it |
 | `src/lean-weight.json` | the declarations under each statement's Lean, counted and sized, and two statements opened to their helpers; written by `tools/lean-edges/weight.py`, pinned by `LEAN_WEIGHT_SHA256` in `bp.py`; F9 reads it |
 | `src/lean-drift.json` | the proof's closures at the two pins compared by name, per statement and per blueprint Lean name, with the mirror's git history between them; written by `tools/lean-edges/drift.py`, pinned by `LEAN_DRIFT_SHA256` in `bp.py` and checked against `MIRROR_COMMIT`; F10 reads it |
+| `src/lean-tactics.json` | the tactic steps of the mirror's source, counted from its text: totals, families and their words, parts of the tree, the spread of steps per declaration, the longest, every `trust` and `left-in` step, and the blueprint's Lean names against the declarations; written by `tools/lean-edges/tactics.py` with the plugin's `count-tactics.py`, pinned by `LEAN_TACTICS_SHA256`; F11 and F12 read it |
+| `src/d_f11_tactics.py` | F11: the tactic steps by family and word; `TOTALS`, `COUNTS`, `TOP`, `FINDINGS` |
+| `src/d_f12_tactic_areas.py` | F12: the steps by part of the tree; `COUNTS`, `HISTOGRAM`, `LONGEST`, `ABSENT` |
+| `src/tactics.py` | what F11 and F12 share: the families' colours and the bars |
 | `TEXT.md`, `PAGE.md`, `EDGES.md`, `SOURCES.md` | where each kind of text on a poster comes from; how the light page's grey was chosen; how the blueprint's arrows compare with the formal proof; the other published sources for a blueprint, against the one in use |
 
 `lib.py` is the drawing library of the TOPAK diagram family (Apache-2.0, same
