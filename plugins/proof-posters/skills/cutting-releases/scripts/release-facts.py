@@ -3,7 +3,8 @@
 
     python3 release-facts.py [--since TAG] [--to REV] [--config proof-posters.toml]
 
-Reads the project's proof-posters.toml (default: at the root of the git tree). Compares TAG (default: the latest
+Reads the project's proof-posters.toml (default: at the root of the git tree; its paths are relative to the
+directory it is in). Compares TAG (default: the latest
 tag matching [release].tag_match reachable from REV) with REV (default: HEAD) and prints:
 
 - each [[pins.commit]] value at both, and whether it moved;
@@ -125,6 +126,22 @@ def pin_value(text, path, name):
     return value
 
 
+# tree_prefix is the same in release-facts.py and verify-release.py. Change both together.
+def tree_prefix(root, prog):
+    """Where the config's directory `root` is in the git tree, as a prefix for the tree's paths ("" at its top).
+
+    Every path the config gives is relative to the directory the config is in, as in the other scripts; git names
+    a file by its path from the top of the tree, so a path is read there as this prefix and the path."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if top.returncode != 0:
+        sys.exit(f"{prog}: not in a git tree")
+    try:
+        rel = root.relative_to(pathlib.Path(top.stdout.strip()).resolve()).as_posix()
+    except ValueError:
+        sys.exit(f"{prog}: the config's directory {root} is not in the git tree {top.stdout.strip()}")
+    return "" if rel == "." else rel + "/"
+
+
 def literals(text, names):
     """The values of the module-level assignments to `names`, as parsed literals (or their AST where not literal).
 
@@ -146,7 +163,8 @@ def literals(text, names):
 
 def main(argv):
     to = arg(argv, "--to", "HEAD")
-    _, cfg = load_config(argv, "release-facts", NEED)
+    root, cfg = load_config(argv, "release-facts", NEED)
+    at = tree_prefix(root, "release-facts")    # the config's paths, as the tree names them
     pins, build, rel = cfg["pins"], cfg["build"], cfg["release"]
     names, minor = set(build["expected_names"]), list(build["minor_names"])
     if not set(minor) <= names:
@@ -164,7 +182,7 @@ def main(argv):
         print(f"  ERROR {line}")
 
     def read_pins(rev):
-        text = show(rev, pins["file"])
+        text = show(rev, at + pins["file"])
         if text is None:
             return None
         try:
@@ -224,7 +242,7 @@ def main(argv):
     print("Posters")
     counts = list(build["manifest_counts"])
     for path in build["manifests"]:
-        old, new = (json.loads(show(rev, path) or "{}") for rev in (since, to))
+        old, new = (json.loads(show(rev, at + path) or "{}") for rev in (since, to))
         if not (isinstance(old, dict) and isinstance(new, dict)):
             error(f"{path}: not a JSON object keyed by poster id at {since if not isinstance(old, dict) else to}")
             continue
@@ -243,7 +261,7 @@ def main(argv):
 
     print("Recorded expectations (module-level names in the poster modules)")
     files = sorted(set(f for rev in (since, to) for f in git("ls-tree", "-r", "--name-only", rev).split()
-                       if fnmatch.fnmatch(f, build["modules"])))
+                       if fnmatch.fnmatch(f, at + build["modules"])))
     any_change = False
     for f in files:
         try:
