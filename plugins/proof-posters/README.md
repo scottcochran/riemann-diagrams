@@ -88,7 +88,9 @@ version alone. `tools/plugin-release.py` holds both.
 ## Using it in another project
 
 Write a `proof-posters.toml` at the root of that project, in the form of this repository's. The skills and
-scripts read it; nothing in them names a riemann-diagrams path. What it describes:
+scripts read it; nothing in them names a riemann-diagrams path. Every path in it is relative to the directory it is
+in. A project may keep it elsewhere in its tree, under `diagrams/` say, and pass `--config FILE` to each script.
+What it describes:
 
 | Table | What it says |
 |---|---|
@@ -105,8 +107,8 @@ scripts read it; nothing in them names a riemann-diagrams path. What it describe
 A project without a part (no papers, no Lean) leaves that table out, and the skill that needs it says so. A
 script that needs a key the file lacks stops and names it. The scripts read the pins file as TOML (`.toml`), JSON
 (`.json`) or Python (anything else), where a pin is a top-level `NAME = literal`, annotated or not. The poster
-modules are read as Python. `load_config` and `pin_value` are copied into each script that uses them, so that each
-skill's folder stands alone; the copies are kept identical.
+modules are read as Python. `load_config`, `pin_value` and `tree_prefix` are copied into each script that uses
+them, so that each skill's folder stands alone; the copies are kept identical.
 
 ## What the project brings
 

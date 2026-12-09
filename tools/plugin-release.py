@@ -13,7 +13,7 @@
   `description`, or a description over 1024 characters;
 - a skill the plugin's README does not link (skills/<name>/SKILL.md);
 - a script under a skill's scripts/ that does not parse as Python;
-- copies of `load_config` or `pin_value` in the scripts that differ (the README says they are kept identical);
+- copies of `load_config`, `pin_value` or `tree_prefix` in the scripts that differ (the README says they are kept identical);
 - with --base REF: a file under the plugin's skills/ or .claude-plugin/ that differs from REF while the version is
   not greater than REF's. Those two folders are what an install loads, and an install finds an update by the
   version alone. The plugin's README and licences may change without one;
@@ -46,7 +46,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PLUGIN = "plugins/proof-posters"
 PREFIX = "proof-posters-v"
-SHARED = ("load_config", "pin_value")
+SHARED = ("load_config", "pin_value", "tree_prefix")
 LOADED = (f"{PLUGIN}/skills", f"{PLUGIN}/.claude-plugin")
 
 

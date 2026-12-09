@@ -3,7 +3,8 @@
 
     python3 verify-release.py TAG [--sums FILE] [--metadata FILE] [--no-pages] [--config proof-posters.toml]
 
-Reads the project's proof-posters.toml (default: at the root of the git tree). [release].checksums names the
+Reads the project's proof-posters.toml (default: at the root of the git tree; its paths are relative to the
+directory it is in). [release].checksums names the
 release's checksum file (SHA256SUMS here), and [release].metadata, where the project has one, the file the release
 workflow writes to record the release, which names its tag under [release].metadata_tag (pins.json and "tag"
 here). Without --sums it downloads both from the release with `gh release download` (the GitHub CLI, logged in).
@@ -84,11 +85,29 @@ def load_config(argv, prog, need):
     return path.parent.resolve(), cfg
 
 
+
+# tree_prefix is the same in release-facts.py and verify-release.py. Change both together.
+def tree_prefix(root, prog):
+    """Where the config's directory `root` is in the git tree, as a prefix for the tree's paths ("" at its top).
+
+    Every path the config gives is relative to the directory the config is in, as in the other scripts; git names
+    a file by its path from the top of the tree, so a path is read there as this prefix and the path."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if top.returncode != 0:
+        sys.exit(f"{prog}: not in a git tree")
+    try:
+        rel = root.relative_to(pathlib.Path(top.stdout.strip()).resolve()).as_posix()
+    except ValueError:
+        sys.exit(f"{prog}: the config's directory {root} is not in the git tree {top.stdout.strip()}")
+    return "" if rel == "." else rel + "/"
+
+
 def main(argv):
     if not argv or argv[0].startswith("--"):
         sys.exit(__doc__)
     tag = argv[0]
-    _, cfg = load_config(argv, "verify-release", NEED)
+    root, cfg = load_config(argv, "verify-release", NEED)
+    at = tree_prefix(root, "verify-release")    # the config's paths, as the tree names them
     rel = cfg["release"]
     checksums, metadata, tag_key = rel["checksums"], rel.get("metadata"), rel.get("metadata_tag")
     if metadata and not tag_key:
@@ -110,7 +129,7 @@ def main(argv):
     tree = run("git", "ls-tree", "-r", "--name-only", tag).split("\n")
     in_tree = {}
     for path in tree:
-        if any(fnmatch.fnmatch(path, g) for g in rel["assets"]):
+        if any(fnmatch.fnmatch(path, at + g) for g in rel["assets"]):
             in_tree.setdefault(pathlib.PurePosixPath(path).name, []).append(path)
     bad = 0
     for name, paths in in_tree.items():
