@@ -323,6 +323,17 @@ zips are byte for byte what `tools/plugin-release.py stage` writes from a checko
 latest release stayed `v0.9.0`. Nothing was touched after the run. Not checked: adding the marketplace at the
 tag, and whether the `proof-posters-v*` ruleset is set.
 
+`proof-posters-v0.5.1` was cut 2026.12.09 from `9fa1db7` (the merge of pull request 59) by run 48379369105, a
+PATCH: `release-facts.py` and `verify-release.py` read the config's paths from its directory, as the other four
+scripts that read the config do, so a project may keep its `proof-posters.toml` below the top of its tree and
+pass `--config` (TOPAK's is `diagrams/proof-posters.toml`). On this repository, `v0.8.2` to `v0.9.0`, both print
+the same bytes as their 0.5.0 copies. All 3 jobs passed. 10 assets, as for 0.5.0. Each asset matches the checksum
+file, and the 8 zips are byte for byte what `tools/plugin-release.py stage` writes, under `TZ=UTC`, from a
+checkout at the tag; `plugin-release.json` differs from the staged one only in the commit URL and the run, which
+the workflow fills in. The repository's latest release stayed `v0.9.0`. `claude plugin validate --strict` passed
+on the merge before the tag. Nothing was touched after the run. Not checked: adding the marketplace at the tag,
+the plugin directory's safety scan and policy review.
+
 ### Phase 6: other frames
 
 Every poster so far sits in one frame: the blueprint's `uses` graph, laid out as an argument from the main
